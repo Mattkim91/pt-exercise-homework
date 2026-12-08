@@ -259,6 +259,82 @@ let chrome=null;
     state.importPreview={fileName:"new.json",patients:[],favorites:[],recent:[],myPresets:normalizeMyPresets([{id:"my-1",name:"새 세트",items:[{id:5}]}])};applyImport("merge");
     return kept&&loadMyPresets().length===2&&validateBackup({patients:[{id:"a",history:{}}]})!==""&&validateBackup({patients:[],myPresets:{}})!==""&&validateBackup({patients:[{id:"a"}]})==="";`),'백업 가져오기가 다름');
 
+  // ── 탭 두 개: 다른 탭이 저장한 환자를 지우지 않음 (v2.74)
+  const tabs2=await ev(`
+    localStorage.clear();state.savedPatients=[];newPatient();
+    state.patient.name="이탭";autoSave();const mine=state.patient.id;
+    const other=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    other.unshift({id:"patient-other",name:"저탭",date:"2026-12-08",memo:"m",selected:[{id:5}],appVersion:VERSION});
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(other));
+    state.patient.note="고침";autoSave();
+    const afterSave=JSON.parse(localStorage.getItem(STORAGE_KEY)).map(p=>p.name).sort().join();
+    deletePatient("patient-other");
+    const afterDel=JSON.parse(localStorage.getItem(STORAGE_KEY)).map(p=>p.name).join();
+    localStorage.setItem(STORAGE_KEY,"[]");
+    window.dispatchEvent(new StorageEvent("storage",{key:STORAGE_KEY}));
+    const blank=state.isNewPatient&&state.patient.name==="";
+    autoSave();
+    return {afterSave,afterDel,blank,left:localStorage.getItem(STORAGE_KEY),mine:!!mine};`);
+  ok(tabs2.afterSave==='이탭,저탭'&&tabs2.afterDel==='이탭'&&tabs2.blank&&tabs2.left==='[]','탭 두 개를 쓰면 기록이 사라지거나 되살아남: '+JSON.stringify(tabs2));
+
+  // ── 예전 버전 파일이 BBS 점수와 이력을 지워도 되살림 (v2.74)
+  const old=await ev(`
+    localStorage.clear();state.savedPatients=[];newPatient();
+    state.patient.name="옛버전";state.bbsScore="33";addExercise(5);autoSave();recordPrescription("manual");autoSave();
+    const id=state.patient.id,hist=state.patient.history.length;
+    const rec=JSON.parse(localStorage.getItem(STORAGE_KEY))[0];
+    const stripped={id:rec.id,name:rec.name,date:rec.date,memo:rec.memo,note:"예전 파일에서 고침",selected:rec.selected,savedAt:new Date().toISOString()};
+    localStorage.setItem(STORAGE_KEY,JSON.stringify([stripped]));
+    const list=loadSavedPatients();
+    const notice=typeof oldVersionNotice==="function"?oldVersionNotice():"";
+    const back=list[0];
+    // 이 버전에서 지운 값은 되살리지 않음
+    state.savedPatients=list;loadPatient(id);state.bbsScore="";state.patient.history=[];autoSave();
+    const again=loadSavedPatients()[0];
+    // 더 새 버전이 넣은 모르는 칸은 남김
+    const raw=JSON.parse(localStorage.getItem(STORAGE_KEY));raw[0].futureField=7;localStorage.setItem(STORAGE_KEY,JSON.stringify(raw));
+    state.patient.note="또 고침";autoSave();
+    const fut=JSON.parse(localStorage.getItem(STORAGE_KEY))[0].futureField;
+    return {hist,bbs:back.bbsScore,h:(back.history||[]).length,note:back.note,notice:/1명/.test(notice),clearedBbs:again.bbsScore==null,clearedHist:!(again.history||[]).length,fut};`);
+  ok(old.hist>0&&old.bbs===33&&old.h===old.hist&&old.note==='예전 파일에서 고침'&&old.notice&&old.clearedBbs&&old.clearedHist&&old.fut===7,'예전 버전 파일과 함께 쓸 때 기록이 다름: '+JSON.stringify(old));
+
+  // 앱을 처음 열 때도 되살리고 안내함
+  await ev(`
+    localStorage.clear();state.savedPatients=[];newPatient();
+    state.patient.name="새로열기";state.bbsScore="41";addExercise(5);autoSave();recordPrescription("manual");autoSave();
+    const rec=JSON.parse(localStorage.getItem(STORAGE_KEY))[0];
+    localStorage.setItem(STORAGE_KEY,JSON.stringify([{id:rec.id,name:rec.name,date:rec.date,memo:rec.memo,selected:rec.selected}]));`);
+  await open();await ev('window.alert=()=>{};window.confirm=()=>true;');
+  const boot=await ev(`const p=state.savedPatients[0]||{};return {n:state.savedPatients.length,bbs:p.bbsScore,h:(p.history||[]).length,msg:/되살렸습니다/.test(state.message)};`);
+  ok(boot.n===1&&boot.bbs===41&&boot.h===1&&boot.msg,'앱을 열 때 예전 버전이 지운 값을 되살리지 못함: '+JSON.stringify(boot));
+
+  // ── 백업 가져오기 뒤 화면의 환자 (v2.74)
+  const imp=await ev(`
+    localStorage.clear();state.savedPatients=[];newPatient();
+    state.patient.name="지울환자";autoSave();
+    state.importPreview={fileName:"a.json",patients:[{id:"patient-file",name:"파일환자",date:"2026-12-08",memo:"m",selected:[{id:5}]}],favorites:[],recent:[],myPresets:null};
+    applyImport("replace");
+    const blank=state.isNewPatient;
+    await new Promise(r=>setTimeout(r,800));autoSave();
+    const names=JSON.parse(localStorage.getItem(STORAGE_KEY)).map(p=>p.name).join();
+    loadPatient("patient-file");
+    state.importPreview={fileName:"b.json",patients:[{id:"patient-file",name:"파일환자",date:"2026-12-08",memo:"m",note:"파일 새 내용",selected:[{id:5},{id:28}]}],favorites:[],recent:[],myPresets:null};
+    applyImport("merge");autoSave();
+    const rec=JSON.parse(localStorage.getItem(STORAGE_KEY)).find(p=>p.id==="patient-file");
+    return {blank,names,screen:state.patient.note,sel:state.selected.map(x=>x.id).join(),stored:rec.note+"|"+rec.selected.map(x=>x.id).join()};`);
+  ok(imp.blank&&imp.names==='파일환자'&&imp.screen==='파일 새 내용'&&imp.sel==='5,28'&&imp.stored==='파일 새 내용|5,28','백업 가져오기 뒤 환자가 되살아나거나 덮어써짐: '+JSON.stringify(imp));
+
+  // ── PDF 창에 환자 이름이 코드로 들어가지 않음 (v2.74)
+  const pdfx=await ev(`
+    newPatient();state.patient.name='</title><img src=x id=__xss1></style><img src=x id=__xss2>';addExercise(5);
+    let html="";const real=window.open;
+    window.open=()=>({document:{open(){},write(h){html+=h;},close(){}},focus(){},print(){},addEventListener(){},onload:null});
+    try{downloadPdf();}finally{window.open=real;}
+    const d=new DOMParser().parseFromString(html,"text/html");
+    const out={inj:!!d.querySelector("#__xss1,#__xss2"),title:d.title.includes("</title>"),css:/[<>]/.test(printPageStyle())};
+    newPatient();return out;`);
+  ok(!pdfx.inj&&pdfx.title&&!pdfx.css,'PDF 창에 이름이 코드로 들어감: '+JSON.stringify(pdfx));
+
   // ── 검색
   const search=await ev(`
     state.level=state.category=state.bodyFilter=state.purposeFilter=state.tagFilter="전체";state.activePreset=null;state.bbsMode=false;state.showFavoritesOnly=false;

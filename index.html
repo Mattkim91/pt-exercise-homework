@@ -326,9 +326,13 @@ const EXERCISE_IMAGES = {};
 ─────────────────────────────────────────── */
 
 
-const VERSION      = "v2.73";
-const VERSION_DATE = "2026-11-26";
+const VERSION      = "v2.74";
+const VERSION_DATE = "2026-12-08";
 const STORAGE_KEY  = "exercise-homework-patients-v2";
+// 예전 버전 파일이 지우는 칸을 따로 적어 두는 곳 (readSavedPatients 참고)
+const EXTRAS_KEY = "exercise-homework-record-extras-v1";
+const EXTRA_FIELDS = ["bbsScore","history"];
+let restoredByOldVersion = 0;
 const RECENT_KEY   = "exercise-homework-recent-v1";
 const FAVORITE_KEY = "exercise-homework-favorites-v1";
 const DEFAULT_MEMO = MEMO_PRESETS.default.ko;
@@ -865,30 +869,91 @@ function clearStorageError(){
   const el=document.getElementById("storage-error-banner");
   if(el) el.classList.add("hidden");
 }
-function loadSavedPatients(){
+/* 예전 버전 파일은 모르는 칸(BBS 점수, 처방 이력)을 지우고 저장한다.
+   같은 PC의 Chrome은 file:// 저장 공간을 함께 쓰므로, 이 칸을 따로 한 벌 더 적어 두고
+   예전 버전이 저장한 기록(appVersion 없음)에서 빠졌으면 되살린다. */
+function loadExtras(){
+  try{
+    const v=JSON.parse(localStorage.getItem(EXTRAS_KEY)||"{}");
+    return v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+  }catch(e){return {};}
+}
+function extrasFrom(list){
+  const out={};
+  list.forEach(r=>{
+    if(!r||!r.id) return;
+    const x={};
+    EXTRA_FIELDS.forEach(f=>{ if(r[f]!=null) x[f]=r[f]; });
+    if(Object.keys(x).length) out[r.id]=x;
+  });
+  return out;
+}
+function restoreExtras(rec,extras){
+  const x=rec&&!rec.appVersion&&extras[rec.id];
+  if(!x) return false;
+  let changed=false;
+  if(rec.bbsScore==null&&normalizeBbs(x.bbsScore)!=null){ rec.bbsScore=normalizeBbs(x.bbsScore); changed=true; }
+  if(!(Array.isArray(rec.history)&&rec.history.length)){
+    const h=normalizeHistory(x.history);
+    if(h.length){ rec.history=h; changed=true; }
+  }
+  return changed;
+}
+/* 저장된 목록을 읽는다. 읽지 못하면 null (빈 목록으로 덮어쓰지 않도록) */
+function readSavedPatients(){
   try{
     const r=localStorage.getItem(STORAGE_KEY);
     const p=r?JSON.parse(r):[];
-    if(!Array.isArray(p)) return [];
-    let changed=false;
+    if(!Array.isArray(p)) return null;
+    const extras=loadExtras();
+    let changed=false, restored=0;
     const next=p.map(rec=>{
       const m=migratePatientRecord(rec);
       if(m.changed) changed=true;
+      if(restoreExtras(m.record,extras)){ changed=true; restored++; }
       return m.record;
     });
     if(changed){
       try{localStorage.setItem(STORAGE_KEY,JSON.stringify(next));}
       catch(e){reportStorageError(e);}
     }
+    restoredByOldVersion+=restored;
     return next;
-  }catch(e){return [];}
+  }catch(e){return null;}
+}
+function loadSavedPatients(){ return readSavedPatients()||[]; }
+/* 다른 탭이나 다른 파일이 저장한 내용을 먼저 읽어 와서, 저장할 때 덮어쓰지 않게 한다 */
+function syncSavedPatients(){
+  const list=readSavedPatients();
+  if(list) state.savedPatients=list;
 }
 function persist(){
   try{
     localStorage.setItem(STORAGE_KEY,JSON.stringify(state.savedPatients));
+    localStorage.setItem(EXTRAS_KEY,JSON.stringify(extrasFrom(state.savedPatients)));
     clearStorageError();
   }catch(e){reportStorageError(e);}
 }
+function oldVersionNotice(){
+  if(!restoredByOldVersion) return "";
+  const n=restoredByOldVersion;
+  restoredByOldVersion=0;
+  return `예전 버전 파일이 지운 BBS 점수·처방 이력을 환자 ${n}명분 되살렸습니다. 예전 버전 파일은 지워 주세요.`;
+}
+/* 다른 탭에서 환자 목록이 바뀌면 이 탭도 따라간다 */
+window.addEventListener("storage",e=>{
+  if(e.key!==STORAGE_KEY&&e.key!==null) return;
+  syncSavedPatients();
+  if(!state.isNewPatient&&!state.savedPatients.some(p=>p.id===state.patient.id)){
+    clearTimeout(autoSaveDebounceTimer);
+    autoSaveDebounceTimer=null;
+    startBlankPatient();
+    showMessage("다른 창에서 지금 환자 기록을 지워서 새 환자 화면으로 바꿨습니다.");
+    return;
+  }
+  const notice=oldVersionNotice();
+  if(notice) showMessage(notice); else render();
+});
 
 /* ── 자동저장 ──────────────────────────────
    - 신규 환자: 이름이 입력된 순간 첫 저장
@@ -934,7 +999,14 @@ function autoSave(){
       printDefaultsMigrated:true
     }
   };
-  const exists = state.savedPatients.some(x=>x.id===record.id);
+  record.appVersion = VERSION;
+  // 다른 탭이 그 사이 저장한 환자를 지우지 않도록 저장 직전에 다시 읽는다
+  syncSavedPatients();
+  const prev = state.savedPatients.find(x=>x.id===record.id);
+  // 더 새 버전이 넣은, 이 버전이 모르는 칸은 그대로 둔다
+  const CLEARABLE = ["dailyFreq","bbsScore","history"];
+  if(prev) Object.keys(prev).forEach(k=>{ if(!(k in record)&&!CLEARABLE.includes(k)) record[k]=prev[k]; });
+  const exists = !!prev;
   state.savedPatients = exists
     ? state.savedPatients.map(x=>x.id===record.id ? record : x)
     : [record, ...state.savedPatients];
@@ -1720,6 +1792,7 @@ function saveEditPatient(id){
   const newName=nameEl.value.trim();
   const newNo=noEl?noEl.value.trim():"";
   if(!newName){alert("이름을 입력해주세요.");return;}
+  syncSavedPatients();
   state.savedPatients=state.savedPatients.map(r=>r.id===id?{...r,name:newName,patientNo:newNo}:r);
   if(state.patient.id===id){
     state.patient={...state.patient, name:newName, patientNo:newNo};
@@ -1914,8 +1987,10 @@ function startBlankPatient(){
   state.isNewPatient=true;
 }
 
-function loadPatient(id){
-  flushAutoSave();
+function loadPatient(id,opts){
+  if(opts&&opts.skipFlush){ clearTimeout(autoSaveDebounceTimer); autoSaveDebounceTimer=null; }
+  else flushAutoSave();
+  syncSavedPatients();
   const r=state.savedPatients.find(x=>x.id===id);if(!r)return;
   resetPatientScopedState();
   const loadedMemo=r.memo||DEFAULT_MEMO;
@@ -2031,6 +2106,9 @@ function cancelImport(){state.importPreview=null;render();}
 function applyImport(mode){
   const data=state.importPreview;
   if(!data) return;
+  // 쓰던 내용을 먼저 저장하고, 다른 탭의 최신 목록을 읽어 온다
+  flushAutoSave();
+  syncSavedPatients();
   if(mode==="replace"){
     if(!confirm(`이 브라우저의 환자 ${state.savedPatients.length}명 기록을 파일의 ${data.patients.length}명으로 바꿉니다. 파일에 없는 기록은 삭제됩니다. 계속할까요?`)) return;
     state.savedPatients=data.patients;
@@ -2052,6 +2130,11 @@ function applyImport(mode){
   }
   persist();
   state.importPreview=null;
+  // 화면의 환자를 파일 내용과 맞춘다. 그래야 자동저장이 지운 환자를 되살리거나 파일 내용을 덮어쓰지 않는다
+  if(!state.isNewPatient){
+    if(state.savedPatients.some(p=>p.id===state.patient.id)) loadPatient(state.patient.id,{skipFlush:true});
+    else startBlankPatient();
+  }
   showMessage(mode==="replace"?"백업 파일로 환자 목록을 바꿨습니다.":"백업 파일을 기존 목록에 합쳤습니다.");
 }
 function deletePatient(id){
@@ -2059,12 +2142,14 @@ function deletePatient(id){
   if(!confirm(`"${r?.name||"이름 없는 환자"}" 기록을 삭제합니다. 계속하시겠습니까?`))return;
   clearTimeout(autoSaveDebounceTimer);
   autoSaveDebounceTimer=null;
+  syncSavedPatients();
   state.savedPatients=state.savedPatients.filter(x=>x.id!==id);persist();
   if(!state.isNewPatient&&state.patient.id===id) startBlankPatient();
   showMessage("삭제했습니다.");
 }
+/* CSS 문자열 안에 넣는다. < > 도 바꿔야 </style>로 빠져나가지 못한다 */
 function cssQuote(s){
-  return String(s??"").replace(/\\/g,"\\\\").replace(/"/g,"\\\"").replace(/[\n\r]/g," ");
+  return String(s??"").replace(/\\/g,"\\\\").replace(/"/g,"\\\"").replace(/[\n\r]/g," ").replace(/</g,"\\3c ").replace(/>/g,"\\3e ");
 }
 function outputFontStack(){
   if(outputLang()==="ar") return '"Segoe UI",Tahoma,Arial,"Geeza Pro","Noto Sans Arabic","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
@@ -2119,7 +2204,7 @@ function downloadPdf(){
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title}</title>
+  <title>${esc(title)}</title>
   <link rel="stylesheet" href="${new URL("app.css", location.href).href}">
   <style>
     ${pageCss}
@@ -3804,6 +3889,7 @@ function painHTML(){
 }
 
 render();
+{const n=oldVersionNotice(); if(n) showMessage(n);}
 </script>
 </body>
 </html>
