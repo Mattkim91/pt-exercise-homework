@@ -333,6 +333,8 @@ const STORAGE_KEY  = "exercise-homework-patients-v2";
 const EXTRAS_KEY = "exercise-homework-record-extras-v1";
 const EXTRA_FIELDS = ["bbsScore","history"];
 let restoredByOldVersion = 0;
+// 지운 환자 ID. 다른 탭에서 환자가 안 보일 때 「지운 것」인지 「저장이 엇갈린 것」인지 가른다
+const DELETED_KEY = "exercise-homework-deleted-ids-v1";
 const RECENT_KEY   = "exercise-homework-recent-v1";
 const FAVORITE_KEY = "exercise-homework-favorites-v1";
 const DEFAULT_MEMO = MEMO_PRESETS.default.ko;
@@ -934,6 +936,21 @@ function persist(){
     clearStorageError();
   }catch(e){reportStorageError(e);}
 }
+function loadDeletedIds(){
+  try{const v=JSON.parse(localStorage.getItem(DELETED_KEY)||"[]");return Array.isArray(v)?v.filter(x=>typeof x==="string"):[];}
+  catch(e){return [];}
+}
+function rememberDeleted(ids){
+  if(!ids.length) return;
+  try{localStorage.setItem(DELETED_KEY,JSON.stringify([...new Set([...ids,...loadDeletedIds()])].slice(0,200)));}
+  catch(e){reportStorageError(e);}
+}
+function forgetDeleted(ids){
+  const drop=new Set(ids), list=loadDeletedIds();
+  if(!list.some(id=>drop.has(id))) return;
+  try{localStorage.setItem(DELETED_KEY,JSON.stringify(list.filter(id=>!drop.has(id))));}
+  catch(e){reportStorageError(e);}
+}
 function oldVersionNotice(){
   if(!restoredByOldVersion) return "";
   const n=restoredByOldVersion;
@@ -945,11 +962,15 @@ window.addEventListener("storage",e=>{
   if(e.key!==STORAGE_KEY&&e.key!==null) return;
   syncSavedPatients();
   if(!state.isNewPatient&&!state.savedPatients.some(p=>p.id===state.patient.id)){
-    clearTimeout(autoSaveDebounceTimer);
-    autoSaveDebounceTimer=null;
-    startBlankPatient();
-    showMessage("다른 창에서 지금 환자 기록을 지워서 새 환자 화면으로 바꿨습니다.");
-    return;
+    if(loadDeletedIds().includes(state.patient.id)){
+      clearTimeout(autoSaveDebounceTimer);
+      autoSaveDebounceTimer=null;
+      startBlankPatient();
+      showMessage("다른 창에서 지금 환자 기록을 지워서 새 환자 화면으로 바꿨습니다.");
+      return;
+    }
+    // 두 탭이 거의 같은 순간 저장해 빠진 것이면 다시 저장한다
+    autoSave();
   }
   const notice=oldVersionNotice();
   if(notice) showMessage(notice); else render();
@@ -2111,6 +2132,8 @@ function applyImport(mode){
   syncSavedPatients();
   if(mode==="replace"){
     if(!confirm(`이 브라우저의 환자 ${state.savedPatients.length}명 기록을 파일의 ${data.patients.length}명으로 바꿉니다. 파일에 없는 기록은 삭제됩니다. 계속할까요?`)) return;
+    const keep=new Set(data.patients.map(p=>p.id));
+    rememberDeleted(state.savedPatients.map(p=>p.id).filter(id=>!keep.has(id)));
     state.savedPatients=data.patients;
     saveFavorites(data.favorites);
     saveRecent(data.recent);
@@ -2128,6 +2151,7 @@ function applyImport(mode){
       saveMyPresets(normalizeMyPresets([...loadMyPresets().filter(p=>!names.has(p.name)),...data.myPresets]));
     }
   }
+  forgetDeleted(data.patients.map(p=>p.id));
   persist();
   state.importPreview=null;
   // 화면의 환자를 파일 내용과 맞춘다. 그래야 자동저장이 지운 환자를 되살리거나 파일 내용을 덮어쓰지 않는다
@@ -2143,6 +2167,7 @@ function deletePatient(id){
   clearTimeout(autoSaveDebounceTimer);
   autoSaveDebounceTimer=null;
   syncSavedPatients();
+  rememberDeleted([id]);
   state.savedPatients=state.savedPatients.filter(x=>x.id!==id);persist();
   if(!state.isNewPatient&&state.patient.id===id) startBlankPatient();
   showMessage("삭제했습니다.");

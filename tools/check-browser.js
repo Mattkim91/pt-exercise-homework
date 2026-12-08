@@ -270,12 +270,17 @@ let chrome=null;
     const afterSave=JSON.parse(localStorage.getItem(STORAGE_KEY)).map(p=>p.name).sort().join();
     deletePatient("patient-other");
     const afterDel=JSON.parse(localStorage.getItem(STORAGE_KEY)).map(p=>p.name).join();
+    // 다른 탭과 저장이 엇갈려 빠진 경우: 다시 저장
     localStorage.setItem(STORAGE_KEY,"[]");
+    window.dispatchEvent(new StorageEvent("storage",{key:STORAGE_KEY}));
+    const resaved=!state.isNewPatient&&JSON.parse(localStorage.getItem(STORAGE_KEY)).map(p=>p.name).join();
+    // 다른 탭에서 지운 경우: 빈 화면
+    rememberDeleted([mine]);localStorage.setItem(STORAGE_KEY,"[]");
     window.dispatchEvent(new StorageEvent("storage",{key:STORAGE_KEY}));
     const blank=state.isNewPatient&&state.patient.name==="";
     autoSave();
-    return {afterSave,afterDel,blank,left:localStorage.getItem(STORAGE_KEY),mine:!!mine};`);
-  ok(tabs2.afterSave==='이탭,저탭'&&tabs2.afterDel==='이탭'&&tabs2.blank&&tabs2.left==='[]','탭 두 개를 쓰면 기록이 사라지거나 되살아남: '+JSON.stringify(tabs2));
+    return {afterSave,afterDel,resaved,blank,left:localStorage.getItem(STORAGE_KEY)};`);
+  ok(tabs2.afterSave==='이탭,저탭'&&tabs2.afterDel==='이탭'&&tabs2.resaved==='이탭'&&tabs2.blank&&tabs2.left==='[]','탭 두 개를 쓰면 기록이 사라지거나 되살아남: '+JSON.stringify(tabs2));
 
   // ── 예전 버전 파일이 BBS 점수와 이력을 지워도 되살림 (v2.74)
   const old=await ev(`
