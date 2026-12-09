@@ -331,6 +331,24 @@ let chrome=null;
     newPatient();out.fresh=state.patient.memo===DEFAULT_MEMO;
     return out;`);
   ok(memo.load==="다른 문구"&&memo.hist===""&&memo.preset===""&&memo.copy===""&&memo.reload===""&&memo.old&&memo.fresh,"비운 공통 주의사항이 불러올 때 기본 문구로 바뀜: "+JSON.stringify(memo));
+  // ── 절단 프리셋 (v2.77): 주의문구, 출력 언어, 이모지 그림, 용량 단위
+  const amp=await ev(`
+    newPatient();state.tab=1;render();
+    const pick=async id=>{await new Promise(r=>setTimeout(r,30));const open=!!state.choiceDialog;if(open) resolveChoice(id);await new Promise(r=>setTimeout(r,30));return open;};
+    const out={};
+    applyPreset("BK 절단");out.bkAsks=await pick("ok");out.bk=state.patient.memoPreset;applyPreset("BK 절단");
+    applyPreset("AK 절단");out.akAsks=await pick("ok");out.ak=state.patient.memoPreset;applyPreset("AK 절단");
+    out.reload=memoPresetFor(state.patient.memo);
+    state.outputLang="en";out.en=printedMemo()===MEMO_PRESETS.ak.en;state.outputLang="ko";
+    state.tab=0;render();out.buttons=["BK 절단 자세 주의","AK 절단 자세 주의"].every(t=>document.querySelector("main").textContent.includes(t));
+    state.selected=[92,96,97,93].map(i=>selectedFromLibrary(exerciseById(i)));
+    out.dose=state.selected.map(doseText).join("/");
+    const d=document.createElement("div");d.innerHTML=leafletHTML();
+    out.emoji=d.querySelectorAll("article img").length===0&&d.textContent.includes("🛏️");
+    out.migrate=migratePatientRecord({id:"x",selected:[],memo:MEMO_PRESETS.bk.ko,memoPreset:"bk",settings:{printDefaultsMigrated:true,outputLang:"ko"}}).record.memoPreset;
+    return out;`);
+  ok(amp.bkAsks&&amp.bk==="bk"&&amp.akAsks&&amp.ak==="ak"&&amp.reload==="ak"&&amp.en&&amp.buttons&&amp.emoji&&amp.migrate==="bk"&&/15분/.test(amp.dose)&&/30초/.test(amp.dose),'절단 프리셋 동작이 다름: '+JSON.stringify(amp));
+
   // ── 사용성 정리 (v2.75)
   const ux=await ev(`
     localStorage.clear();state.savedPatients=[];newPatient();state.tab=0;render();
@@ -421,7 +439,7 @@ let chrome=null;
       state.outputLang=l;state.layoutMode=m;
       const d=document.createElement("div");d.innerHTML=leafletHTML();
       if(d.querySelectorAll("article").length!==exercises.length) bad.push(l+m+" 운동 수");
-      if(d.querySelectorAll("article img").length!==exercises.length) bad.push(l+m+" 그림 수");
+      if(d.querySelectorAll("article img").length!==exercises.filter(e=>!e.imagePending).length) bad.push(l+m+" 그림 수");
       const t=d.textContent;
       if(l!=="ko"&&/[가-힣]/.test(t)) bad.push(l+m+" 한글 "+t.match(/[가-힣]+/)[0]);
       if((l==="en"||l==="ar")&&/[ぁ-んァ-ヶ一-龥]/.test(t)) bad.push(l+m+" 일본어");
@@ -433,9 +451,9 @@ let chrome=null;
     return bad;`);
   ok(!left.length,'유인물 오류: '+left.join(', '));
   const brokenImages=await ev(`
-    const urls=exercises.map(e=>e.imageUrl);
-    const r=await Promise.all(urls.map(u=>new Promise(res=>{const i=new Image();i.onload=()=>res(i.naturalWidth>0);i.onerror=()=>res(false);i.src=u;})));
-    return exercises.filter((e,i)=>!r[i]).map(e=>e.id);`);
+    const list=exercises.filter(e=>!e.imagePending);
+    const r=await Promise.all(list.map(e=>new Promise(res=>{const i=new Image();i.onload=()=>res(i.naturalWidth>0);i.onerror=()=>res(false);i.src=e.imageUrl;})));
+    return list.filter((e,i)=>!r[i]).map(e=>e.id);`);
   ok(!brokenImages.length,'열리지 않는 그림: '+brokenImages);
 
   // ── 인쇄 배경과 실제 인쇄

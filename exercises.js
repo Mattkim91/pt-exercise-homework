@@ -95,7 +95,14 @@ var EXERCISES = [
   {"id": 88, "category": "AROM", "level": "Lv3 선자세", "title": "서서 앞허벅지 스트레칭", "target": "앞허벅지와 고관절 앞쪽 유연성", "reps": 15, "sets": 3, "durationMin": 4, "side": "양측", "image": "🦵", "description": "의자나 난간을 한 손으로 잡고 섭니다. 한쪽 무릎을 뒤로 굽혀 같은 쪽 손으로 발목 또는 바지자락을 가볍게 잡습니다. 무릎이 바닥을 향하고 허리가 앞으로 꺾이지 않게 한 채, 앞허벅지가 당기는 느낌에서 유지합니다.", "caution": "반동을 주지 마세요. 허리 통증, 무릎 통증, 균형 불안이 있으면 중단하세요. 고관절 전방 접근 치환, 신전·외회전 제한이 있는 환자는 치료사가 허용하기 전에는 하지 마세요. 발목을 잡지 못하면 의자 뒤에 발등을 올리고 작게만 시행하세요.", "imageKey": "standing-quad-stretch"},
   {"id": 89, "category": "Endurance", "level": "Lv5 유산소운동", "title": "제자리 걷기", "target": "장비 없는 저강도 유산소", "reps": 1, "sets": 1, "durationMin": 5, "side": "", "image": "🚶", "description": "의자나 난간을 옆에 두고 섭니다. 제자리에서 발을 번갈아 가볍게 들며 걷듯이 이동합니다. 팔을 자연스럽게 흔들고, 말할 수 있는 강도로 정해진 시간을 유지합니다. 필요하면 한 손으로 지지물을 잡습니다.", "caution": "어지럼, 심한 숨참, 흉통이 있으면 즉시 앉으세요. 균형이 불안하면 지지물을 잡고 시행하세요. 관절 통증이 늘면 발 드는 높이를 낮추세요.", "imageKey": "marching-in-place"},
   {"id": 90, "category": "AROM", "level": "Lv1 침상운동", "title": "엎드려 팔꿈치로 상체 기대기", "target": "신전 선호 요통에서 상체 신전 자세로 증상 완화", "reps": 20, "sets": 3, "durationMin": 3, "side": "", "image": "🛏️", "description": "치료사가 이 동작을 처방해 준 경우에만 시행합니다. 바닥에 엎드려 팔꿈치를 어깨 아래에 두고 상체를 가볍게 일으켜 기댑니다. 골반과 다리는 바닥에 둔 채 편안한 호흡을 유지합니다. 통증이 다리로 퍼지지 않는지 확인하며 유지합니다.", "caution": "진단 없이 일반 숙제로 쓰지 마세요. 다리 저림이나 통증이 아래쪽으로 퍼지면 즉시 중단하고 다시 편하게 엎드리거나 옆으로 누우세요. 척추 수술 직후, 골절 의심, 심한 협착, 임산부는 시행하지 마세요. 허리를 손바닥으로 끝까지 밀어 올리는 상위 단계로 혼자 진행하지 마세요.", "imageKey": "prone-on-elbows"},
-  {"id": 91, "category": "Strengthening", "level": "Lv1 침상운동", "title": "테이블탑 자세 유지", "target": "체간 안정, 고관절·무릎 90도 자세에서 복부·고관절 굴곡근 지구력", "reps": 10, "sets": 5, "durationMin": 3, "side": "", "image": "🛏️", "description": "바로 누워 두 팔을 몸 옆에 둡니다. 양쪽 엉덩이와 무릎을 각각 직각(90도)으로 구부려 다리를 침대에서 들어 올립니다. 허벅지는 천장 쪽으로 세우고, 정강이는 침대와 나란히 수평이 되게 합니다. 허리가 바닥에서 뜨지 않게 유지한 채, 숨을 참지 말고 편하게 숨 쉬며 자세를 유지했다가, 천천히 다리를 내립니다.", "caution": "허리가 바닥에서 뜨거나 허리 통증이 생기면 즉시 다리를 내리고 중단하세요. 숨을 참거나 목을 들어 올리지 마세요.", "imageKey": "table-top"}
+  {"id": 91, "category": "Strengthening", "level": "Lv1 침상운동", "title": "테이블탑 자세 유지", "target": "체간 안정, 고관절·무릎 90도 자세에서 복부·고관절 굴곡근 지구력", "reps": 10, "sets": 5, "durationMin": 3, "side": "", "image": "🛏️", "description": "바로 누워 두 팔을 몸 옆에 둡니다. 양쪽 엉덩이와 무릎을 각각 직각(90도)으로 구부려 다리를 침대에서 들어 올립니다. 허벅지는 천장 쪽으로 세우고, 정강이는 침대와 나란히 수평이 되게 합니다. 허리가 바닥에서 뜨지 않게 유지한 채, 숨을 참지 말고 편하게 숨 쉬며 자세를 유지했다가, 천천히 다리를 내립니다.", "caution": "허리가 바닥에서 뜨거나 허리 통증이 생기면 즉시 다리를 내리고 중단하세요. 숨을 참거나 목을 들어 올리지 마세요.", "imageKey": "table-top"},
+  // v2.77 절단(BK·AK) 초안 6개. 그림 승인 전이라 이모지로 표시한다. 문구는 Matt 검토 필요
+  {"id": 92, "category": "AROM", "level": "Lv1 침상운동", "title": "엎드려 누워 있기", "target": "고관절 앞쪽을 늘려 굽힘 구축 예방", "reps": 1, "sets": 1, "durationMin": 15, "side": "", "image": "🛏️", "description": "단단한 침대나 매트에 엎드려 눕습니다. 두 다리를 곧게 펴서 나란히 두고, 배나 허벅지, 절단 부위 아래에 베개를 넣지 않습니다. 처음에는 5분부터 시작해 편안해지면 치료사가 정한 시간까지 늘립니다.", "caution": "숨이 차거나 허리·어깨가 아프면 옆으로 돌아누워 쉬세요. 심장·호흡 질환이 있거나 엎드리기 힘들면 먼저 치료사와 상의하세요. 절단 부위 상처가 눌려 아프면 중단하세요.", "imageKey": "prone-lying", "imagePending": true},
+  {"id": 93, "category": "Strengthening", "level": "Lv1 침상운동", "title": "엎드려 절단측 다리 뒤로 들기", "target": "엉덩이 근육(고관절 펴는 근육) 근력", "reps": 10, "sets": 2, "durationMin": 4, "side": "", "image": "🦵", "description": "엎드려 눕고 이마를 손등에 올립니다. 절단측 다리를 곧게 편 채 엉덩이에 힘을 주어 바닥에서 조금 들어 올렸다가 천천히 내립니다. 골반은 바닥에 붙여 둡니다.", "caution": "허리를 젖혀서 다리를 높이 들지 마세요. 허리가 아프면 높이를 줄이거나 중단하세요.", "imageKey": "prone-hip-extension", "imagePending": true},
+  {"id": 94, "category": "Strengthening", "level": "Lv1 침상운동", "title": "절단측 다리로 수건 누르며 엉덩이 들기", "target": "엉덩이와 몸통 근력, 절단측 다리로 체중 싣기 준비", "reps": 10, "sets": 2, "durationMin": 4, "side": "", "image": "🌉", "description": "바로 누워 절단측 다리 끝부분 아래에 단단하게 만 수건을 놓습니다. 반대쪽 무릎은 세우고 발바닥을 바닥에 둡니다. 절단측 다리로 수건을 아래로 누르면서 엉덩이를 천천히 들었다가 내립니다.", "caution": "허리를 과하게 젖히지 말고 숨을 참지 마세요. 절단 부위가 아프거나 상처가 눌리면 중단하세요.", "imageKey": "residual-limb-bridge", "imagePending": true},
+  {"id": 95, "category": "Strengthening", "level": "Lv1 침상운동", "title": "허벅지 사이 베개 조이기", "target": "다리 모으는 근육(허벅지 안쪽) 근력", "reps": 10, "sets": 2, "durationMin": 4, "side": "", "image": "🤏", "description": "바로 누워 두 다리를 펴고 허벅지 사이에 베개를 끼웁니다. 양쪽 허벅지로 베개를 5초간 조였다가 힘을 풉니다. 운동이 끝나면 베개를 빼 둡니다.", "caution": "숨을 참지 마세요. 사타구니가 아프면 힘을 줄이세요. 쉬는 동안에는 다리 사이에 베개를 끼워 두지 마세요.", "imageKey": "thigh-pillow-squeeze", "imagePending": true},
+  {"id": 96, "category": "ADL", "level": "Lv1 침상운동", "title": "절단 부위 마사지와 두드리기", "target": "절단 부위 감각 둔감화, 피부와 흉터 유연성", "reps": 1, "sets": 1, "durationMin": 5, "side": "", "image": "👐", "description": "편하게 앉거나 누워 절단 부위를 손바닥으로 부드럽게 문지르고, 손끝으로 가볍게 두드립니다. 익숙해지면 부드러운 수건으로 문지르며 자극을 조금씩 늘립니다.", "caution": "상처가 아물지 않았거나 실밥이 남은 곳, 피부가 빨갛거나 진물이 나는 곳은 하지 마세요. 통증이 심해지면 중단하고 치료사에게 알려주세요.", "imageKey": "residual-limb-desensitization", "imagePending": true},
+  {"id": 97, "category": "AROM", "level": "Lv1 침상운동", "title": "절단측 무릎 펴기 스트레칭", "target": "무릎 아래 절단 후 무릎 펴는 범위 유지, 굽힘 구축 예방", "reps": 30, "sets": 3, "durationMin": 2, "side": "", "image": "📏", "description": "바로 누워 절단측 다리 끝부분 아래에 말은 수건을 받칩니다. 무릎 아래는 비워 두고, 힘을 빼서 무릎 뒤가 바닥 쪽으로 내려가며 펴지게 한 채 유지합니다.", "caution": "무릎 아래에 베개나 수건을 받치지 마세요. 무릎이 심하게 아프면 수건 높이를 낮추세요. 절단 부위 상처가 눌리면 중단하세요.", "imageKey": "residual-knee-extension-stretch", "imagePending": true}
 ];
 
 var IMAGE_META = {
@@ -1459,6 +1466,69 @@ var IMAGE_META = {
       "sarcopenia"
     ],
     "imagePriority": "C"
+  },
+  "prone-lying": {
+    "cropType": "full-body-bed",
+    "arrowType": "prone-lying",
+    "bodyRegion": "hip",
+    "purposeTags": [
+      "stretch"
+    ],
+    "diagnosisTags": [],
+    "imagePriority": "C"
+  },
+  "prone-hip-extension": {
+    "cropType": "pelvis-leg",
+    "arrowType": "prone-hip-extension",
+    "bodyRegion": "hip",
+    "purposeTags": [
+      "strength"
+    ],
+    "diagnosisTags": [],
+    "imagePriority": "C"
+  },
+  "residual-limb-bridge": {
+    "cropType": "pelvis-leg",
+    "arrowType": "residual-limb-bridge",
+    "bodyRegion": "hip",
+    "purposeTags": [
+      "strength"
+    ],
+    "diagnosisTags": [],
+    "imagePriority": "C"
+  },
+  "thigh-pillow-squeeze": {
+    "cropType": "pelvis-leg",
+    "arrowType": "thigh-squeeze",
+    "bodyRegion": "hip",
+    "purposeTags": [
+      "strength"
+    ],
+    "diagnosisTags": [],
+    "imagePriority": "C"
+  },
+  "residual-limb-desensitization": {
+    "cropType": "pelvis-leg",
+    "arrowType": "rub-tap",
+    "bodyRegion": "hip",
+    "extraBodyRegions": [
+      "knee"
+    ],
+    "purposeTags": [
+      "ADL"
+    ],
+    "diagnosisTags": [],
+    "imagePriority": "C"
+  },
+  "residual-knee-extension-stretch": {
+    "cropType": "pelvis-leg",
+    "arrowType": "knee-extension-hold",
+    "bodyRegion": "knee",
+    "purposeTags": [
+      "stretch"
+    ],
+    "diagnosisTags": [],
+    "imagePriority": "C"
   }
 };
 
@@ -1516,8 +1586,13 @@ var presets = [
   // ── v2.71 추가 ─────────────
   {name:"허리 안정 기초", ids:[21,81,15,91]},
   // 누운 자세 체간 안정
-  {name:"목·자세", ids:[85,36,53,86]}
+  {name:"목·자세", ids:[85,36,53,86]},
   // 목·어깨뼈·몸통 가동과 자세 조절
+  // ── v2.77 추가 ─────────────
+  {name:"BK 절단", memoPreset:"bk", ids:[92,97,93,94,14,8,11,28,96,37,23,44], core:[92,97,93,94,11,28]},
+  // 무릎 아래 절단: 무릎 펴기 구축 예방, 고관절·무릎 근력, 의지 전 이동 준비
+  {name:"AK 절단", memoPreset:"ak", ids:[92,93,94,95,14,96,37,23,44], core:[92,93,94,95,14]}
+  // 무릎 위 절단: 고관절 굽힘·벌림 구축 예방, 고관절 펴기·벌리기·모으기 근력, 의지 전 이동 준비
 ];
 
 /* levels: 조건별 추천과 경고에서 이 점수에 맞는 것으로 보는 단계 (없으면 제한 없음)
@@ -1637,5 +1712,11 @@ var SEARCH_ALIASES = {
   88: "quad stretch quadriceps rectus femoris 대퇴사두근 늘리기",
   89: "marching in place walk in place 제자리걸음",
   90: "prone on elbows POE prone prop McKenzie 맥켄지 신전운동",
-  91: "tabletop 90/90 dead bug 데드버그 코어"
+  91: "tabletop 90/90 dead bug 데드버그 코어",
+  92: "prone lying 복와위 엎드리기 절단 amputation BKA AKA",
+  93: "prone hip extension 엎드려 고관절 신전 절단 amputation BKA AKA",
+  94: "residual limb bridge towel 절단 브릿지 amputation BKA AKA",
+  95: "hip adduction squeeze 내전근 베개 절단 amputation AKA",
+  96: "desensitization stump massage tapping 둔감화 절단부 마사지 amputation BKA AKA",
+  97: "knee extension stretch 무릎 신전 절단 amputation BKA"
 };

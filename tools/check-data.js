@@ -28,7 +28,8 @@ for(const e of EXERCISES){
   const w=`${e.id} ${e.title}`;
   for(const k of ['title','target','description','caution','level','category','imageKey']) ok(typeof e[k]==='string'&&e[k].trim(),`${w}: ${k} 없음`);
   for(const k of ['reps','sets','durationMin']) ok(Number.isInteger(e[k])&&e[k]>0,`${w}: ${k} 값 오류`);
-  ok(fs.existsSync(path.join(ROOT,'exercise-images',e.imageKey+'.webp')),`${w}: 그림 파일 없음`);
+  // 그림 승인 전(imagePending)인 운동은 이모지로 보인다
+  ok(e.imagePending?(e.image&&!fs.existsSync(path.join(ROOT,'exercise-images',e.imageKey+'.webp'))):fs.existsSync(path.join(ROOT,'exercise-images',e.imageKey+'.webp')),`${w}: 그림 파일 없음 또는 imagePending 표시가 다름`);
   ok(IMAGE_META[e.imageKey]&&IMAGE_META[e.imageKey].bodyRegion,`${w}: IMAGE_META 없음`);
   ok(SEARCH_ALIASES[e.id],`${w}: 검색 별칭 없음`);
   ok(LEVEL_I18N[e.level],`${w}: 단계 번역 없음`);
