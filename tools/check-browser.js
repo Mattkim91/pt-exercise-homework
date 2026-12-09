@@ -313,6 +313,24 @@ let chrome=null;
   const boot=await ev(`const p=state.savedPatients[0]||{};return {n:state.savedPatients.length,bbs:p.bbsScore,h:(p.history||[]).length,msg:/되살렸습니다/.test(state.message)};`);
   ok(boot.n===1&&boot.bbs===41&&boot.h===1&&boot.msg,'앱을 열 때 예전 버전이 지운 값을 되살리지 못함: '+JSON.stringify(boot));
 
+  // ── 비운 공통 주의사항은 불러와도 빈칸 (v2.75)
+  const memo=await ev(`
+    localStorage.clear();state.savedPatients=[];newPatient();
+    state.patient.name="빈주의";onMemoInput("");addExercise(5);autoSave();
+    recordPrescription("manual");await new Promise(r=>setTimeout(r,20));
+    onMemoInput("다른 문구");autoSave();const id=state.patient.id;
+    const out={};
+    newPatient();loadPatient(id);out.load=state.patient.memo;
+    const p=restoreHistory(state.patient.history[0].id);await new Promise(r=>setTimeout(r,30));resolveChoice("ok");await p;
+    out.hist=state.patient.memo;out.preset=state.patient.memoPreset;
+    duplicatePatient(id);out.copy=state.patient.memo;
+    newPatient();loadPatient(id);out.reload=state.patient.memo;
+    const list=JSON.parse(localStorage.getItem(STORAGE_KEY));list.push({id:"patient-nomemo",name:"옛기록",date:"2026-01-01",selected:[{id:5}]});
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(list));syncSavedPatients();
+    loadPatient("patient-nomemo");out.old=state.patient.memo===DEFAULT_MEMO;
+    newPatient();out.fresh=state.patient.memo===DEFAULT_MEMO;
+    return out;`);
+  ok(memo.load==="다른 문구"&&memo.hist===""&&memo.preset===""&&memo.copy===""&&memo.reload===""&&memo.old&&memo.fresh,"비운 공통 주의사항이 불러올 때 기본 문구로 바뀜: "+JSON.stringify(memo));
   // ── 백업 가져오기 뒤 화면의 환자 (v2.74)
   const imp=await ev(`
     localStorage.clear();state.savedPatients=[];newPatient();

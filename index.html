@@ -326,8 +326,8 @@ const EXERCISE_IMAGES = {};
 ─────────────────────────────────────────── */
 
 
-const VERSION      = "v2.74";
-const VERSION_DATE = "2026-12-08";
+const VERSION      = "v2.75";
+const VERSION_DATE = "2026-12-09";
 const STORAGE_KEY  = "exercise-homework-patients-v2";
 // 예전 버전 파일이 지우는 칸을 따로 적어 두는 곳 (readSavedPatients 참고)
 const EXTRAS_KEY = "exercise-homework-record-extras-v1";
@@ -778,7 +778,7 @@ async function restoreHistory(id){
   if(entry.dailyFreq) state.patient.dailyFreq=entry.dailyFreq;
   else delete state.patient.dailyFreq;
   state.freqCustomTarget=null;
-  state.patient.memo=entry.memo||DEFAULT_MEMO;
+  state.patient.memo=typeof entry.memo==="string"?entry.memo:DEFAULT_MEMO;
   state.patient.memoPreset=memoPresetFor(state.patient.memo);
   state.cartSelectMode=false;
   state.cartChecked=new Set();
@@ -2014,7 +2014,7 @@ function loadPatient(id,opts){
   syncSavedPatients();
   const r=state.savedPatients.find(x=>x.id===id);if(!r)return;
   resetPatientScopedState();
-  const loadedMemo=r.memo||DEFAULT_MEMO;
+  const loadedMemo=typeof r.memo==="string"?r.memo:DEFAULT_MEMO;
   const loaded={id:r.id,name:r.name||"",date:r.date||localDateString(),
     memo:loadedMemo,memoPreset:memoPresetFor(loadedMemo),note:r.note||"",patientNo:r.patientNo||""};
   const loadedFreq=normalizeDailyFreq(r.dailyFreq);
@@ -2043,7 +2043,7 @@ function duplicatePatient(id){
   const r=state.savedPatients.find(x=>x.id===id);if(!r)return;
   resetPatientScopedState();
   const base=(r.name||"이름 없는 환자").trim();
-  const copiedMemo=r.memo||DEFAULT_MEMO;
+  const copiedMemo=typeof r.memo==="string"?r.memo:DEFAULT_MEMO;
   const copied={id:"patient-"+Date.now(),name:base+" 복사본",
     date:localDateString(),memo:copiedMemo,memoPreset:memoPresetFor(copiedMemo),note:r.note||"",patientNo:""};
   const copiedFreq=normalizeDailyFreq(r.dailyFreq);
