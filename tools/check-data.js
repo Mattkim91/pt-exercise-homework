@@ -115,6 +115,12 @@ for(const [f,s] of [['index.html',html],['app.css',rd('app.css')],['exercises.js
 }
 ok(/const QR_RELEASED = false;/.test(html),'QR은 향후 출시 예정이어야 함');
 ok(/const VERSION\s+= "v\d+\.\d+";/.test(html)&&/const VERSION_DATE = "\d{4}-\d\d-\d\d";/.test(html),'버전 또는 날짜 형식 오류');
+// 배포 직후 브라우저가 예전 자료 파일을 쓰지 않도록 주소 끝에 ?v=버전을 붙인다
+{
+  const v=(html.match(/const VERSION\s+= "v([\d.]+)";/)||[])[1];
+  const refs=[...html.matchAll(/(?:src|href)="((?:app\.css|exercises\.js|i18n\.js|vendor\/qrcode\.js)[^"]*)"/g)].map(m=>m[1]);
+  ok(refs.length===4&&refs.every(x=>x.endsWith('?v='+v)),'자료 파일 주소의 ?v= 가 VERSION과 다름: '+refs.join(', '));
+}
 
 if(errors.length){console.error(errors.map(e=>'✗ '+e).join('\n'));console.error(`\n${errors.length}건 실패 / ${count}건 검사`);process.exit(1);}
 console.log(`✓ 자료 검사 ${count}건 통과 (운동 ${ids.length}개)`);
