@@ -326,8 +326,8 @@ const EXERCISE_IMAGES = {};
 ─────────────────────────────────────────── */
 
 
-const VERSION      = "v2.74";
-const VERSION_DATE = "2026-12-08";
+const VERSION      = "v2.75";
+const VERSION_DATE = "2026-12-09";
 const STORAGE_KEY  = "exercise-homework-patients-v2";
 // 예전 버전 파일이 지우는 칸을 따로 적어 두는 곳 (readSavedPatients 참고)
 const EXTRAS_KEY = "exercise-homework-record-extras-v1";
@@ -350,7 +350,7 @@ function normalizeSide(side){
 }
 function sideSelectOptions(current){
   const cur = normalizeSide(current);
-  return SIDE_OPTIONS.map(s=>`<option value="${esc(s)}" ${cur===s?"selected":""}>${s?esc(s):"미선택"}</option>`).join("");
+  return SIDE_OPTIONS.map(s=>`<option value="${esc(s)}" ${cur===s?"selected":""}>${s?esc(s):"표시 안 함"}</option>`).join("");
 }
 function sidePrintPrefix(side){
   const s = normalizeSide(side);
@@ -382,7 +382,8 @@ const CAT_CLASS = {
   "Balance":       "bg-amber-50 text-amber-700",
   "Gait":          "bg-purple-50 text-purple-700",
   "Endurance":     "bg-yellow-50 text-yellow-700",
-  "ADL":           "bg-rose-50 text-rose-700"
+  "ADL":           "bg-rose-50 text-rose-700",
+  "Breathing":     "bg-indigo-50 text-indigo-700"
 };
 const CAT_BAR = {
   "PROM":          "border-l-2 border-sky-300",
@@ -391,7 +392,8 @@ const CAT_BAR = {
   "Balance":       "border-l-2 border-amber-300",
   "Gait":          "border-l-2 border-purple-300",
   "Endurance":     "border-l-2 border-yellow-300",
-  "ADL":           "border-l-2 border-rose-300"
+  "ADL":           "border-l-2 border-rose-300",
+  "Breathing":     "border-l-2 border-indigo-300"
 };
 const LV_CLASS = {
   "Lv0 PROM/보호자":"lv0","Lv1 침상운동":"lv1","Lv2 앉은자세":"lv2","Lv3 선자세":"lv3","Lv4 보행훈련":"lv4","Lv5 유산소운동":"lv5"
@@ -406,6 +408,11 @@ const BODY_FILTERS = [
   {value:"trunk", label:"체간"}, {value:"neck", label:"목"}, {value:"shoulder", label:"어깨"}, {value:"elbow", label:"팔꿈치"}, {value:"wrist", label:"손목"},
   {value:"hand", label:"손"}, {value:"balance", label:"균형"}, {value:"gait", label:"보행"}, {value:"endurance", label:"유산소"}, {value:"functional", label:"기능"}
 ];
+/* 신체 필터에는 몸 부위만 보인다. 균형·보행 등은 목적 필터에 있다. */
+const NON_BODY_REGIONS = new Set(["balance","gait","endurance","functional"]);
+function bodyRegionsOf(e){ return [e.bodyRegion].concat(e.extraBodyRegions||[]).filter(r=>r&&!NON_BODY_REGIONS.has(r)); }
+const CAT_LABEL = {"PROM":"PROM","AROM":"AROM","Strengthening":"근력","Balance":"균형","Gait":"보행","Endurance":"지구력","ADL":"ADL","Breathing":"호흡"};
+function catLabel(c){ return CAT_LABEL[c]||c; }
 const PURPOSE_FILTERS = [
   {value:"전체", label:"전체"}, {value:"PROM", label:"PROM"}, {value:"ROM", label:"ROM"}, {value:"strength", label:"근력"},
   {value:"balance", label:"균형"}, {value:"gait", label:"보행"}, {value:"endurance", label:"지구력"}, {value:"ADL", label:"ADL"}, {value:"stretch", label:"스트레칭"}
@@ -477,7 +484,7 @@ function dailyFreqFields(kind, item){
     ?"w-24 rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-blue-400"
     :"w-16 rounded-lg border border-slate-200 bg-white px-1 py-1.5 text-center text-sm font-bold focus:border-blue-400";
   return `<select onchange="${onchange}" aria-label="${isPatient?"하루 횟수":"이 운동의 하루 횟수"}" class="${selectCls}">
-      <option value="" ${mode===""?"selected":""}>${isPatient?"선택 안 함":"기본"}</option>
+      <option value="" ${mode===""?"selected":""}>${isPatient?"선택 안 함":"공통 따름"}</option>
       <option value="1" ${mode==="1"?"selected":""}>하루 1회</option>
       <option value="2" ${mode==="2"?"selected":""}>하루 2회</option>
       <option value="3" ${mode==="3"?"selected":""}>하루 3회</option>
@@ -512,7 +519,7 @@ let state = {
   patientQuery:"",
   selected:[], patient:newPatientData(),
   savedPatients:loadSavedPatients(),
-  layoutMode:"1단 가로형", showQr:false, showChecklist:false, showPainLog:false, showFallWarning:false, showCaution:true, showImage:true, showDailyFreq:true, checklistWeeks:2, freqCustomTarget:null,
+  layoutMode:"1단 가로형", showQr:false, showChecklist:false, showPainLog:false, showFallWarning:true, showCaution:true, showImage:true, showDailyFreq:true, checklistWeeks:2, freqCustomTarget:null,
   preview:false, message:"", expandedId:null, therapistName:"", outputLang:"ko",
   editingPatientId:null,
   patientFlash:"",
@@ -556,7 +563,7 @@ function resetPatientScopedState(){
   state.cartDraftSelected=null;
   state.historyOpenId=null;
 }
-const DEFAULT_PRINT_SETTINGS = {layoutMode:"1단 가로형", showQr:false, showChecklist:false, showPainLog:false, showFallWarning:false, showCaution:true, showImage:true, showDailyFreq:true, checklistWeeks:2, outputLang:"ko"};
+const DEFAULT_PRINT_SETTINGS = {layoutMode:"1단 가로형", showQr:false, showChecklist:false, showPainLog:false, showFallWarning:true, showCaution:true, showImage:true, showDailyFreq:true, checklistWeeks:2, outputLang:"ko"};
 function applyPrintSettings(saved){
   const s={...DEFAULT_PRINT_SETTINGS};
   if(saved&&typeof saved==="object"){
@@ -778,7 +785,7 @@ async function restoreHistory(id){
   if(entry.dailyFreq) state.patient.dailyFreq=entry.dailyFreq;
   else delete state.patient.dailyFreq;
   state.freqCustomTarget=null;
-  state.patient.memo=entry.memo||DEFAULT_MEMO;
+  state.patient.memo=typeof entry.memo==="string"?entry.memo:DEFAULT_MEMO;
   state.patient.memoPreset=memoPresetFor(state.patient.memo);
   state.cartSelectMode=false;
   state.cartChecked=new Set();
@@ -1621,7 +1628,7 @@ function refreshTimeDisplays(){
   });
 }
 function categories(){
-  const ORDER=["전체","PROM","AROM","Strengthening","Balance","Gait","Endurance","ADL"];
+  const ORDER=["전체","PROM","AROM","Strengthening","Balance","Gait","Endurance","Breathing","ADL"];
   const present=new Set(exercises.map(e=>e.category));
   return ORDER.filter(c=>c==="전체"||present.has(c));
 }
@@ -1672,12 +1679,13 @@ function filtered(){
       (!state.showFavoritesOnly||favSet.has(e.id)) &&
       (state.category==="전체"||e.category===state.category) &&
       (lf==="전체"||e.level===lf) &&
-      (state.bodyFilter==="전체"||e.bodyRegion===state.bodyFilter) &&
+      (state.bodyFilter==="전체"||e.bodyRegion===state.bodyFilter||(e.extraBodyRegions||[]).includes(state.bodyFilter)) &&
       (state.purposeFilter==="전체"||(e.purposeTags||[]).includes(state.purposeFilter)) &&
       (state.tagFilter==="전체"||(e.diagnosisTags||[]).includes(state.tagFilter)) &&
       matchesQuery(e,q);
   });
-  // 핵심 운동을 앞에 둔다. 같은 묶음 안에서는 운동 번호 순서 그대로다.
+  list.sort((a,b)=>levelRank(a)-levelRank(b));
+  // 핵심 운동을 앞에 둔다. 같은 묶음 안에서는 자세 단계 순서 그대로다.
   if(preset&&preset.core&&state.presetShowAll) list.sort((a,b)=>preset.core.includes(b.id)-preset.core.includes(a.id));
   return list;
 }
@@ -2014,7 +2022,7 @@ function loadPatient(id,opts){
   syncSavedPatients();
   const r=state.savedPatients.find(x=>x.id===id);if(!r)return;
   resetPatientScopedState();
-  const loadedMemo=r.memo||DEFAULT_MEMO;
+  const loadedMemo=typeof r.memo==="string"?r.memo:DEFAULT_MEMO;
   const loaded={id:r.id,name:r.name||"",date:r.date||localDateString(),
     memo:loadedMemo,memoPreset:memoPresetFor(loadedMemo),note:r.note||"",patientNo:r.patientNo||""};
   const loadedFreq=normalizeDailyFreq(r.dailyFreq);
@@ -2043,7 +2051,7 @@ function duplicatePatient(id){
   const r=state.savedPatients.find(x=>x.id===id);if(!r)return;
   resetPatientScopedState();
   const base=(r.name||"이름 없는 환자").trim();
-  const copiedMemo=r.memo||DEFAULT_MEMO;
+  const copiedMemo=typeof r.memo==="string"?r.memo:DEFAULT_MEMO;
   const copied={id:"patient-"+Date.now(),name:base+" 복사본",
     date:localDateString(),memo:copiedMemo,memoPreset:memoPresetFor(copiedMemo),note:r.note||"",patientNo:""};
   const copiedFreq=normalizeDailyFreq(r.dailyFreq);
@@ -2461,7 +2469,7 @@ function render(){
 
         <!-- 앱 이름 -->
         <span class="text-sm font-black tracking-tight text-slate-800 shrink-0">운동숙제</span>
-        <span class="rounded-full bg-blue-50 text-blue-600 text-[10px] font-bold px-1.5 py-0.5 border border-blue-100 shrink-0" title="${VERSION_DATE}">${VERSION}</span>
+        <span class="rounded-full bg-blue-50 text-blue-600 text-[10px] font-bold px-1.5 py-0.5 border border-blue-100 shrink-0" title="${VERSION_DATE} 판">${VERSION}</span>
 
         <div class="flex-1 min-w-0"></div>
 
@@ -2470,10 +2478,6 @@ function render(){
 
         <!-- 액션 버튼 -->
         <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="saveCurrentPatient()" class="hidden sm:flex items-center gap-1 rounded-xl bg-blue-600 text-white text-xs font-semibold px-3 py-2 hover:bg-blue-700 transition-colors">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-            저장
-          </button>
           <button onclick="downloadPdf()" class="hidden sm:flex items-center gap-1 rounded-xl bg-emerald-600 text-white text-xs font-semibold px-3 py-2 hover:bg-emerald-700 transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
             PDF 저장
@@ -2488,11 +2492,6 @@ function render(){
 
       <!-- 작업 중인 환자 -->
       <div class="mx-auto max-w-5xl px-3 pb-2 no-print"><div id="patient-header-badge">${patientBarHTML()}</div></div>
-
-      <!-- ⑤ 단계 진행 바 -->
-      <div class="mx-auto max-w-5xl px-3 pb-2 no-print">
-        ${stepBar()}
-      </div>
 
       <!-- 데스크탑 탭 바 -->
       <div class="mx-auto max-w-5xl px-3 no-print hidden sm:block">
@@ -2641,8 +2640,8 @@ function renderExerciseResults(){
       <p class="text-xs text-slate-400 font-semibold">${list.length}개 운동</p>
       ${list.length>0?`
       <div class="flex gap-2">
-        <button onclick="addAllFiltered()" ${allAdded?"disabled":""} class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all ${allAdded?"bg-slate-100 text-slate-300 border-slate-100 cursor-default":"bg-blue-600 text-white border-blue-600 hover:bg-blue-700"}">＋ 전체 담기</button>
-        <button onclick="removeAllFiltered()" ${!anyAdded?"disabled":""} class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all ${!anyAdded?"bg-slate-100 text-slate-300 border-slate-100 cursor-default":"bg-white text-red-500 border-red-200 hover:bg-red-50"}">− 전체 해제</button>
+        <button onclick="addAllFiltered()" ${allAdded?"disabled":""} class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all ${allAdded?"bg-slate-100 text-slate-300 border-slate-100 cursor-default":"bg-blue-600 text-white border-blue-600 hover:bg-blue-700"}">＋ 보이는 ${list.length}개 담기</button>
+        <button onclick="removeAllFiltered()" ${!anyAdded?"disabled":""} class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all ${!anyAdded?"bg-slate-100 text-slate-300 border-slate-100 cursor-default":"bg-white text-red-500 border-red-200 hover:bg-red-50"}">− 보이는 운동 빼기</button>
       </div>`:""}
     </div>
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
@@ -2757,9 +2756,7 @@ function tabPatient(){
           <p class="mt-1 text-[11px] text-slate-400">직접 고친 문장은 출력 언어와 관계없이 입력한 그대로 인쇄됩니다. 기본 주의문구와 THA 고관절 주의만 고른 언어로 바뀝니다.</p>
         </div>
         <div class="flex gap-2 pt-1">
-          <button onclick="saveCurrentPatient()" class="flex-1 rounded-xl font-bold py-3 text-sm transition-colors text-white bg-blue-600 hover:bg-blue-700">
-            ${isEdit?"💾 수정 저장":"＋ 환자 추가"}
-          </button>
+          ${isEdit?`<p class="flex-1 rounded-xl bg-emerald-50 border border-emerald-100 px-3 py-3 text-xs font-bold text-emerald-700">✓ 입력하는 대로 자동 저장됩니다</p>`:`<button onclick="saveCurrentPatient()" class="flex-1 rounded-xl font-bold py-3 text-sm transition-colors text-white bg-blue-600 hover:bg-blue-700">＋ 환자 추가</button>`}
           <button onclick="state.tab=1;render()" class="rounded-xl border border-slate-200 text-slate-600 font-bold px-4 py-3 text-sm hover:bg-slate-50 transition-colors whitespace-nowrap">
             운동 선택 →
           </button>
@@ -2914,15 +2911,8 @@ function tabExercise(){
               return `<button onclick="state.level='${lv}';state.activePreset=null;state.bbsMode=false;renderExerciseResults()" class="px-3 py-1.5 rounded-full text-xs font-bold border-2 transition-all ${pillClass} ${isActive?"lvpill-active":"lvpill-inactive"}">${lv}</button>`;
             }).join("")}
           </div>
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            ${categories().map(c=>{
-              const catCls=CAT_CLASS[c]||"";
-              const isActive=state.category===c;
-              return `<button onclick="state.category='${c}';state.activePreset=null;state.bbsMode=false;renderExerciseResults()" class="px-2.5 py-1 rounded-full text-xs font-semibold border transition-all ${isActive?`${catCls} border-current`:"bg-white text-slate-500 border-slate-200 hover:border-slate-400"}">${c}</button>`;
-            }).join("")}
-          </div>
           <div class="rounded-xl bg-slate-50 border border-slate-100 p-3 space-y-2">
-            <div><span class="inline-block w-14 text-[11px] font-black text-slate-400">신체</span><span class="inline-flex flex-wrap gap-1.5 align-middle">${chipButtons(BODY_FILTERS,'bodyFilter',state.bodyFilter)}</span></div>
+            <div><span class="inline-block w-14 text-[11px] font-black text-slate-400">신체</span><span class="inline-flex flex-wrap gap-1.5 align-middle">${chipButtons(BODY_FILTERS.filter(x=>!NON_BODY_REGIONS.has(x.value)),'bodyFilter',state.bodyFilter)}</span></div>
             <div><span class="inline-block w-14 text-[11px] font-black text-slate-400">목적</span><span class="inline-flex flex-wrap gap-1.5 align-middle">${chipButtons(PURPOSE_FILTERS,'purposeFilter',state.purposeFilter)}</span></div>
             <div><span class="inline-block w-14 text-[11px] font-black text-slate-400">태그</span><span class="inline-flex flex-wrap gap-1.5 align-middle">${chipButtons(TAG_FILTERS,'tagFilter',state.tagFilter)}</span></div>
             <div class="flex items-center justify-between pt-1 border-t border-slate-200/70">
@@ -2936,13 +2926,13 @@ function tabExercise(){
         <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 p-4">
           <div class="flex items-center justify-between gap-3 flex-wrap">
             <div>
-              <p class="text-xs font-bold text-indigo-700">🧭 BBS 기반 추천</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">Berg Balance Scale 점수로 균형 수준에 맞는 운동을 필터링합니다. 점수는 환자 기록에 저장되고 유인물에는 나오지 않습니다.</p>
+              <p class="text-xs font-bold text-indigo-700">🧭 BBS 점수로 거르기</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Berg Balance Scale 점수에 맞는 운동만 보여 줍니다. 점수는 환자 기록에 저장되고 유인물에는 나오지 않습니다. 진단·목표까지 함께 고르려면 [추천/관리] 탭의 조건별 추천을 쓰세요(같은 점수를 씁니다).</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <input value="${esc(state.bbsScore)}" oninput="setBbsScore(this.value)" placeholder="0~56" class="w-20 rounded-xl border border-slate-200 px-3 py-2 text-sm text-center font-bold focus:border-indigo-400"/>
-              <button onclick="applyBbsMode()" class="rounded-xl bg-indigo-600 text-white px-3 py-2 text-xs font-bold hover:bg-indigo-700">추천보기</button>
-              <button onclick="addBbsRecommended()" class="rounded-xl border border-indigo-200 text-indigo-700 px-3 py-2 text-xs font-bold hover:bg-indigo-50">추천 담기</button>
+              <button onclick="applyBbsMode()" class="rounded-xl bg-indigo-600 text-white px-3 py-2 text-xs font-bold hover:bg-indigo-700">범위만 보기</button>
+              <button onclick="addBbsRecommended()" class="rounded-xl border border-indigo-200 text-indigo-700 px-3 py-2 text-xs font-bold hover:bg-indigo-50">범위 운동 담기</button>
               ${state.bbsMode?`<button onclick="clearBbsMode()" class="rounded-xl border border-slate-200 text-slate-500 px-3 py-2 text-xs font-bold hover:bg-slate-50">해제</button>`:""}
             </div>
           </div>
@@ -2958,7 +2948,7 @@ function tabExercise(){
               return `<button onclick="applyPreset('${p.name}')" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${isActive?"bg-blue-600 text-white border-blue-600":"border-slate-200 text-slate-600 hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700"}">${p.name}${isActive?" ✕":""}</button>`;
             }).join("")}
           </div>
-          ${state.activePreset?`<p class="text-[11px] text-blue-500 font-semibold mt-2">「${state.activePreset}」 운동만 표시 중 — 다시 클릭하면 해제</p>`:""}
+          ${state.activePreset?`<p class="text-[11px] text-blue-500 font-semibold mt-2">「${state.activePreset}」 운동을 오른쪽에 보여 줍니다. 아직 담지 않았습니다 — 목록 위 [＋ 보이는 N개 담기]를 누르세요. 다시 누르면 해제</p>`:""}
         </div>
 
         ${myPresetsHTML()}
@@ -3002,8 +2992,8 @@ function tabExercise(){
             <p class="text-xs text-slate-400 font-semibold">${list.length}개 운동</p>
             ${list.length>0?`
             <div class="flex gap-2">
-              <button onclick="addAllFiltered()" ${allAdded?"disabled":""} class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all ${allAdded?"bg-slate-100 text-slate-300 border-slate-100 cursor-default":"bg-blue-600 text-white border-blue-600 hover:bg-blue-700"}">＋ 전체 담기</button>
-              <button onclick="removeAllFiltered()" ${!anyAdded?"disabled":""} class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all ${!anyAdded?"bg-slate-100 text-slate-300 border-slate-100 cursor-default":"bg-white text-red-500 border-red-200 hover:bg-red-50"}">− 전체 해제</button>
+              <button onclick="addAllFiltered()" ${allAdded?"disabled":""} class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all ${allAdded?"bg-slate-100 text-slate-300 border-slate-100 cursor-default":"bg-blue-600 text-white border-blue-600 hover:bg-blue-700"}">＋ 보이는 ${list.length}개 담기</button>
+              <button onclick="removeAllFiltered()" ${!anyAdded?"disabled":""} class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all ${!anyAdded?"bg-slate-100 text-slate-300 border-slate-100 cursor-default":"bg-white text-red-500 border-red-200 hover:bg-red-50"}">− 보이는 운동 빼기</button>
             </div>`:""}
           </div>
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
@@ -3027,7 +3017,7 @@ function exerciseCardRow(e,idx){
   const bbsOut=bbsOutOfRange([e]).length>0;
   const activeP=presets.find(p=>p.name===state.activePreset);
   const isCore=!!(activeP&&activeP.core&&activeP.core.includes(e.id));
-  const bodyLabel=(BODY_FILTERS.find(x=>x.value===e.bodyRegion)||{}).label||e.bodyRegion||"";
+  const bodyLabel=bodyRegionsOf(e).map(r=>(BODY_FILTERS.find(x=>x.value===r)||{}).label||r).join("·");
   const purposeLabel=(e.purposeTags||[]).map(t=>(PURPOSE_FILTERS.find(x=>x.value===t)||{}).label||t).join(" · ");
 
   return `<div data-key="ex-${e.id}" class="ex-card-row border-b border-slate-100 last:border-0 transition-colors ${catBar}">
@@ -3037,24 +3027,19 @@ function exerciseCardRow(e,idx){
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
           <span class="text-sm font-bold text-slate-800">${esc(e.title)}</span>
-          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${catCls}">${esc(e.category)}</span>
+          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${catCls}">${esc(catLabel(e.category))}</span>
           <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${lvCls}">${esc(e.level)}</span>
           ${isCore?`<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-blue-600 text-white">핵심</span>`:""}
           ${bbsOut?`<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-red-50 text-red-700">BBS 범위 밖</span>`:""}
-          ${e.imagePriority?`<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">IMG-${esc(e.imagePriority)}</span>`:""}
         </div>
         <div class="text-xs text-slate-400 mt-0.5">${esc([doseText(e), e.isTimeBased?"":`${exerciseMinutes(selectedFromLibrary(e))}분`, e.side].filter(Boolean).join(" · "))}</div>
-        <div class="text-[10px] text-slate-400 mt-0.5 truncate">${bodyLabel?`신체: ${esc(bodyLabel)}`:""}${purposeLabel?` · 목적: ${esc(purposeLabel)}`:""}</div>
+        <div class="text-[10px] text-slate-400 mt-0.5 truncate">${esc([bodyLabel?`신체: ${bodyLabel}`:"",purposeLabel?`목적: ${purposeLabel}`:""].filter(Boolean).join(" · "))}</div>
       </div>
       <button onclick="event.stopPropagation();${added?"removeExerciseSilent("+e.id+")":"addExercise("+e.id+")"}" class="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center font-bold text-base transition-all ${added?"bg-blue-100 text-blue-600 hover:bg-red-50 hover:text-red-400":"bg-blue-600 text-white hover:bg-blue-700 active:scale-95"}">${added?"✓":"＋"}</button>
     </div>
     ${expanded?`<div class="px-4 pb-4 space-y-2 anim-fadeup">
       <p class="text-xs text-slate-500"><b class="text-slate-700">목표:</b> ${esc(e.target)}</p>
-      <div class="grid sm:grid-cols-3 gap-2 text-[11px]">
-        <div class="rounded-lg bg-slate-50 border border-slate-100 px-2 py-1"><b>crop</b> ${esc(e.cropType||"-")}</div>
-        <div class="rounded-lg bg-slate-50 border border-slate-100 px-2 py-1"><b>arrow</b> ${esc(e.arrowType||"-")}</div>
-        <div class="rounded-lg bg-slate-50 border border-slate-100 px-2 py-1"><b>tag</b> ${esc((e.diagnosisTags||[]).join(", "))}</div>
-      </div>
+      ${(e.diagnosisTags||[]).length?`<p class="text-[11px] text-slate-500"><b class="text-slate-700">대상:</b> ${esc(e.diagnosisTags.map(t=>labelFromList(TAG_FILTERS,t)).join(", "))}</p>`:""}
       <div class="rounded-xl bg-slate-50 p-3 text-sm text-slate-700 leading-6"><b>방법: </b>${esc(e.description)}</div>
       ${e.caution?`<div class="rounded-xl bg-amber-50 p-3 text-xs text-amber-800 leading-5"><b>⚠ 주의: </b>${esc(e.caution)}</div>`:""}
     </div>`:""}
@@ -3121,7 +3106,7 @@ const LEVEL_SORT_ORDER = {
   "Lv0 PROM/보호자":0, "Lv1 침상운동":1, "Lv2 앉은자세":2,
   "Lv3 선자세":3, "Lv4 보행훈련":4, "Lv5 유산소운동":5
 };
-const PURPOSE_SORT_ORDER = ["PROM","ROM","AROM","Stretching","Strengthening","ADL","Balance","Gait","Endurance"];
+const PURPOSE_SORT_ORDER = ["PROM","Breathing","ROM","AROM","Stretching","Strengthening","ADL","Balance","Gait","Endurance"];
 function levelRank(e){ return LEVEL_SORT_ORDER[e.level] ?? 99; }
 function purposeRank(e){
   const tags=e.purposeTags||[];
@@ -3133,7 +3118,7 @@ function purposeRank(e){
 function difficultyRank(e){
   // 실제 환자에게 느껴지는 난이도: 자세 레벨 → 운동 목적 → ID 순으로 안정 정렬
   const base=levelRank(e)*10;
-  const add={"PROM":0,"ROM":1,"AROM":2,"Stretching":2,"ADL":3,"Strengthening":4,"Balance":5,"Gait":6,"Endurance":7}[e.category] ?? 5;
+  const add={"PROM":0,"Breathing":1,"ROM":1,"AROM":2,"Stretching":2,"ADL":3,"Strengthening":4,"Balance":5,"Gait":6,"Endurance":7}[e.category] ?? 5;
   return base+add;
 }
 function cartWorkingList(){
@@ -3171,7 +3156,7 @@ function sortCart(mode){
     return levelRank(a)-levelRank(b) || purposeRank(a)-purposeRank(b) || (a.imagePriority||'Z').localeCompare(b.imagePriority||'Z') || a.id-b.id || a._orig-b._orig;
   }).map(({_orig,...x})=>x);
   const after=state.selected.map(x=>x.id).join(',');
-  if(before!==after){ autoSave(); showMessage(mode==='difficulty'?'난이도순으로 정렬했습니다.':mode==='posture'?'자세/레벨순으로 정렬했습니다.':'추천 순서로 정렬했습니다.'); }
+  if(before!==after){ autoSave(); showMessage(mode==='difficulty'?'난이도순으로 정렬했습니다.':mode==='posture'?'자세/레벨순으로 정렬했습니다.':'자세 순서로 정렬했습니다.'); }
   renderMain();
 }
 function moveCheckedCart(direction){
@@ -3265,10 +3250,8 @@ function tabCart(){
     ${state.selected.length>1&&!sel?`
     <div class="flex items-center gap-2 flex-wrap bg-white rounded-xl border border-slate-200 px-4 py-2.5">
       <span class="text-[11px] font-bold text-slate-500 mr-1">정렬</span>
-      <button onclick="sortCart('difficulty')" class="rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 hover:bg-slate-100">난이도순</button>
-      <button onclick="sortCart('posture')" class="rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 hover:bg-slate-100">자세/레벨순</button>
-      <button onclick="sortCart('ai')" class="rounded-lg bg-blue-600 text-white text-xs font-bold px-3 py-1.5 hover:bg-blue-700">추천 순서</button>
-      <span class="text-[11px] text-slate-400">PROM → 침상 → 앉기 → 서기 → 보행 → 유산소 흐름</span>
+      <button onclick="sortCart('ai')" class="rounded-lg bg-blue-600 text-white text-xs font-bold px-3 py-1.5 hover:bg-blue-700">자세 순서로 정렬</button>
+      <span class="text-[11px] text-slate-400">보호자 운동 → 누워서 → 앉아서 → 서서 → 걷기 → 유산소. 같은 자세에서는 관절운동 → 근력 → 균형 → 보행</span>
     </div>`:""}
 
     ${state.selected.length>0&&!sel?bbsWarningHTML(state.selected):""}
@@ -3310,7 +3293,7 @@ function tabCart(){
             <div class="min-w-0 w-full flex-1 keep-ko">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-bold text-sm keep-ko ${sel&&checked?"text-red-600":"text-slate-800"}">${esc(item.title)}</span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${catCls}">${esc(item.category)}</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${catCls}">${esc(catLabel(item.category))}</span>
               </div>
               <p class="text-xs text-slate-400 mt-0.5">${esc(item.level)}</p>
             </div>
@@ -3353,7 +3336,7 @@ function tabCart(){
               <div class="flex flex-col items-center gap-0.5">
                 <span class="text-[9px] text-slate-400 font-semibold">좌/우</span>
                 <select onchange="updateSelectedSideSilent(${item.id},this.value)"
-                  class="w-20 rounded-lg border border-slate-200 bg-white px-1 py-1.5 text-xs font-bold focus:border-blue-400 transition-colors">
+                  class="w-24 rounded-lg border border-slate-200 bg-white px-1 py-1.5 text-xs font-bold focus:border-blue-400 transition-colors">
                   ${sideSelectOptions(item.side)}
                 </select>
               </div>
@@ -3392,7 +3375,7 @@ function tabPrint(){
         <div class="space-y-3">
           ${[
             ["showChecklist","체크표 포함","요일별 운동 수행 체크"],
-            ["showFallWarning","낙상 고위험군 주의멘트","출력물 상단 안전 주의사항 표시"],
+            ["showFallWarning","맨 위 안전 문구","담은 운동에 맞는 낙상·호흡·통증 주의 문구를 유인물 맨 위에 표시"],
             ["showPainLog","통증기록 포함","운동 전후 NRS·피로도 기록"],
             ["showCaution","개별 주의사항 표시","각 운동 카드의 주의사항 문구 출력"],
             ["showImage","운동 사진 표시","각 운동 카드의 이미지/이모지 출력"],
@@ -3453,16 +3436,17 @@ function tabPrint(){
             <span class="text-slate-500 shrink-0">예상 소요시간</span>
             <span class="font-semibold text-right" data-session-time>${esc(sessionTimeText())}</span>
           </div>
-          <div class="flex justify-between py-2">
+          <div class="flex justify-between py-2 border-b border-slate-100">
             <span class="text-slate-500">레이아웃</span>
             <span class="font-semibold">${state.layoutMode}</span>
           </div>
+          <div class="flex justify-between py-2">
+            <span class="text-slate-500">출력 언어</span>
+            <span class="font-semibold">${esc(OUTPUT_LANG_NAMES[outputLang()]||outputLang())}</span>
+          </div>
         </div>
         <div class="mt-5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            ${outputLangControl()}
-          </div>
-          <p class="text-[11px] text-slate-400">인쇄와 미리보기만 바뀝니다. 환자 이름, 치료사 이름, 직접 입력한 메모는 그대로 인쇄됩니다.</p>
+          <p class="text-[11px] text-slate-400">출력 언어는 화면 맨 위에서 바꿉니다. 인쇄와 미리보기만 바뀌고, 환자 이름, 치료사 이름, 직접 입력한 메모는 그대로 인쇄됩니다.</p>
           <button onclick="state.preview=true;render()" class="w-full rounded-xl bg-slate-800 text-white font-bold py-3 text-sm hover:bg-slate-700 transition-colors">🖨️ 미리보기 / 인쇄</button>
           <button onclick="downloadPdf()" class="w-full rounded-xl bg-emerald-600 text-white font-bold py-3 text-sm hover:bg-emerald-700 transition-colors">📄 PDF 저장 (새 창)</button>
         </div>
@@ -3503,7 +3487,6 @@ function tabAiAdmin(){
           <h2 class="text-xl font-black text-slate-800">🧭 조건별 추천</h2>
           <p class="text-sm text-slate-500 mt-1">진단·기능 수준·목표에 맞춰 정해진 규칙으로 운동을 고릅니다. 인공지능이 판단하지 않으며 외부로 보내는 자료가 없습니다.</p>
         </div>
-        <div class="text-xs text-slate-500 bg-white/70 rounded-xl px-3 py-2 border border-white">v${VERSION.replace('v','')} · 운동 ${exercises.length}개 · 이미지 ${comp.imageReady}개</div>
       </div>
     </section>
 
@@ -3526,7 +3509,7 @@ function tabAiAdmin(){
               ${goalOptions.map(v=>`<option value="${v}" ${profile.goal===v?"selected":""}>${esc(labelFromList(PURPOSE_FILTERS,v))}</option>`).join("")}
             </select>
           </label>
-          <label class="text-xs font-bold text-slate-500">BBS 점수 <span class="text-slate-300">선택</span>
+          <label class="text-xs font-bold text-slate-500">BBS 점수 <span class="text-slate-300">선택 · 운동 선택 탭과 같은 값</span>
             <input type="number" min="0" max="56" value="${esc(profile.bbs)}" oninput="setBbsScore(this.value)" placeholder="0~56" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm"/>
           </label>
         </div>
@@ -3534,8 +3517,8 @@ function tabAiAdmin(){
           <textarea oninput="setAiProfile('note',this.value)" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm h-20" placeholder="예: 낙상위험 높음, 무릎통증, 보호자 동행">${esc(profile.note)}</textarea>
         </label>
         <div class="flex flex-wrap gap-2 mt-3">
-          <button onclick="recommendAiExercises()" class="rounded-xl bg-indigo-600 text-white font-bold px-4 py-2.5 text-sm hover:bg-indigo-700">추천 실행</button>
-          <button onclick="addAiRecommended()" ${resultExercises.length===0?"disabled":""} class="rounded-xl border border-indigo-200 text-indigo-700 font-bold px-4 py-2.5 text-sm hover:bg-indigo-50 disabled:opacity-40">추천 담기</button>
+          <button onclick="recommendAiExercises()" class="rounded-xl bg-indigo-600 text-white font-bold px-4 py-2.5 text-sm hover:bg-indigo-700">조건으로 찾기</button>
+          <button onclick="addAiRecommended()" ${resultExercises.length===0?"disabled":""} class="rounded-xl border border-indigo-200 text-indigo-700 font-bold px-4 py-2.5 text-sm hover:bg-indigo-50 disabled:opacity-40">찾은 운동 담기</button>
           <button onclick="buildAiLeaflet()" ${resultExercises.length===0?"disabled":""} class="rounded-xl bg-slate-800 text-white font-bold px-4 py-2.5 text-sm hover:bg-slate-700 disabled:opacity-40">맞춤 리플릿 구성</button>
         </div>
         ${resultExercises.length?`<div class="mt-4 rounded-xl bg-slate-50 border border-slate-100 p-3"><p class="text-xs font-bold text-slate-500 mb-2">추천 결과 ${resultExercises.length}개</p><div class="flex flex-wrap gap-1.5">${resultExercises.map(e=>`<span class="text-xs rounded-full bg-white border border-slate-200 px-2 py-1">${esc(e.title)}</span>`).join("")}</div></div>`:""}
@@ -3553,7 +3536,9 @@ function tabAiAdmin(){
       </div>
     </section>
 
-    <section class="grid lg:grid-cols-2 gap-4">
+    <details class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+      <summary class="cursor-pointer text-sm font-bold text-slate-500">관리자용: 운동 그림 제작·운동 자료 <span class="font-normal text-slate-400">(평소 처방에는 쓰지 않습니다 · ${VERSION} · 운동 ${exercises.length}개 · 그림 ${comp.imageReady}개)</span></summary>
+    <section class="grid lg:grid-cols-2 gap-4 mt-4">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
         <h3 class="font-black text-slate-800 mb-3">운동 그림 제작용 프롬프트</h3>
         <label class="text-xs font-bold text-slate-500">운동 선택
@@ -3590,6 +3575,7 @@ function tabAiAdmin(){
         </div>
       </div>
     </section>
+    </details>
   </div>`;
 }
 
@@ -3607,6 +3593,7 @@ function setOutputLang(value){
   autoSave();
   render();
 }
+const OUTPUT_LANG_NAMES={ko:"한국어",en:"English",ja:"日本語",ar:"العربية"};
 function outputLangControl(){
   const lang=outputLang();
   return `<label class="flex items-center gap-2 shrink-0">
@@ -3807,7 +3794,6 @@ function leafletHTML(){
           <div class="flex items-baseline gap-2 flex-wrap">
             <span class="text-xs text-slate-400 font-bold shrink-0">${exerciseIndexLabel(i)}</span>
             <h2 class="text-base font-black leading-tight">${outText(fields.title)}</h2>
-            <span class="text-xs text-slate-500 shrink-0">· ${esc(fields.level)}</span>
           </div>
           <p class="text-xs text-slate-500 mt-0.5" style="white-space:normal;overflow:visible;">${tPrint("method")}: ${outText(fields.description)}</p>
           ${state.showCaution && item.caution
@@ -3852,7 +3838,7 @@ function leafletHTML(){
           ? `<div class="flex shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-slate-100 ${imageClass}">${picture}</div>`
           : ""}
         <div>
-          <div class="text-xs font-bold text-slate-400 mb-1">${exerciseIndexLabel(i)} · ${esc(fields.level)}</div>
+          <div class="text-xs font-bold text-slate-400 mb-1">${exerciseIndexLabel(i)}</div>
           <h2 class="${isLarge ? "text-2xl" : "text-xl"} font-black">${outText(fields.title)}</h2>
           <p class="mt-1 text-xs font-semibold text-slate-500">${tPrint("goal")}: ${esc(fields.target)}</p>
           <div class="mt-2 inline-block rounded-xl border-2 border-slate-900 px-3 py-1.5 ${isLarge ? "text-2xl" : "text-base"} font-black keep-ko" style="white-space:normal;line-height:1.35;">${sidePrintPrefix(item.side)}${esc(leafletDoseText(item))}</div>
@@ -3887,7 +3873,7 @@ function leafletHTML(){
       :`<div class="${isGrid?"leaflet-grid":isWide?"space-y-2":"space-y-4"}">${state.selected.map((item,i)=>articleHTML(item,i)).join("")}</div>`}
     ${state.showChecklist&&state.selected.length>0?checklistHTML():""}
     ${state.showPainLog&&state.selected.length>0?painHTML():""}
-    <div class="mt-5 rounded-2xl border-2 border-slate-900 p-4"><h3 class="mb-2 font-black ${isLarge?"text-2xl":""}">${esc(tPrint("generalCaution"))}</h3><p class="${isLarge?"text-xl leading-9":"leading-7 text-sm"}">${outText(printedMemo())}</p></div>
+    ${String(printedMemo()).trim()?`<div class="mt-5 rounded-2xl border-2 border-slate-900 p-4"><h3 class="mb-2 font-black ${isLarge?"text-2xl":""}">${esc(tPrint("generalCaution"))}</h3><p class="${isLarge?"text-xl leading-9":"leading-7 text-sm"}">${outText(printedMemo())}</p></div>`:""}
   </div>`;
 }
 

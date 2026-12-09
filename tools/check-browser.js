@@ -44,7 +44,7 @@ let chrome=null;
   const leak=await ev(`
     newPatient();
     state.patient.name="가환자";addExercise(5);addExercise(44);
-    setField("showFallWarning",true);setField("showChecklist",true);setField("layoutMode","큰 글씨형");setOutputLang("en");
+    setField("showFallWarning",false);setField("showChecklist",true);setField("layoutMode","큰 글씨형");setOutputLang("en");
     state.aiProfile={diagnosis:"tka",functionLevel:"standing",goal:"gait",bbs:"12",note:"가환자 메모"};state.bbsScore="12";recommendAiExercises();
     enterCartEditMode();
     const a=state.patient.id;
@@ -54,9 +54,9 @@ let chrome=null;
     const b=state.patient.id,note=state.patient.note;
     loadPatient(a);
     return {blank,note,back:{n:state.patient.name,fall:state.showFallWarning,lay:state.layoutMode,lang:state.outputLang,sel:state.selected.map(x=>x.id).join(),ai:state.aiProfile.note},a,b};`);
-  ok(JSON.stringify(leak.blank)===JSON.stringify({note:"",bbs:"",res:0,text:"",fall:false,chk:false,lay:"1단 가로형",lang:"ko",draft:null,sel:0}),'새 환자에 앞 환자 값이 남음: '+JSON.stringify(leak.blank));
+  ok(JSON.stringify(leak.blank)===JSON.stringify({note:"",bbs:"",res:0,text:"",fall:true,chk:false,lay:"1단 가로형",lang:"ko",draft:null,sel:0}),'새 환자에 앞 환자 값이 남음: '+JSON.stringify(leak.blank));
   ok(leak.note==='','앞 환자 메모가 다음 환자에 들어감: '+leak.note);
-  ok(leak.back.n==='가환자'&&leak.back.fall===true&&leak.back.lay==='큰 글씨형'&&leak.back.lang==='en'&&leak.back.sel==='5,44'&&leak.back.ai==='','환자를 다시 열 때 값이 다름: '+JSON.stringify(leak.back));
+  ok(leak.back.n==='가환자'&&leak.back.fall===false&&leak.back.lay==='큰 글씨형'&&leak.back.lang==='en'&&leak.back.sel==='5,44'&&leak.back.ai==='','환자를 다시 열 때 값이 다름: '+JSON.stringify(leak.back));
   const del=await ev(`loadPatient("${leak.b}");state.patient.note="x";deletePatient("${leak.b}");newPatient();await new Promise(r=>setTimeout(r,800));return {left:state.savedPatients.map(p=>p.name).join(),stored:JSON.parse(localStorage.getItem(STORAGE_KEY)).length,name:state.patient.name};`);
   ok(del.left==='가환자'&&del.stored===1&&del.name==='','지운 환자가 되살아남: '+JSON.stringify(del));
 
@@ -313,6 +313,64 @@ let chrome=null;
   const boot=await ev(`const p=state.savedPatients[0]||{};return {n:state.savedPatients.length,bbs:p.bbsScore,h:(p.history||[]).length,msg:/되살렸습니다/.test(state.message)};`);
   ok(boot.n===1&&boot.bbs===41&&boot.h===1&&boot.msg,'앱을 열 때 예전 버전이 지운 값을 되살리지 못함: '+JSON.stringify(boot));
 
+  // ── 비운 공통 주의사항은 불러와도 빈칸 (v2.75)
+  const memo=await ev(`
+    localStorage.clear();state.savedPatients=[];newPatient();
+    state.patient.name="빈주의";onMemoInput("");addExercise(5);autoSave();
+    recordPrescription("manual");await new Promise(r=>setTimeout(r,20));
+    onMemoInput("다른 문구");autoSave();const id=state.patient.id;
+    const out={};
+    newPatient();loadPatient(id);out.load=state.patient.memo;
+    const p=restoreHistory(state.patient.history[0].id);await new Promise(r=>setTimeout(r,30));resolveChoice("ok");await p;
+    out.hist=state.patient.memo;out.preset=state.patient.memoPreset;
+    duplicatePatient(id);out.copy=state.patient.memo;
+    newPatient();loadPatient(id);out.reload=state.patient.memo;
+    const list=JSON.parse(localStorage.getItem(STORAGE_KEY));list.push({id:"patient-nomemo",name:"옛기록",date:"2026-01-01",selected:[{id:5}]});
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(list));syncSavedPatients();
+    loadPatient("patient-nomemo");out.old=state.patient.memo===DEFAULT_MEMO;
+    newPatient();out.fresh=state.patient.memo===DEFAULT_MEMO;
+    return out;`);
+  ok(memo.load==="다른 문구"&&memo.hist===""&&memo.preset===""&&memo.copy===""&&memo.reload===""&&memo.old&&memo.fresh,"비운 공통 주의사항이 불러올 때 기본 문구로 바뀜: "+JSON.stringify(memo));
+  // ── 사용성 정리 (v2.75)
+  const ux=await ev(`
+    localStorage.clear();state.savedPatients=[];newPatient();state.tab=0;render();
+    const q=s=>document.querySelector(s), txt=s=>(q(s)||{}).textContent||"";
+    const out={};
+    out.noHeaderSave=![...document.querySelectorAll("header button")].some(b=>/saveCurrentPatient/.test(b.getAttribute("onclick")||""));
+    out.noStep=!document.querySelector(".step-current,.step-pending,.step-done");
+    out.addBtn=txt("main").includes("＋ 환자 추가");
+    state.patient.name="사용성";autoSave();render();
+    out.autoNote=txt("main").includes("입력하는 대로 자동 저장됩니다")&&!txt("main").includes("수정 저장");
+    state.tab=1;render();
+    const panel=txt("#filter-panel");
+    out.noEnCat=!/Strengthening|Endurance/.test(panel);
+    const bodyRow=[...document.querySelectorAll("#filter-panel span")].find(x=>x.textContent.trim()==="신체").parentElement.textContent;
+    out.bodyOnly=!/균형|보행|유산소|기능/.test(bodyRow);
+    out.noImgBadge=!/IMG-[ABC]/.test(txt("#exercise-results"));
+    state.bodyFilter="knee";out.kneeHasProm=filtered().some(e=>e.id===2);state.bodyFilter="전체";
+    const ranks=filtered().map(levelRank);out.sorted=ranks.every((r,i)=>!i||ranks[i-1]<=r);
+    out.cats=[65,66,75].map(i=>catLabel(exerciseById(i).category)).join();
+    await applyPreset("Stroke 경증");await new Promise(r=>setTimeout(r,30));resolveChoice&&state.choiceDialog&&resolveChoice("cancel");
+    renderExerciseResults();
+    const addBtn=[...document.querySelectorAll("#exercise-results button")].find(b=>/보이는 \\d+개 담기/.test(b.textContent));
+    out.presetBtn=!!addBtn;
+    state.selected=[];await addAllFiltered();out.presetAdded=state.selected.length===presets.find(p=>p.name==="Stroke 경증").core.length;
+    state.tab=2;render();
+    out.oneSort=document.querySelectorAll("main button[onclick^=\\"sortCart\\"]").length===1&&txt("main").includes("자세 순서로 정렬");
+    out.labels=txt("main").includes("표시 안 함")&&txt("main").includes("공통 따름")&&!txt("main").includes("미선택");
+    state.tab=3;render();
+    out.oneLang=document.querySelectorAll("select[aria-label=\\"출력 언어\\"]").length===1;
+    out.fallDefault=state.showFallWarning===true;
+    const d=document.createElement("div");d.innerHTML=leafletHTML();
+    out.noLv=!/Lv\\d/.test(d.textContent);out.banner=d.textContent.includes("⚠ 낙상 위험");
+    onMemoInput("");d.innerHTML=leafletHTML();out.noMemoBox=!d.textContent.includes("공통 주의사항");
+    onMemoInput("메모");d.innerHTML=leafletHTML();out.memoBox=d.textContent.includes("공통 주의사항");
+    state.tab=4;render();
+    const det=q("main details");out.devHidden=!!det&&!det.open&&det.textContent.includes("운동 그림 제작용 프롬프트")&&det.textContent.includes("운동 라이브러리 관리");
+    out.recNames=txt("main").includes("조건으로 찾기")&&txt("main").includes("찾은 운동 담기");
+    state.tab=0;deletePatient(state.patient.id);
+    return out;`);
+  ok(Object.entries(ux).every(([k,v])=>k==="cats"?v==="보행,보행,호흡":v===true),"사용성 정리가 다름: "+JSON.stringify(ux));
   // ── 백업 가져오기 뒤 화면의 환자 (v2.74)
   const imp=await ev(`
     localStorage.clear();state.savedPatients=[];newPatient();
