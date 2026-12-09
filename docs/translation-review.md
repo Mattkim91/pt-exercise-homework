@@ -37,6 +37,8 @@
 - **89.** 승인 용량은 5분 × 1세트이고 시간 기준입니다. 다른 시간 운동(70–72)과 같이 유인물에는 5분만 표시됩니다. 적응 후 8–10분은 기본값에 넣지 않았습니다. 45번 서서 제자리 발 들기와 제목을 구분했습니다.
 - **90.** 승인 용량은 20–30초 유지 × 3세트입니다. 기본값은 범위의 시작인 20초이고, 치료사가 초를 바꿀 수 있습니다. 신전 선호 요통과 협착은 환자 문장으로 풀었습니다.
 - **91.** 승인된 매핑 그대로 10초 유지 × 5세트입니다. 초는 치료사가 바꿀 수 있습니다. THA 프리셋에는 넣지 않았습니다.
+- **92-97.** v2.77에서 추가한 절단 운동 6개(92–97)는 한국어 이름·목표·방법·주의부터 AI 초안이며 Matt 검토 전입니다. 영어·일본어·아랍어도 검토 전입니다. 그림은 아직 없어 이모지로 표시합니다. 환자 문장에서는 '절단측 다리', '절단 부위'로 쓰고 '断端'처럼 환자에게 낯선 말은 피했습니다.
+- **bk-ak.** BK·AK 절단 자세 주의는 기본 주의문구 뒤에 자세 주의 세 문장을 붙였습니다. BK는 무릎 굽힘 구축, AK는 고관절 굽힘·벌림 구축을 막는 자세만 적었고 의지 착용·단단 감기(붕대)는 넣지 않았습니다.
 - **ar.** 아랍어(v2.68)는 AI가 작성한 초안이며 Matt 검토 전이고 아랍어 원어민 확인도 받지 않았습니다. 환자에게 쓰기 전에 의료통역사 등 아랍어를 읽는 사람의 확인이 필요합니다. 지역 방언이 아닌 현대 표준 아랍어이고, 명령형은 아랍어 안내문에서 흔한 남성 단수형입니다(여성 환자에게도 같은 문장이 인쇄됩니다).
 - **ar-num.** 아랍어 숫자는 치료사가 확인할 수 있게 0–9를 씁니다. 용량은 '반복: 10 × 세트: 2'처럼 이름표를 붙여 숫자가 항상 보이게 했습니다. 다만 초·분은 1과 2일 때 아랍어 문법대로 낱말로 적습니다. 날짜의 달 이름은 걸프·이집트식(يناير, فبراير …)입니다.
 - **ar-rtl.** 아랍어 유인물은 오른쪽에서 왼쪽으로 배치합니다. 그림은 좌우를 뒤집지 않습니다. 환자 이름처럼 번역하지 않는 글자는 원래 방향 그대로 인쇄합니다. 통증 숫자 0–10은 오른쪽부터 읽습니다.
@@ -151,7 +153,25 @@
 | 日本語 | 痛みやめまいなどの症状が出たら、いったん中止して十分に休んでください。人工股関節の手術後の一般的な注意: 股関節を90度より深く曲げないでください。脚を体の真ん中の線より内側に寄せたり、脚を組んだりしないでください。膝とつま先を内側にひねらないでください。 |
 | العربية | إذا شعرت بألم أو دوخة أو أعراض مشابهة فتوقّف قليلًا واسترح راحة كافية. تنبيهات عامة بعد جراحة استبدال مفصل الورك: لا تثنِ مفصل الورك أكثر من 90 درجة. لا تقرّب ساقك إلى ما بعد خط منتصف الجسم ولا تضع ساقًا فوق الأخرى. لا تُدِر الركبة وأصابع القدم نحو الداخل. |
 
-## 운동 91개
+#### BK 절단 자세 주의
+
+| 언어 | 문장 |
+| --- | --- |
+| 한국어 | 통증이나 어지럼증 등의 증상 발생 시 잠시 중단하고 충분한 휴식을 취해주세요. 무릎 아래 절단 후 자세 주의: 절단측 무릎 아래에 베개를 받치지 마세요. 앉아 있을 때도 절단측 무릎을 오래 굽혀 두지 말고 펴서 받쳐 두세요. 절단 부위를 침대나 휠체어 밖으로 늘어뜨리지 마세요. |
+| English | If you get pain, dizziness, or similar symptoms, pause and rest until you feel better. Position care after a below-knee amputation: do not put a pillow under the knee on the amputated side. When you sit, do not keep that knee bent for long; support it straight. Do not let the amputated limb hang over the edge of the bed or wheelchair. |
+| 日本語 | 痛みやめまいなどの症状が出たら、いったん中止して十分に休んでください。膝下切断のあとの姿勢の注意: 切断側の膝の下に枕を入れないでください。座っているときも、切断側の膝を長く曲げたままにせず、伸ばして支えてください。切断した脚をベッドや車いすの端から垂らさないでください。 |
+| العربية | إذا شعرت بألم أو دوخة أو أعراض مشابهة فتوقّف قليلًا واسترح راحة كافية. تنبيهات للوضعية بعد البتر تحت الركبة: لا تضع وسادة تحت ركبة الجهة المبتورة. عند الجلوس لا تُبقِ تلك الركبة مثنية لوقت طويل، بل اسندها مستقيمة. لا تدع الطرف المبتور يتدلّى من حافة السرير أو الكرسي المتحرك. |
+
+#### AK 절단 자세 주의
+
+| 언어 | 문장 |
+| --- | --- |
+| 한국어 | 통증이나 어지럼증 등의 증상 발생 시 잠시 중단하고 충분한 휴식을 취해주세요. 무릎 위 절단 후 자세 주의: 절단측 허벅지 아래나 다리 사이에 베개를 받치지 마세요. 절단측 다리를 바깥쪽으로 벌려 두지 마세요. 오래 앉아만 있지 말고 하루에 여러 번 엎드려 누우세요. |
+| English | If you get pain, dizziness, or similar symptoms, pause and rest until you feel better. Position care after an above-knee amputation: do not put a pillow under the thigh on the amputated side or between your legs. Do not let the amputated leg rest spread out to the side. Do not sit for long stretches; lie face down several times a day. |
+| 日本語 | 痛みやめまいなどの症状が出たら、いったん中止して十分に休んでください。膝上切断のあとの姿勢の注意: 切断側の太ももの下や脚の間に枕を入れないでください。切断側の脚を外側に開いたままにしないでください。長く座り続けず、1日に何回かうつ伏せになってください。 |
+| العربية | إذا شعرت بألم أو دوخة أو أعراض مشابهة فتوقّف قليلًا واسترح راحة كافية. تنبيهات للوضعية بعد البتر فوق الركبة: لا تضع وسادة تحت فخذ الجهة المبتورة أو بين ساقيك. لا تترك الساق المبتورة مفتوحة إلى الخارج. لا تجلس لفترات طويلة، واستلقِ على بطنك عدة مرات في اليوم. |
+
+## 운동 97개
 
 ### 1. 발목 수동관절운동
 
@@ -1372,3 +1392,93 @@
 | 목표 | 체간 안정, 고관절·무릎 90도 자세에서 복부·고관절 굴곡근 지구력 | Steady the trunk, and build endurance in the belly and hip-lifting muscles with the hips and knees at 90 degrees. | 体幹を安定させ、股関節と膝を90度にした姿勢で、お腹と股関節を曲げる筋肉の持久力をつけます。 | تثبيت الجذع وزيادة قدرة عضلات البطن والعضلات التي ترفع الفخذ على التحمّل، مع ثني الورك والركبة 90 درجة. |
 | 방법 | 바로 누워 두 팔을 몸 옆에 둡니다. 양쪽 엉덩이와 무릎을 각각 직각(90도)으로 구부려 다리를 침대에서 들어 올립니다. 허벅지는 천장 쪽으로 세우고, 정강이는 침대와 나란히 수평이 되게 합니다. 허리가 바닥에서 뜨지 않게 유지한 채, 숨을 참지 말고 편하게 숨 쉬며 자세를 유지했다가, 천천히 다리를 내립니다. | Lie on your back with both arms by your sides. Bend both hips and both knees to a right angle (90 degrees) and lift the legs off the bed. Point the thighs toward the ceiling, and keep the shins level with the bed. Do not let your lower back lift off the floor. Do not hold your breath. Breathe comfortably while you hold the position, then lower the legs slowly. | 仰向けになり、両腕を体の横に置きます。両方の股関節と膝をそれぞれ直角（90度）に曲げ、脚をベッドから持ち上げます。太ももは天井の方へ立て、すねはベッドと平行に水平にします。腰が床から浮かないようにしたまま、息を止めず楽に呼吸しながら姿勢を保ち、ゆっくり脚を下ろします。 | استلقِ على ظهرك وذراعاك بجانب جسمك. اثنِ الوركين والركبتين بزاوية قائمة (90 درجة) وارفع ساقيك عن السرير. اجعل الفخذين متجهين نحو السقف، والجزء السفلي من الساقين أفقيًا موازيًا للسرير. لا تدع أسفل ظهرك يرتفع، ولا تحبس أنفاسك، بل تنفّس براحة واثبت، ثم أنزل ساقيك ببطء. |
 | 주의 | 허리가 바닥에서 뜨거나 허리 통증이 생기면 즉시 다리를 내리고 중단하세요. 숨을 참거나 목을 들어 올리지 마세요. | If your lower back lifts off the floor or your lower back starts to hurt, lower the legs right away and stop. Do not hold your breath or lift your head. | 腰が床から浮くか、腰が痛くなったら、すぐに脚を下ろして中止してください。息を止めたり、頭を持ち上げたりしないでください。 | إذا ارتفع أسفل ظهرك أو شعرت بألم في الظهر فأنزل ساقيك فورًا وتوقّف. لا تحبس أنفاسك ولا ترفع رقبتك. |
+
+### 92. 엎드려 누워 있기 ⚠
+
+- imageKey: `prone-lying` (그림 승인 전, 이모지로 표시)
+- 단계: Lv1 침상운동
+- 좌/우 기본값: 없음
+- 인쇄 용량: 15분
+- Matt 검토 전 (한국어 문장도 AI 초안)
+
+| 항목 | 한국어 | English | 日本語 | العربية |
+| --- | --- | --- | --- | --- |
+| 이름 | 엎드려 누워 있기 | Lie face down | うつ伏せに寝る | الاستلقاء على البطن |
+| 목표 | 고관절 앞쪽을 늘려 굽힘 구축 예방 | Stretch the front of the hip and help keep it from getting stuck bent. | 股関節の前を伸ばし、曲がったまま固まるのを防ぎます。 | إطالة مقدمة الورك والوقاية من تيبّسه في وضع الانثناء. |
+| 방법 | 단단한 침대나 매트에 엎드려 눕습니다. 두 다리를 곧게 펴서 나란히 두고, 배나 허벅지, 절단 부위 아래에 베개를 넣지 않습니다. 처음에는 5분부터 시작해 편안해지면 치료사가 정한 시간까지 늘립니다. | Lie face down on a firm bed or mat. Keep both legs straight and side by side. Do not put a pillow under your belly, your thighs, or the amputated limb. Start with 5 minutes, and when it feels comfortable, build up to the time your therapist set. | 硬めのベッドかマットにうつ伏せになります。両脚をまっすぐ伸ばしてそろえ、お腹や太もも、切断した脚の下に枕を入れません。最初は5分から始め、楽にできるようになったら療法士が決めた時間まで延ばします。 | استلقِ على بطنك على سرير أو فرشة صلبة. اجعل ساقيك مستقيمتين ومتجاورتين. لا تضع وسادة تحت بطنك أو فخذيك أو الطرف المبتور. ابدأ بخمس دقائق، وعندما تشعر بالراحة زِد المدة تدريجيًا حتى الوقت الذي حدّده المعالج. |
+| 주의 | 숨이 차거나 허리·어깨가 아프면 옆으로 돌아누워 쉬세요. 심장·호흡 질환이 있거나 엎드리기 힘들면 먼저 치료사와 상의하세요. 절단 부위 상처가 눌려 아프면 중단하세요. | If you get short of breath or your back or shoulders hurt, roll onto your side and rest. If you have a heart or lung condition, or lying face down is hard for you, talk to your therapist first. Stop if the wound on the amputated limb is pressed and hurts. | 息苦しくなったり、腰や肩が痛くなったりしたら、横向きになって休んでください。心臓や呼吸の病気がある人、うつ伏せがつらい人は、先に療法士に相談してください。切断した部分の傷が押されて痛むときは中止してください。 | إذا ضاق نفَسك أو شعرت بألم في الظهر أو الكتفين فاستدر على جنبك واسترح. إذا كان لديك مرض في القلب أو الرئتين أو كان الاستلقاء على البطن صعبًا عليك فاستشر المعالج أولًا. توقّف إذا ضُغط جرح الطرف المبتور وشعرت بألم. |
+
+### 93. 엎드려 절단측 다리 뒤로 들기 ⚠
+
+- imageKey: `prone-hip-extension` (그림 승인 전, 이모지로 표시)
+- 단계: Lv1 침상운동
+- 좌/우 기본값: 없음
+- 인쇄 용량: 10회 × 2세트
+- Matt 검토 전 (한국어 문장도 AI 초안)
+
+| 항목 | 한국어 | English | 日本語 | العربية |
+| --- | --- | --- | --- | --- |
+| 이름 | 엎드려 절단측 다리 뒤로 들기 | Lift the amputated leg back while lying face down | うつ伏せで切断側の脚を後ろに上げる | رفع الساق المبتورة إلى الخلف مع الاستلقاء على البطن |
+| 목표 | 엉덩이 근육(고관절 펴는 근육) 근력 | Strengthen the buttock muscles that straighten the hip. | お尻の筋肉（股関節を伸ばす筋肉）を強くします。 | تقوية عضلات الأرداف التي تفرد الورك. |
+| 방법 | 엎드려 눕고 이마를 손등에 올립니다. 절단측 다리를 곧게 편 채 엉덩이에 힘을 주어 바닥에서 조금 들어 올렸다가 천천히 내립니다. 골반은 바닥에 붙여 둡니다. | Lie face down and rest your forehead on the backs of your hands. Keep the amputated leg straight, tighten your buttock, and lift the leg a little off the floor. Lower it slowly. Keep your pelvis on the floor. | うつ伏せになり、額を手の甲にのせます。切断側の脚をまっすぐ伸ばしたまま、お尻に力を入れて床から少し持ち上げ、ゆっくり下ろします。骨盤は床につけたままにします。 | استلقِ على بطنك وضع جبهتك على ظهر يديك. أبقِ الساق المبتورة مستقيمة، وشدّ عضلة الأرداف، وارفع الساق قليلًا عن الأرض ثم أنزلها ببطء. أبقِ الحوض ملامسًا للأرض. |
+| 주의 | 허리를 젖혀서 다리를 높이 들지 마세요. 허리가 아프면 높이를 줄이거나 중단하세요. | Do not arch your lower back to lift the leg higher. If your lower back hurts, lift less or stop. | 腰を反らして脚を高く上げないでください。腰が痛いときは、高さを下げるか中止してください。 | لا تقوّس أسفل ظهرك لترفع الساق أعلى. إذا شعرت بألم في أسفل الظهر فقلّل الارتفاع أو توقّف. |
+
+### 94. 절단측 다리로 수건 누르며 엉덩이 들기 ⚠
+
+- imageKey: `residual-limb-bridge` (그림 승인 전, 이모지로 표시)
+- 단계: Lv1 침상운동
+- 좌/우 기본값: 없음
+- 인쇄 용량: 10회 × 2세트
+- Matt 검토 전 (한국어 문장도 AI 초안)
+
+| 항목 | 한국어 | English | 日本語 | العربية |
+| --- | --- | --- | --- | --- |
+| 이름 | 절단측 다리로 수건 누르며 엉덩이 들기 | Press the amputated leg into a towel roll and lift your hips | 切断側の脚でタオルを押してお尻を上げる | الضغط بالساق المبتورة على منشفة ملفوفة ورفع الوركين |
+| 목표 | 엉덩이와 몸통 근력, 절단측 다리로 체중 싣기 준비 | Strengthen the buttocks and trunk, and get ready to put weight through the amputated leg. | お尻と体幹の筋肉を強くし、切断側の脚に体重をかける準備をします。 | تقوية الأرداف والجذع، والاستعداد لتحميل الوزن على الساق المبتورة. |
+| 방법 | 바로 누워 절단측 다리 끝부분 아래에 단단하게 만 수건을 놓습니다. 반대쪽 무릎은 세우고 발바닥을 바닥에 둡니다. 절단측 다리로 수건을 아래로 누르면서 엉덩이를 천천히 들었다가 내립니다. | Lie on your back and put a firm towel roll under the end of the amputated leg. Bend the other knee and put that foot flat on the floor. Press the amputated leg down into the towel and slowly lift your hips, then lower them. | 仰向けになり、切断側の脚の先の下に固く巻いたタオルを置きます。反対側の膝を立てて、足の裏を床につけます。切断側の脚でタオルを下に押しながら、お尻をゆっくり持ち上げて下ろします。 | استلقِ على ظهرك وضع منشفة ملفوفة بإحكام تحت طرف الساق المبتورة. اثنِ الركبة الأخرى وضع قدمها مسطّحة على الأرض. اضغط بالساق المبتورة على المنشفة إلى الأسفل وارفع وركيك ببطء ثم أنزلهما. |
+| 주의 | 허리를 과하게 젖히지 말고 숨을 참지 마세요. 절단 부위가 아프거나 상처가 눌리면 중단하세요. | Do not arch your lower back too far, and do not hold your breath. Stop if the amputated limb hurts or the wound is pressed. | 腰を反らしすぎず、息を止めないでください。切断した部分が痛むときや傷が押されるときは中止してください。 | لا تقوّس أسفل ظهرك كثيرًا ولا تحبس أنفاسك. توقّف إذا شعرت بألم في الطرف المبتور أو ضُغط على الجرح. |
+
+### 95. 허벅지 사이 베개 조이기 ⚠
+
+- imageKey: `thigh-pillow-squeeze` (그림 승인 전, 이모지로 표시)
+- 단계: Lv1 침상운동
+- 좌/우 기본값: 없음
+- 인쇄 용량: 10회 × 2세트
+- Matt 검토 전 (한국어 문장도 AI 초안)
+
+| 항목 | 한국어 | English | 日本語 | العربية |
+| --- | --- | --- | --- | --- |
+| 이름 | 허벅지 사이 베개 조이기 | Squeeze a pillow between your thighs | 太ももの間で枕をはさむ | ضغط وسادة بين الفخذين |
+| 목표 | 다리 모으는 근육(허벅지 안쪽) 근력 | Strengthen the inner thigh muscles that bring the legs together. | 脚を閉じる筋肉（太ももの内側）を強くします。 | تقوية عضلات باطن الفخذ التي تضمّ الساقين. |
+| 방법 | 바로 누워 두 다리를 펴고 허벅지 사이에 베개를 끼웁니다. 양쪽 허벅지로 베개를 5초간 조였다가 힘을 풉니다. 운동이 끝나면 베개를 빼 둡니다. | Lie on your back with both legs straight and a pillow between your thighs. Squeeze the pillow with both thighs for 5 seconds, then relax. Take the pillow out when you finish. | 仰向けになって両脚を伸ばし、太ももの間に枕をはさみます。両方の太ももで枕を5秒間締めつけてから力を抜きます。運動が終わったら枕を外しておきます。 | استلقِ على ظهرك وساقاك مستقيمتان وضع وسادة بين فخذيك. اضغط الوسادة بفخذيك لمدة 5 ثوانٍ ثم أرخِهما. أخرج الوسادة عند الانتهاء. |
+| 주의 | 숨을 참지 마세요. 사타구니가 아프면 힘을 줄이세요. 쉬는 동안에는 다리 사이에 베개를 끼워 두지 마세요. | Do not hold your breath. If your groin hurts, squeeze more gently. Do not leave a pillow between your legs while you rest. | 息を止めないでください。足の付け根が痛いときは、力を弱めてください。休んでいる間は、脚の間に枕をはさんだままにしないでください。 | لا تحبس أنفاسك. إذا شعرت بألم في أعلى الفخذ من الداخل فخفّف الضغط. لا تترك الوسادة بين ساقيك أثناء الراحة. |
+
+### 96. 절단 부위 마사지와 두드리기 ⚠
+
+- imageKey: `residual-limb-desensitization` (그림 승인 전, 이모지로 표시)
+- 단계: Lv1 침상운동
+- 좌/우 기본값: 없음
+- 인쇄 용량: 5분
+- Matt 검토 전 (한국어 문장도 AI 초안)
+
+| 항목 | 한국어 | English | 日本語 | العربية |
+| --- | --- | --- | --- | --- |
+| 이름 | 절단 부위 마사지와 두드리기 | Rub and tap the amputated limb | 切断した部分のマッサージと軽いたたき | تدليك الطرف المبتور والنقر عليه برفق |
+| 목표 | 절단 부위 감각 둔감화, 피부와 흉터 유연성 | Make the amputated limb less sensitive to touch, and keep the skin and scar supple. | 切断した部分を触られることに慣らし、皮膚と傷あとをやわらかく保ちます。 | تقليل حساسية الطرف المبتور للمس، والمحافظة على ليونة الجلد والندبة. |
+| 방법 | 편하게 앉거나 누워 절단 부위를 손바닥으로 부드럽게 문지르고, 손끝으로 가볍게 두드립니다. 익숙해지면 부드러운 수건으로 문지르며 자극을 조금씩 늘립니다. | Sit or lie comfortably. Gently rub the amputated limb with your palm, then tap it lightly with your fingertips. When you get used to it, rub with a soft towel and slowly make the touch a little stronger. | 楽に座るか横になり、切断した部分を手のひらでやさしくさすり、指先で軽くたたきます。慣れてきたら、やわらかいタオルでこすり、刺激を少しずつ強くします。 | اجلس أو استلقِ براحة. افرك الطرف المبتور برفق براحة يدك، ثم انقر عليه نقرًا خفيفًا بأطراف أصابعك. عندما تعتاد على ذلك افركه بمنشفة ناعمة وزِد قوة اللمس قليلًا وبالتدريج. |
+| 주의 | 상처가 아물지 않았거나 실밥이 남은 곳, 피부가 빨갛거나 진물이 나는 곳은 하지 마세요. 통증이 심해지면 중단하고 치료사에게 알려주세요. | Do not do this where the wound has not healed, where stitches remain, or where the skin is red or oozing. If the pain gets worse, stop and tell your therapist. | 傷がふさがっていないところ、抜糸前のところ、皮膚が赤いところや汁が出ているところには行わないでください。痛みが強くなったら中止し、療法士に伝えてください。 | لا تقم بذلك على جرح لم يلتئم، أو مكان لا تزال فيه الغرز، أو جلد أحمر أو تخرج منه إفرازات. إذا ازداد الألم فتوقّف وأخبر المعالج. |
+
+### 97. 절단측 무릎 펴기 스트레칭 ⚠
+
+- imageKey: `residual-knee-extension-stretch` (그림 승인 전, 이모지로 표시)
+- 단계: Lv1 침상운동
+- 좌/우 기본값: 없음
+- 인쇄 용량: 30초 유지 × 3세트
+- Matt 검토 전 (한국어 문장도 AI 초안)
+
+| 항목 | 한국어 | English | 日本語 | العربية |
+| --- | --- | --- | --- | --- |
+| 이름 | 절단측 무릎 펴기 스트레칭 | Stretch the knee straight on the amputated side | 切断側の膝を伸ばすストレッチ | إطالة لفرد الركبة في الجهة المبتورة |
+| 목표 | 무릎 아래 절단 후 무릎 펴는 범위 유지, 굽힘 구축 예방 | After a below-knee amputation, keep the knee able to straighten and help keep it from getting stuck bent. | 膝下切断のあと、膝がまっすぐ伸びる範囲を保ち、曲がったまま固まるのを防ぎます。 | بعد البتر تحت الركبة، المحافظة على قدرة الركبة على الاستقامة والوقاية من تيبّسها في وضع الانثناء. |
+| 방법 | 바로 누워 절단측 다리 끝부분 아래에 말은 수건을 받칩니다. 무릎 아래는 비워 두고, 힘을 빼서 무릎 뒤가 바닥 쪽으로 내려가며 펴지게 한 채 유지합니다. | Lie on your back and put a towel roll under the end of the amputated leg. Leave the space under the knee empty. Relax and let the back of the knee sink toward the floor so the knee straightens, and hold. | 仰向けになり、切断側の脚の先の下に巻いたタオルを置きます。膝の下には何も置かず、力を抜いて膝の裏が床の方へ下がり、膝が伸びた状態を保ちます。 | استلقِ على ظهرك وضع منشفة ملفوفة تحت طرف الساق المبتورة. اترك ما تحت الركبة فارغًا. أرخِ ساقك ودع مؤخرة الركبة تنخفض نحو الأرض حتى تستقيم الركبة، واثبت. |
+| 주의 | 무릎 아래에 베개나 수건을 받치지 마세요. 무릎이 심하게 아프면 수건 높이를 낮추세요. 절단 부위 상처가 눌리면 중단하세요. | Do not put a pillow or towel under the knee. If the knee hurts a lot, use a lower towel roll. Stop if the wound on the amputated limb is pressed. | 膝の下に枕やタオルを置かないでください。膝がひどく痛むときは、タオルを低くしてください。切断した部分の傷が押されるときは中止してください。 | لا تضع وسادة أو منشفة تحت الركبة. إذا كان ألم الركبة شديدًا فاجعل المنشفة أقل ارتفاعًا. توقّف إذا ضُغط على جرح الطرف المبتور. |

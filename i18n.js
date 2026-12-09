@@ -243,6 +243,18 @@ var MEMO_PRESETS = {
     "en": "If you get pain, dizziness, or similar symptoms, pause and rest until you feel better. General precautions after hip replacement: do not bend the hip past 90 degrees. Do not bring the leg across the midline of your body or cross your legs. Do not turn the knee and toes inward.",
     "ja": "痛みやめまいなどの症状が出たら、いったん中止して十分に休んでください。人工股関節の手術後の一般的な注意: 股関節を90度より深く曲げないでください。脚を体の真ん中の線より内側に寄せたり、脚を組んだりしないでください。膝とつま先を内側にひねらないでください。",
     "ar": "إذا شعرت بألم أو دوخة أو أعراض مشابهة فتوقّف قليلًا واسترح راحة كافية. تنبيهات عامة بعد جراحة استبدال مفصل الورك: لا تثنِ مفصل الورك أكثر من 90 درجة. لا تقرّب ساقك إلى ما بعد خط منتصف الجسم ولا تضع ساقًا فوق الأخرى. لا تُدِر الركبة وأصابع القدم نحو الداخل."
+  },
+  "bk": {
+    "ko": "통증이나 어지럼증 등의 증상 발생 시 잠시 중단하고 충분한 휴식을 취해주세요. 무릎 아래 절단 후 자세 주의: 절단측 무릎 아래에 베개를 받치지 마세요. 앉아 있을 때도 절단측 무릎을 오래 굽혀 두지 말고 펴서 받쳐 두세요. 절단 부위를 침대나 휠체어 밖으로 늘어뜨리지 마세요.",
+    "en": "If you get pain, dizziness, or similar symptoms, pause and rest until you feel better. Position care after a below-knee amputation: do not put a pillow under the knee on the amputated side. When you sit, do not keep that knee bent for long; support it straight. Do not let the amputated limb hang over the edge of the bed or wheelchair.",
+    "ja": "痛みやめまいなどの症状が出たら、いったん中止して十分に休んでください。膝下切断のあとの姿勢の注意: 切断側の膝の下に枕を入れないでください。座っているときも、切断側の膝を長く曲げたままにせず、伸ばして支えてください。切断した脚をベッドや車いすの端から垂らさないでください。",
+    "ar": "إذا شعرت بألم أو دوخة أو أعراض مشابهة فتوقّف قليلًا واسترح راحة كافية. تنبيهات للوضعية بعد البتر تحت الركبة: لا تضع وسادة تحت ركبة الجهة المبتورة. عند الجلوس لا تُبقِ تلك الركبة مثنية لوقت طويل، بل اسندها مستقيمة. لا تدع الطرف المبتور يتدلّى من حافة السرير أو الكرسي المتحرك."
+  },
+  "ak": {
+    "ko": "통증이나 어지럼증 등의 증상 발생 시 잠시 중단하고 충분한 휴식을 취해주세요. 무릎 위 절단 후 자세 주의: 절단측 허벅지 아래나 다리 사이에 베개를 받치지 마세요. 절단측 다리를 바깥쪽으로 벌려 두지 마세요. 오래 앉아만 있지 말고 하루에 여러 번 엎드려 누우세요.",
+    "en": "If you get pain, dizziness, or similar symptoms, pause and rest until you feel better. Position care after an above-knee amputation: do not put a pillow under the thigh on the amputated side or between your legs. Do not let the amputated leg rest spread out to the side. Do not sit for long stretches; lie face down several times a day.",
+    "ja": "痛みやめまいなどの症状が出たら、いったん中止して十分に休んでください。膝上切断のあとの姿勢の注意: 切断側の太ももの下や脚の間に枕を入れないでください。切断側の脚を外側に開いたままにしないでください。長く座り続けず、1日に何回かうつ伏せになってください。",
+    "ar": "إذا شعرت بألم أو دوخة أو أعراض مشابهة فتوقّف قليلًا واسترح راحة كافية. تنبيهات للوضعية بعد البتر فوق الركبة: لا تضع وسادة تحت فخذ الجهة المبتورة أو بين ساقيك. لا تترك الساق المبتورة مفتوحة إلى الخارج. لا تجلس لفترات طويلة، واستلقِ على بطنك عدة مرات في اليوم."
   }
 };
 var TARGET_I18N = {
@@ -665,6 +677,36 @@ var TARGET_I18N = {
     "en": "Steady the trunk, and build endurance in the belly and hip-lifting muscles with the hips and knees at 90 degrees.",
     "ja": "体幹を安定させ、股関節と膝を90度にした姿勢で、お腹と股関節を曲げる筋肉の持久力をつけます。",
     "ar": "تثبيت الجذع وزيادة قدرة عضلات البطن والعضلات التي ترفع الفخذ على التحمّل، مع ثني الورك والركبة 90 درجة."
+  },
+  "고관절 앞쪽을 늘려 굽힘 구축 예방": {
+    "en": "Stretch the front of the hip and help keep it from getting stuck bent.",
+    "ja": "股関節の前を伸ばし、曲がったまま固まるのを防ぎます。",
+    "ar": "إطالة مقدمة الورك والوقاية من تيبّسه في وضع الانثناء."
+  },
+  "엉덩이 근육(고관절 펴는 근육) 근력": {
+    "en": "Strengthen the buttock muscles that straighten the hip.",
+    "ja": "お尻の筋肉（股関節を伸ばす筋肉）を強くします。",
+    "ar": "تقوية عضلات الأرداف التي تفرد الورك."
+  },
+  "엉덩이와 몸통 근력, 절단측 다리로 체중 싣기 준비": {
+    "en": "Strengthen the buttocks and trunk, and get ready to put weight through the amputated leg.",
+    "ja": "お尻と体幹の筋肉を強くし、切断側の脚に体重をかける準備をします。",
+    "ar": "تقوية الأرداف والجذع، والاستعداد لتحميل الوزن على الساق المبتورة."
+  },
+  "다리 모으는 근육(허벅지 안쪽) 근력": {
+    "en": "Strengthen the inner thigh muscles that bring the legs together.",
+    "ja": "脚を閉じる筋肉（太ももの内側）を強くします。",
+    "ar": "تقوية عضلات باطن الفخذ التي تضمّ الساقين."
+  },
+  "절단 부위 감각 둔감화, 피부와 흉터 유연성": {
+    "en": "Make the amputated limb less sensitive to touch, and keep the skin and scar supple.",
+    "ja": "切断した部分を触られることに慣らし、皮膚と傷あとをやわらかく保ちます。",
+    "ar": "تقليل حساسية الطرف المبتور للمس، والمحافظة على ليونة الجلد والندبة."
+  },
+  "무릎 아래 절단 후 무릎 펴는 범위 유지, 굽힘 구축 예방": {
+    "en": "After a below-knee amputation, keep the knee able to straighten and help keep it from getting stuck bent.",
+    "ja": "膝下切断のあと、膝がまっすぐ伸びる範囲を保ち、曲がったまま固まるのを防ぎます。",
+    "ar": "بعد البتر تحت الركبة، المحافظة على قدرة الركبة على الاستقامة والوقاية من تيبّسها في وضع الانثناء."
   }
 };
 var EXERCISE_I18N = {
@@ -2214,6 +2256,108 @@ var EXERCISE_I18N = {
       "ja": "腰が床から浮くか、腰が痛くなったら、すぐに脚を下ろして中止してください。息を止めたり、頭を持ち上げたりしないでください。",
       "ar": "إذا ارتفع أسفل ظهرك أو شعرت بألم في الظهر فأنزل ساقيك فورًا وتوقّف. لا تحبس أنفاسك ولا ترفع رقبتك."
     }
+  },
+  "92": {
+    "title": {
+      "en": "Lie face down",
+      "ja": "うつ伏せに寝る",
+      "ar": "الاستلقاء على البطن"
+    },
+    "description": {
+      "en": "Lie face down on a firm bed or mat. Keep both legs straight and side by side. Do not put a pillow under your belly, your thighs, or the amputated limb. Start with 5 minutes, and when it feels comfortable, build up to the time your therapist set.",
+      "ja": "硬めのベッドかマットにうつ伏せになります。両脚をまっすぐ伸ばしてそろえ、お腹や太もも、切断した脚の下に枕を入れません。最初は5分から始め、楽にできるようになったら療法士が決めた時間まで延ばします。",
+      "ar": "استلقِ على بطنك على سرير أو فرشة صلبة. اجعل ساقيك مستقيمتين ومتجاورتين. لا تضع وسادة تحت بطنك أو فخذيك أو الطرف المبتور. ابدأ بخمس دقائق، وعندما تشعر بالراحة زِد المدة تدريجيًا حتى الوقت الذي حدّده المعالج."
+    },
+    "caution": {
+      "en": "If you get short of breath or your back or shoulders hurt, roll onto your side and rest. If you have a heart or lung condition, or lying face down is hard for you, talk to your therapist first. Stop if the wound on the amputated limb is pressed and hurts.",
+      "ja": "息苦しくなったり、腰や肩が痛くなったりしたら、横向きになって休んでください。心臓や呼吸の病気がある人、うつ伏せがつらい人は、先に療法士に相談してください。切断した部分の傷が押されて痛むときは中止してください。",
+      "ar": "إذا ضاق نفَسك أو شعرت بألم في الظهر أو الكتفين فاستدر على جنبك واسترح. إذا كان لديك مرض في القلب أو الرئتين أو كان الاستلقاء على البطن صعبًا عليك فاستشر المعالج أولًا. توقّف إذا ضُغط جرح الطرف المبتور وشعرت بألم."
+    }
+  },
+  "93": {
+    "title": {
+      "en": "Lift the amputated leg back while lying face down",
+      "ja": "うつ伏せで切断側の脚を後ろに上げる",
+      "ar": "رفع الساق المبتورة إلى الخلف مع الاستلقاء على البطن"
+    },
+    "description": {
+      "en": "Lie face down and rest your forehead on the backs of your hands. Keep the amputated leg straight, tighten your buttock, and lift the leg a little off the floor. Lower it slowly. Keep your pelvis on the floor.",
+      "ja": "うつ伏せになり、額を手の甲にのせます。切断側の脚をまっすぐ伸ばしたまま、お尻に力を入れて床から少し持ち上げ、ゆっくり下ろします。骨盤は床につけたままにします。",
+      "ar": "استلقِ على بطنك وضع جبهتك على ظهر يديك. أبقِ الساق المبتورة مستقيمة، وشدّ عضلة الأرداف، وارفع الساق قليلًا عن الأرض ثم أنزلها ببطء. أبقِ الحوض ملامسًا للأرض."
+    },
+    "caution": {
+      "en": "Do not arch your lower back to lift the leg higher. If your lower back hurts, lift less or stop.",
+      "ja": "腰を反らして脚を高く上げないでください。腰が痛いときは、高さを下げるか中止してください。",
+      "ar": "لا تقوّس أسفل ظهرك لترفع الساق أعلى. إذا شعرت بألم في أسفل الظهر فقلّل الارتفاع أو توقّف."
+    }
+  },
+  "94": {
+    "title": {
+      "en": "Press the amputated leg into a towel roll and lift your hips",
+      "ja": "切断側の脚でタオルを押してお尻を上げる",
+      "ar": "الضغط بالساق المبتورة على منشفة ملفوفة ورفع الوركين"
+    },
+    "description": {
+      "en": "Lie on your back and put a firm towel roll under the end of the amputated leg. Bend the other knee and put that foot flat on the floor. Press the amputated leg down into the towel and slowly lift your hips, then lower them.",
+      "ja": "仰向けになり、切断側の脚の先の下に固く巻いたタオルを置きます。反対側の膝を立てて、足の裏を床につけます。切断側の脚でタオルを下に押しながら、お尻をゆっくり持ち上げて下ろします。",
+      "ar": "استلقِ على ظهرك وضع منشفة ملفوفة بإحكام تحت طرف الساق المبتورة. اثنِ الركبة الأخرى وضع قدمها مسطّحة على الأرض. اضغط بالساق المبتورة على المنشفة إلى الأسفل وارفع وركيك ببطء ثم أنزلهما."
+    },
+    "caution": {
+      "en": "Do not arch your lower back too far, and do not hold your breath. Stop if the amputated limb hurts or the wound is pressed.",
+      "ja": "腰を反らしすぎず、息を止めないでください。切断した部分が痛むときや傷が押されるときは中止してください。",
+      "ar": "لا تقوّس أسفل ظهرك كثيرًا ولا تحبس أنفاسك. توقّف إذا شعرت بألم في الطرف المبتور أو ضُغط على الجرح."
+    }
+  },
+  "95": {
+    "title": {
+      "en": "Squeeze a pillow between your thighs",
+      "ja": "太ももの間で枕をはさむ",
+      "ar": "ضغط وسادة بين الفخذين"
+    },
+    "description": {
+      "en": "Lie on your back with both legs straight and a pillow between your thighs. Squeeze the pillow with both thighs for 5 seconds, then relax. Take the pillow out when you finish.",
+      "ja": "仰向けになって両脚を伸ばし、太ももの間に枕をはさみます。両方の太ももで枕を5秒間締めつけてから力を抜きます。運動が終わったら枕を外しておきます。",
+      "ar": "استلقِ على ظهرك وساقاك مستقيمتان وضع وسادة بين فخذيك. اضغط الوسادة بفخذيك لمدة 5 ثوانٍ ثم أرخِهما. أخرج الوسادة عند الانتهاء."
+    },
+    "caution": {
+      "en": "Do not hold your breath. If your groin hurts, squeeze more gently. Do not leave a pillow between your legs while you rest.",
+      "ja": "息を止めないでください。足の付け根が痛いときは、力を弱めてください。休んでいる間は、脚の間に枕をはさんだままにしないでください。",
+      "ar": "لا تحبس أنفاسك. إذا شعرت بألم في أعلى الفخذ من الداخل فخفّف الضغط. لا تترك الوسادة بين ساقيك أثناء الراحة."
+    }
+  },
+  "96": {
+    "title": {
+      "en": "Rub and tap the amputated limb",
+      "ja": "切断した部分のマッサージと軽いたたき",
+      "ar": "تدليك الطرف المبتور والنقر عليه برفق"
+    },
+    "description": {
+      "en": "Sit or lie comfortably. Gently rub the amputated limb with your palm, then tap it lightly with your fingertips. When you get used to it, rub with a soft towel and slowly make the touch a little stronger.",
+      "ja": "楽に座るか横になり、切断した部分を手のひらでやさしくさすり、指先で軽くたたきます。慣れてきたら、やわらかいタオルでこすり、刺激を少しずつ強くします。",
+      "ar": "اجلس أو استلقِ براحة. افرك الطرف المبتور برفق براحة يدك، ثم انقر عليه نقرًا خفيفًا بأطراف أصابعك. عندما تعتاد على ذلك افركه بمنشفة ناعمة وزِد قوة اللمس قليلًا وبالتدريج."
+    },
+    "caution": {
+      "en": "Do not do this where the wound has not healed, where stitches remain, or where the skin is red or oozing. If the pain gets worse, stop and tell your therapist.",
+      "ja": "傷がふさがっていないところ、抜糸前のところ、皮膚が赤いところや汁が出ているところには行わないでください。痛みが強くなったら中止し、療法士に伝えてください。",
+      "ar": "لا تقم بذلك على جرح لم يلتئم، أو مكان لا تزال فيه الغرز، أو جلد أحمر أو تخرج منه إفرازات. إذا ازداد الألم فتوقّف وأخبر المعالج."
+    }
+  },
+  "97": {
+    "title": {
+      "en": "Stretch the knee straight on the amputated side",
+      "ja": "切断側の膝を伸ばすストレッチ",
+      "ar": "إطالة لفرد الركبة في الجهة المبتورة"
+    },
+    "description": {
+      "en": "Lie on your back and put a towel roll under the end of the amputated leg. Leave the space under the knee empty. Relax and let the back of the knee sink toward the floor so the knee straightens, and hold.",
+      "ja": "仰向けになり、切断側の脚の先の下に巻いたタオルを置きます。膝の下には何も置かず、力を抜いて膝の裏が床の方へ下がり、膝が伸びた状態を保ちます。",
+      "ar": "استلقِ على ظهرك وضع منشفة ملفوفة تحت طرف الساق المبتورة. اترك ما تحت الركبة فارغًا. أرخِ ساقك ودع مؤخرة الركبة تنخفض نحو الأرض حتى تستقيم الركبة، واثبت."
+    },
+    "caution": {
+      "en": "Do not put a pillow or towel under the knee. If the knee hurts a lot, use a lower towel roll. Stop if the wound on the amputated limb is pressed.",
+      "ja": "膝の下に枕やタオルを置かないでください。膝がひどく痛むときは、タオルを低くしてください。切断した部分の傷が押されるときは中止してください。",
+      "ar": "لا تضع وسادة أو منشفة تحت الركبة. إذا كان ألم الركبة شديدًا فاجعل المنشفة أقل ارتفاعًا. توقّف إذا ضُغط على جرح الطرف المبتور."
+    }
   }
 };
 var TRANSLATION_NOTES = [
@@ -2360,5 +2504,13 @@ var TRANSLATION_NOTES = [
   {
     "id": "ar-back",
     "text": "v2.69에서 아랍어 전체를 구글 번역으로 영어로 되번역해 한국어와 비교했습니다. 뜻이 어긋나거나 모호한 27, 31, 51, 73, 74, 80, 84, 88번을 고쳤습니다. 되번역은 어색한 문체나 환자가 이해하기 쉬운지를 잡지 못하므로 원어민 확인은 그대로 필요합니다."
+  },
+  {
+    "id": "92-97",
+    "text": "v2.77에서 추가한 절단 운동 6개(92–97)는 한국어 이름·목표·방법·주의부터 AI 초안이며 Matt 검토 전입니다. 영어·일본어·아랍어도 검토 전입니다. 그림은 아직 없어 이모지로 표시합니다. 환자 문장에서는 '절단측 다리', '절단 부위'로 쓰고 '断端'처럼 환자에게 낯선 말은 피했습니다."
+  },
+  {
+    "id": "bk-ak",
+    "text": "BK·AK 절단 자세 주의는 기본 주의문구 뒤에 자세 주의 세 문장을 붙였습니다. BK는 무릎 굽힘 구축, AK는 고관절 굽힘·벌림 구축을 막는 자세만 적었고 의지 착용·단단 감기(붕대)는 넣지 않았습니다."
   }
 ];
