@@ -1796,7 +1796,7 @@ function safetyLines(list){
   const txt=list.map(x=>x.caution||"").join(" ");
   const lines=[];
   if(/흉통|호흡곤란|숨참|숨이/.test(txt)||list.some(x=>x.isTimeBased||x.category==="Endurance"||x.category==="Breathing")) lines.push("운동 중 흉통·호흡곤란·어지러움 시 즉시 중단하세요.");
-  if(txt.includes("낙상")||txt.includes("보호자")||txt.includes("균형")) lines.push("낙상 위험 — 반드시 보호자 감독 또는 지지물 가까이에서 시행하세요.");
+  if(/낙상|보호자|균형/.test(txt)||list.some(x=>/^Lv[345]/.test(x.level||""))) lines.push("낙상 위험 — 반드시 보호자 감독 또는 지지물 가까이에서 시행하세요.");
   if(txt.includes("통증")) lines.push("통증이 심해지면 강도를 줄이거나 중단하세요.");
   return lines.length?lines:["안전한 범위에서 천천히 시행하고 불편감이 있으면 치료사에게 알려주세요."];
 }
