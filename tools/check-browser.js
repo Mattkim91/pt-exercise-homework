@@ -459,6 +459,8 @@ let chrome=null;
     const box=()=>{const d=document.createElement("div");d.innerHTML=leafletHTML();return d;};
     out.chest=["심장질환","호흡질환","Cancer","호흡운동"].every(n=>{state.selected=pick(n);return box().textContent.includes("흉통·호흡곤란");});
     state.selected=pick("심장질환");out.both=box().textContent.includes("낙상 위험")&&box().querySelectorAll(".leaflet-safety p").length===3;
+    const fall=e=>{state.selected=[selectedFromLibrary(e)];return box().textContent.includes("낙상 위험");};
+    out.fallStanding=exercises.filter(e=>/^Lv[345]/.test(e.level)).every(fall);out.fallNotLying=[5,15,28].every(i=>!fall(exerciseById(i)));state.selected=pick("심장질환");
     out.safetyLang=["en","ja","ar"].every(l=>{state.outputLang=l;return !/[가-힣]/.test(box().querySelector(".leaflet-safety").textContent);});state.outputLang="ko";
     state.selected=exercises.filter(e=>e.therapistNote).map(selectedFromLibrary);
     out.noteHidden=state.selected.length===3&&LAYOUTS.every(m=>{state.layoutMode=m;const t=box().textContent;return state.selected.every(x=>!t.includes(x.therapistNote));});state.layoutMode=LAYOUTS[0];
