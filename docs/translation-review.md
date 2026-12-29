@@ -51,6 +51,8 @@
 | 이름표 | 문의 | Contact | 連絡先 | للتواصل |
 | 안내 | 운동을 멈추고 쉬어도 증상이 가라앉지 않으면 연락해 주세요. 가슴 통증이나 심한 호흡곤란이 계속되면 바로 119에 신고하세요. | If symptoms do not settle after you stop and rest, please contact us. If chest pain or severe shortness of breath continues, call 119 right away. | 運動をやめて休んでも症状が治まらないときは、ご連絡ください。胸の痛みや強い息苦しさが続くときは、すぐに119番に電話してください。 | إذا لم تهدأ الأعراض بعد التوقّف والراحة فتواصل معنا. إذا استمرّ ألم الصدر أو ضيق التنفس الشديد فاتصل فورًا بالرقم 119. |
 
+- **v2.79.** 방법을 통일한 28개 운동의 영어·일본어·아랍어는 새 초안이며 Matt 검토 전입니다: 7, 8, 10, 16, 18, 20, 21, 23, 24, 26, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 49, 50, 62, 73, 74. 아랍어는 아랍어를 읽는 사람의 확인도 필요합니다.
+
 ## 고정 출력 문구
 
 | 키 | 한국어 | English | 日本語 | العربية |
@@ -250,7 +252,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 옆으로 돌아눕기 | Roll onto your side | 横向きに寝返り | التقلّب إلى الجانب |
 | 목표 | 침상 이동 능력 향상 | Make it easier to move in bed. | ベッドの上で動きやすくします。 | تسهيل الحركة في السرير. |
-| 방법 | 누운 자세에서 무릎을 살짝 굽히고 몸통을 천천히 옆으로 돌립니다. | Lie down, bend the knees a little, and slowly roll the body onto one side. | 仰向けで膝を軽く曲げ、体をゆっくり横向きに回します。 | استلقِ واثنِ ركبتيك قليلًا، ثم أدر جذعك ببطء إلى الجانب. |
+| 방법 | 바로 누워 무릎을 살짝 굽힙니다. 몸통을 천천히 옆으로 돌려 돌아누웠다가, 다시 바로 눕습니다. | Lie on your back and bend the knees a little. Slowly roll onto one side, then roll back. | 仰向けで膝を軽く曲げます。体をゆっくり回して横向きになり、また仰向けに戻ります。 | استلقِ على ظهرك واثنِ ركبتيك قليلًا. أدر جسمك ببطء إلى الجانب، ثم عد إلى الاستلقاء على ظهرك. |
 | 주의 | 어지럽거나 통증이 있으면 천천히 쉬어가며 시행하세요. | If you feel dizzy or it hurts, rest, then continue slowly. | めまいや痛みがあれば、休みながらゆっくり行ってください。 | إذا شعرت بدوخة أو ألم فتمهّل وخذ فترات راحة. |
 
 ### 8. 무릎 누르기
@@ -263,7 +265,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 무릎 누르기 | Press the knee down | 膝を下に押す | ضغط الركبة إلى أسفل |
 | 목표 | 대퇴사두근 활성화 | Wake up the muscle on the front of the thigh. | 太ももの前の筋肉を働かせます。 | تنشيط عضلات مقدمة الفخذ. |
-| 방법 | 무릎 아래에 수건을 놓고 무릎을 아래로 눌러 허벅지 앞쪽에 힘을 줍니다. | Place a towel under the knee. Press the knee down into the towel so the front of the thigh tightens. | 膝の下にタオルを置き、膝を下へ押して太ももの前に力を入れます。 | ضع منشفة تحت ركبتك واضغط الركبة إلى أسفل لتشدّ عضلات مقدمة الفخذ. |
+| 방법 | 다리를 펴고 누워 무릎 아래에 수건을 놓습니다. 무릎을 아래로 눌러 허벅지 앞쪽에 힘을 주었다가 천천히 풉니다. | Lie down with the leg straight and a towel under the knee. Press the knee down into the towel so the front of the thigh tightens, then slowly relax. | 脚を伸ばして仰向けになり、膝の下にタオルを置きます。膝を下へ押して太ももの前に力を入れ、ゆっくり力を抜きます。 | استلقِ وساقك مفرودة وضع منشفة تحت ركبتك. اضغط الركبة إلى أسفل لتشدّ عضلات مقدمة الفخذ، ثم أرخِها ببطء. |
 | 주의 | 무릎 통증이 심하면 힘주는 강도를 줄이세요. | If the knee hurts a lot, press more gently. | 膝の痛みが強いときは、力を弱めてください。 | إذا كان ألم الركبة شديدًا فخفّف قوة الشدّ. |
 
 ### 9. 엉덩이 힘주기 ⚠
@@ -289,7 +291,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 무릎 받치고 다리 펴기 | Straighten the knee over a pillow | 膝の下に枕を入れて膝を伸ばす | فرد الركبة فوق وسادة |
 | 목표 | 대퇴사두근 강화 및 무릎 펴기 조절 | Strengthen the front of the thigh and control straightening the knee. | 太ももの前を鍛え、膝を伸ばす動きをコントロールします。 | تقوية عضلات مقدمة الفخذ والتحكم في فرد الركبة. |
-| 방법 | 무릎 아래에 베개나 수건을 받치고 누운 자세에서 무릎을 천천히 펴며 발을 들어 올립니다. | Place a pillow or a rolled towel under the knee. Lying down, slowly straighten the knee and lift the foot. | 膝の下に枕か丸めたタオルを置きます。仰向けで膝をゆっくり伸ばし、足を持ち上げます。 | استلقِ وضع وسادة أو منشفة تحت ركبتك، ثم افرد الركبة ببطء وارفع قدمك. |
+| 방법 | 누워서 무릎 아래에 베개나 만 수건을 받칩니다. 무릎을 천천히 펴며 발을 들어 올렸다가, 천천히 내립니다. | Lie down with a pillow or a rolled towel under the knee. Slowly straighten the knee and lift the foot, then slowly lower it. | 仰向けで、膝の下に枕か丸めたタオルを置きます。膝をゆっくり伸ばして足を持ち上げ、ゆっくり下ろします。 | استلقِ وضع وسادة أو منشفة ملفوفة تحت ركبتك. افرد الركبة ببطء وارفع قدمك، ثم أنزلها ببطء. |
 | 주의 | 무릎 통증이 심하면 범위를 줄이고 허벅지 앞쪽에 힘이 들어가는지 확인하세요. | If the knee hurts a lot, use a smaller movement and check that the front of the thigh is working. | 膝の痛みが強いときは、動かす範囲を小さくし、太ももの前に力が入っているか確かめてください。 | إذا كان ألم الركبة شديدًا فقلّل مدى الحركة، وتأكّد من شدّ عضلات مقدمة الفخذ. |
 
 ### 11. 다리 들어올리기
@@ -367,7 +369,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 손 쥐었다 펴기 | Open and close the hand | 手を握って開く | قبض اليد وبسطها |
 | 목표 | 손목·손가락 관절가동범위 유지 및 구축 예방 | Keep the wrist and fingers moving and help prevent stiffness. | 手首と指の動きを保ち、硬くなるのを防ぎます。 | المحافظة على حركة الرسغ والأصابع والوقاية من التيبّس. |
-| 방법 | 손가락을 스스로 천천히 쥐었다가 모두 펴기를 반복합니다. 통증이 없는 범위에서 시행합니다. | Slowly make a fist, then open the fingers all the way. Repeat, staying in a range that does not hurt. | 自分で指をゆっくり握り、全部開く動きを繰り返します。痛くない範囲で行います。 | اقبض أصابعك بنفسك ببطء ثم ابسطها كلها، وكرّر ذلك ضمن المدى الخالي من الألم. |
+| 방법 | 팔을 편안히 둡니다. 손가락을 천천히 쥐었다가 모두 폅니다. 통증이 없는 범위에서 반복합니다. | Rest the arm comfortably. Slowly make a fist, then open the fingers all the way. Repeat in a range that does not hurt. | 腕を楽に置きます。指をゆっくり握り、全部開きます。痛くない範囲で繰り返します。 | أرح ذراعك. اقبض أصابعك ببطء ثم ابسطها كلها. كرّر ذلك ضمن المدى الخالي من الألم. |
 | 주의 | 손가락을 억지로 끝까지 펴지 말고, 스스로 움직일 수 있는 범위에서만 시행하세요. | Do not force the fingers fully straight. Stay within the range you can move yourself. | 指を無理に最後まで伸ばさず、自分で動かせる範囲だけで行ってください。 | لا تفرد أصابعك بالقوة إلى النهاية، وتحرّك فقط ضمن المدى الذي تستطيع تحريكه بنفسك. |
 
 ### 17. 손목 굽힘/폄
@@ -393,7 +395,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 팔꿈치 굽힘/폄 | Bend and straighten the elbow | 肘の曲げ伸ばし | ثني المرفق وفرده |
 | 목표 | 팔꿈치 관절가동범위 유지 | Keep the elbow moving. | 肘の動きを保ちます。 | المحافظة على حركة المرفق. |
-| 방법 | 팔꿈치를 천천히 굽혔다가 폅니다. 통증이 없는 범위에서 반복합니다. | Slowly bend the elbow, then straighten it. Repeat in a range that does not hurt. | 肘をゆっくり曲げ、伸ばします。痛くない範囲で繰り返します。 | اثنِ مرفقك ببطء ثم افرده، وكرّر ذلك ضمن المدى الخالي من الألم. |
+| 방법 | 허리를 세우고 앉아 팔을 편안히 둡니다. 팔꿈치를 천천히 굽혔다가 폅니다. 통증이 없는 범위에서 반복합니다. | Sit tall with the arm relaxed. Slowly bend the elbow, then straighten it. Repeat in a range that does not hurt. | 背すじを伸ばして座り、腕を楽にします。肘をゆっくり曲げ、伸ばします。痛くない範囲で繰り返します。 | اجلس بظهر مستقيم وأرخِ ذراعك. اثنِ مرفقك ببطء ثم افرده. كرّر ذلك ضمن المدى الخالي من الألم. |
 | 주의 | 어깨가 과하게 들리지 않도록 주의하세요. | Do not let the shoulder hitch up. | 肩が過剰に上がらないように注意してください。 | انتبه ألا يرتفع الكتف كثيرًا. |
 
 ### 19. 누워서 팔 올리기
@@ -419,7 +421,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 아픈 팔로 체중 싣기 | Weight bearing through the affected arm | 患側の腕に体重をかける | تحميل الوزن على الذراع المصابة |
 | 목표 | 상지 체중지지 및 어깨 안정성 향상 | Practice taking weight through the arm and steady the shoulder. | 腕に体重をのせ、肩を安定させます。 | التدرّب على تحميل الوزن على الذراع وتحسين ثبات الكتف. |
-| 방법 | 테이블 위에 아픈 쪽 팔을 올리고 손바닥이나 아래팔로 천천히 체중을 실어 유지합니다. | Rest the affected arm on a table. Slowly put weight through the palm or the forearm and hold. | テーブルの上に患側の腕を置き、手のひらまたは前腕でゆっくり体重をかけて保ちます。 | ضع ذراعك المصابة على الطاولة، وحمّل وزنك ببطء على راحة اليد أو الساعد، ثم اثبت. |
+| 방법 | 테이블 옆에 앉아 아픈 쪽 손바닥이나 아래팔을 테이블 위에 올립니다. 천천히 체중을 실었다가 돌아옵니다. | Sit beside a table and rest the palm or forearm of your affected arm on it. Slowly lean your weight onto the arm, then come back. | テーブルの横に座り、患側の手のひらか前腕をテーブルにのせます。ゆっくり体重をかけ、元に戻ります。 | اجلس بجانب طاولة وضع عليها كفّ ذراعك المصابة أو ساعدها. انقل وزنك ببطء إلى الذراع، ثم عد إلى وضعك. |
 | 주의 | 어깨 통증이나 손목 통증이 있으면 각도와 체중을 줄이세요. | If the shoulder or wrist hurts, use less weight and a more comfortable angle. | 肩や手首が痛ければ、角度と体重を減らしてください。 | إذا شعرت بألم في الكتف أو الرسغ فقلّل الزاوية والوزن. |
 
 ### 21. 골반 기울이기
@@ -432,7 +434,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 골반 기울이기 | Pelvic tilt | 骨盤を傾ける | إمالة الحوض |
 | 목표 | 골반 조절 및 요부 긴장 완화 | Practice pelvic control and ease tension in the low back. | 骨盤のコントロールを練習し、腰の緊張をやわらげます。 | التدرّب على التحكم في الحوض وتخفيف شدّ أسفل الظهر. |
-| 방법 | 무릎을 세우고 누운 자세에서 허리를 바닥 쪽으로 가볍게 누르며 골반을 움직입니다. | Lie with the knees bent. Gently press the low back toward the bed as you tilt the pelvis. | 膝を立てて仰向けになり、腰を床の方へ軽く押しつけながら骨盤を動かします。 | استلقِ على ظهرك مع ثني الركبتين ووضع القدمين على السرير، ثم حرّك الحوض بالضغط الخفيف بأسفل ظهرك نحو السرير. |
+| 방법 | 무릎을 세우고 눕습니다. 허리를 바닥 쪽으로 가볍게 누르며 골반을 기울였다가, 천천히 힘을 풉니다. | Lie with the knees bent. Gently press the low back toward the bed as you tilt the pelvis, then slowly relax. | 膝を立てて仰向けになります。腰を床の方へ軽く押しつけながら骨盤を傾け、ゆっくり力を抜きます。 | استلقِ على ظهرك مع ثني الركبتين ووضع القدمين على السرير. أمِل الحوض بالضغط الخفيف بأسفل ظهرك نحو السرير، ثم أرخِ ببطء. |
 | 주의 | 통증이 없는 작은 범위에서 시행하세요. | Use a small range that does not hurt. | 痛くない、小さい範囲で行ってください。 | تحرّك ضمن مدى صغير خالٍ من الألم. |
 
 ### 22. 누워서 손 뻗기
@@ -458,7 +460,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 앉은 자세 유지 | Sit and hold | 座った姿勢を保つ | الثبات في وضع الجلوس |
 | 목표 | 정적 앉은 균형 향상 | Improve steady balance while sitting. | 座ったままのバランスを高めます。 | تحسين التوازن الثابت أثناء الجلوس. |
-| 방법 | 발을 바닥에 두고 허리를 세워 앉은 자세를 유지합니다. | Sit with your feet on the floor and your back upright. Hold that position. | 足を床につけ、背すじを伸ばして座った姿勢を保ちます。 | ضع قدميك على الأرض، واجلس بظهر مستقيم واثبت على هذا الوضع. |
+| 방법 | 발을 바닥에 두고 허리를 세워 앉습니다. 이 자세를 적힌 시간만큼 유지합니다. | Sit with your feet on the floor and your back upright. Hold this position for the time written here. | 足を床につけ、背すじを伸ばして座ります。書かれた時間だけこの姿勢を保ちます。 | ضع قدميك على الأرض واجلس بظهر مستقيم. اثبت على هذا الوضع طوال المدة المكتوبة. |
 | 주의 | 어지러움이 있으면 등받이에 기대어 쉬세요. | If you feel dizzy, lean back against the chair and rest. | めまいがあれば、背もたれにもたれて休んでください。 | إذا شعرت بدوخة فاستند إلى ظهر الكرسي واسترح. |
 
 ### 24. 앉아서 좌우 체중이동
@@ -471,7 +473,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 앉아서 좌우 체중이동 | Shift weight side to side while sitting | 座って左右に体重を移す | نقل الوزن يمينًا ويسارًا أثناء الجلوس |
 | 목표 | 앉은 균형 및 체간 조절 | Improve sitting balance and trunk control. | 座ったバランスと体幹のコントロールを高めます。 | تحسين توازن الجلوس والتحكم في الجذع. |
-| 방법 | 의자에 앉아 몸통을 좌우로 천천히 이동합니다. | Sit in a chair and slowly move your trunk to the left, then to the right. | 椅子に座り、体を左右へゆっくり移します。 | اجلس على كرسي وحرّك جذعك ببطء إلى اليمين واليسار. |
+| 방법 | 의자에 허리를 세우고 앉습니다. 몸통을 한쪽으로 천천히 옮겼다가 가운데로 돌아오고, 반대쪽도 합니다. | Sit tall in a chair. Slowly shift your trunk to one side, come back to the middle, then do the other side. | 椅子に背すじを伸ばして座ります。体をゆっくり片側へ移し、真ん中に戻って、反対側も行います。 | اجلس على كرسي بظهر مستقيم. حرّك جذعك ببطء إلى جانب ثم عد إلى الوسط، وكرّر ذلك إلى الجانب الآخر. |
 | 주의 | 균형이 불안하면 보호자가 옆에서 지켜봐 주세요. | If your balance feels unsteady, have a caregiver stay beside you. | バランスが不安定なときは、介助者がそばで見守ってください。 | إذا كان توازنك غير ثابت فليراقبك المرافق من جانبك. |
 
 ### 25. 앞으로 손 뻗기
@@ -497,7 +499,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 앉아서 물건 잡기 | Reach for an object while sitting | 座って物をつかむ | الإمساك بالأشياء أثناء الجلوس |
 | 목표 | 동적 앉은 균형 향상 | Improve balance while sitting and moving. | 座りながら動くバランスを高めます。 | تحسين التوازن أثناء الحركة في وضع الجلوس. |
-| 방법 | 앉은 자세에서 좌우 또는 앞쪽에 놓인 물건을 향해 손을 뻗어 잡습니다. | While sitting, reach to the side or forward and pick up an object. | 座ったまま、左右または前にある物へ手を伸ばしてつかみます。 | اجلس ومدّ يدك لتمسك بشيء موضوع على جانبك أو أمامك. |
+| 방법 | 의자에 앉습니다. 좌우나 앞쪽에 놓인 물건으로 손을 뻗어 잡았다가, 내려놓고 돌아옵니다. | Sit in a chair. Reach to the side or forward and pick up an object, then put it down and come back. | 椅子に座ります。左右または前にある物へ手を伸ばしてつかみ、置いて元に戻ります。 | اجلس على كرسي. مدّ يدك وأمسك بشيء موضوع على جانبك أو أمامك، ثم ضعه وعد إلى وضعك. |
 | 주의 | 몸이 과하게 기울면 보호자가 보조하세요. | If the body leans too far, a caregiver should help. | 体が大きく傾くときは、介助者が手伝ってください。 | إذا مال جسمك كثيرًا فليساعدك المرافق. |
 
 ### 27. 콘 잡기
@@ -562,7 +564,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 앉아서 발끝 들기 | Toe raises while sitting | 座って足先を上げる | رفع أصابع القدمين أثناء الجلوس |
 | 목표 | 발목 배측굴곡근 강화 | Strengthen the muscles that lift the foot up. | 足先を上げる筋肉を鍛えます。 | تقوية العضلات التي ترفع مقدمة القدم. |
-| 방법 | 의자에 앉아 뒤꿈치는 바닥에 두고 발끝을 몸쪽으로 천천히 들어 올립니다. | Sit in a chair with the heels on the floor. Slowly lift the toes toward you. | 椅子に座り、かかとは床につけたまま、足先を体の方へゆっくり上げます。 | اجلس على كرسي وأبقِ كعبيك على الأرض، ثم ارفع أصابع قدميك ببطء نحو جسمك. |
+| 방법 | 의자에 앉아 뒤꿈치를 바닥에 둡니다. 발끝을 몸쪽으로 천천히 들어 올렸다가 내립니다. | Sit in a chair with the heels on the floor. Slowly lift the toes toward you, then lower them. | 椅子に座り、かかとを床につけます。足先を体の方へゆっくり上げ、下ろします。 | اجلس على كرسي وأبقِ كعبيك على الأرض. ارفع أصابع قدميك ببطء نحو جسمك ثم أنزلها. |
 | 주의 | 무리하게 당기지 마세요. | Do not pull hard. | 無理に引っ張らないでください。 | لا ترفع أصابع قدميك إلى أعلى بالقوة. |
 
 ### 32. 테이블 위 팔 밀기
@@ -575,7 +577,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 테이블 위 팔 밀기 | Slide the arm forward on a table | テーブルの上で腕を滑らせる | دفع الذراع على الطاولة |
 | 목표 | 어깨 움직임 및 상지 조절 | Practice shoulder movement and arm control. | 肩の動きと腕のコントロールを練習します。 | التدرّب على حركة الكتف والتحكم في الذراع. |
-| 방법 | 테이블 위에 수건을 놓고 손을 올린 뒤 팔을 앞으로 천천히 밀었다가 돌아옵니다. | Put a towel on the table, rest the hand on it, and slowly slide the arm forward, then back. | テーブルの上にタオルを置き、手をのせて、腕を前へゆっくり滑らせ、戻します。 | ضع منشفة على الطاولة وضع يدك عليها، ثم ادفع ذراعك ببطء إلى الأمام وأعدها. |
+| 방법 | 테이블 앞에 앉아 수건을 놓고 그 위에 손을 올립니다. 팔을 앞으로 천천히 밀었다가 돌아옵니다. | Sit at a table and rest your hand on a towel placed on it. Slowly slide the arm forward, then back. | テーブルの前に座り、タオルを置いてその上に手をのせます。腕を前へゆっくり滑らせ、戻します。 | اجلس أمام طاولة وضع عليها منشفة ثم ضع يدك فوقها. ادفع ذراعك ببطء إلى الأمام ثم أعدها. |
 | 주의 | 어깨 통증이 심해지면 중단하세요. | Stop if the shoulder pain gets worse. | 肩の痛みが強くなるときは中止してください。 | توقّف إذا زاد ألم الكتف. |
 
 ### 33. 막대 잡고 양팔 올리기 ⚠
@@ -588,7 +590,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 막대 잡고 양팔 올리기 | Lift both arms with a stick | 棒を持って両腕を上げる | رفع الذراعين مع الإمساك بعصا |
 | 목표 | 양측 상지 협응 및 어깨 ROM | Use both arms together and keep the shoulder moving. | 両腕をそろえて動かし、肩の可動域を保ちます。 | استخدام الذراعين معًا والمحافظة على مدى حركة الكتف. |
-| 방법 | 양손으로 막대를 잡고 팔을 천천히 앞으로 들어 올렸다가 내립니다. | Hold a stick with both hands. Slowly lift the arms forward, then lower them. | 両手で棒を持ち、腕をゆっくり前に上げ、下ろします。 | أمسك عصا بكلتا يديك، وارفع ذراعيك ببطء إلى الأمام ثم أنزلهما. |
+| 방법 | 의자에 앉아 양손으로 막대를 잡습니다. 두 팔을 천천히 앞으로 들어 올렸다가 내립니다. | Sit in a chair and hold a stick with both hands. Slowly lift both arms forward and up, then lower them. | 椅子に座り、両手で棒を持ちます。両腕をゆっくり前から上げ、下ろします。 | اجلس على كرسي وأمسك عصا بكلتا يديك. ارفع ذراعيك ببطء إلى الأمام ثم أنزلهما. |
 | 주의 | 아픈 팔은 반대팔로 보조하며 무리하지 마세요. | Use the other arm to help the painful arm. Do not force it. | 痛い腕は反対の腕で助け、無理をしないでください。 | ساعد الذراع المؤلمة بالذراع الأخرى ولا تُجهدها. |
 
 ### 34. 손가락 맞대기
@@ -601,7 +603,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 손가락 맞대기 | Touch the thumb to each fingertip | 親指と指先を合わせる | لمس الإبهام لأطراف الأصابع |
 | 목표 | 손가락 협응 및 미세운동 향상 | Improve finger coordination and fine movement. | 指の協調と細かい動きを高めます。 | تحسين تناسق الأصابع والحركات الدقيقة. |
-| 방법 | 엄지손가락을 검지, 중지, 약지, 새끼손가락에 차례로 맞댔다가 폅니다. | Touch the thumb to the index, middle, ring, and little fingertips in order, then open the hand. | 親指を人差し指、中指、薬指、小指の順に合わせ、開きます。 | المس بإبهامك السبابة ثم الوسطى ثم البنصر ثم الخنصر على التوالي، ثم افرد أصابعك. |
+| 방법 | 팔을 편안히 두고 손을 폅니다. 엄지손가락을 검지, 중지, 약지, 새끼손가락에 차례로 맞댄 뒤 다시 폅니다. | Rest the arm comfortably with the hand open. Touch the thumb to the index, middle, ring, and little fingertips in order, then open the hand. | 腕を楽に置き、手を開きます。親指を人差し指、中指、薬指、小指の順に合わせ、また開きます。 | أرح ذراعك وافتح يدك. المس بإبهامك السبابة ثم الوسطى ثم البنصر ثم الخنصر على التوالي، ثم افرد أصابعك. |
 | 주의 | 손가락 통증이 있으면 천천히 작은 범위로 시행하세요. | If a finger hurts, move slowly and use a smaller range. | 指が痛ければ、ゆっくり小さい範囲で行ってください。 | إذا شعرت بألم في الأصابع فتحرّك ببطء وضمن مدى صغير. |
 
 ### 35. 수건 쥐기
@@ -614,7 +616,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 수건 쥐기 | Squeeze a towel | タオル握り | عصر المنشفة |
 | 목표 | 손 근력 및 쥐기 기능 향상 | Strengthen the hand and improve grip. | 手の力と握る働きを高めます。 | تقوية اليد وتحسين القبضة. |
-| 방법 | 작은 수건을 손에 쥐고 천천히 힘을 주어 눌렀다가 풉니다. | Hold a small towel in the hand. Slowly squeeze it, then relax. | 小さいタオルを手に握り、ゆっくり力を入れて押し、ゆるめます。 | أمسك منشفة صغيرة بيدك واضغط عليها ببطء، ثم أرخِ يدك. |
+| 방법 | 팔을 테이블 위에 편안히 두고 작은 수건을 손에 쥡니다. 천천히 힘을 주어 쥐었다가 풉니다. | Rest the arm on a table and hold a small towel in the hand. Slowly squeeze it, then relax. | 腕をテーブルに楽に置き、小さいタオルを手に持ちます。ゆっくり力を入れて握り、ゆるめます。 | أرح ذراعك على طاولة وأمسك منشفة صغيرة بيدك. اضغط عليها ببطء ثم أرخِ يدك. |
 | 주의 | 손가락 관절 통증이 있으면 강도를 줄이세요. | If the finger joints hurt, squeeze more gently. | 指の関節が痛ければ、力を弱めてください。 | إذا شعرت بألم في مفاصل الأصابع فخفّف الشدة. |
 
 ### 36. 날개뼈 모으기
@@ -627,7 +629,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 날개뼈 모으기 | Squeeze the shoulder blades together | 肩甲骨を寄せる | تقريب لوحي الكتف |
 | 목표 | 견갑골 안정화 및 자세 조절 향상 | Steady the shoulder blades and improve posture. | 肩甲骨を安定させ、姿勢のコントロールを高めます。 | تحسين ثبات لوحي الكتف والتحكم في وضعية الجسم. |
-| 방법 | 팔을 편안히 내린 자세에서 양쪽 날개뼈를 등 뒤로 천천히 모았다가 풉니다. | Let the arms hang comfortably. Slowly draw both shoulder blades together toward the spine, then relax. | 腕を楽に下ろし、両方の肩甲骨を背中の方へゆっくり寄せ、ゆるめます。 | أرخِ ذراعيك إلى أسفل، وقرّب لوحي الكتف ببطء خلف ظهرك ثم أرخِهما. |
+| 방법 | 허리를 세우고 앉아 팔을 편안히 내립니다. 양쪽 날개뼈를 등 뒤로 천천히 모았다가 풉니다. | Sit tall and let the arms hang comfortably. Slowly draw both shoulder blades together toward the spine, then relax. | 背すじを伸ばして座り、腕を楽に下ろします。両方の肩甲骨を背中の方へゆっくり寄せ、ゆるめます。 | اجلس بظهر مستقيم وأرخِ ذراعيك إلى أسفل. قرّب لوحي الكتف ببطء خلف ظهرك ثم أرخِهما. |
 | 주의 | 어깨를 으쓱하지 않도록 하고 목에 힘이 들어가면 범위를 줄이세요. | Do not shrug. If the neck starts working, use a smaller movement. | 肩をすくめないようにし、首に力が入るときは範囲を小さくしてください。 | لا ترفع كتفيك نحو أذنيك، وإذا شعرت بشدّ في الرقبة فقلّل مدى الحركة. |
 
 ### 37. 의자 팔걸이 밀기
@@ -640,7 +642,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 의자 팔걸이 밀기 | Press down on the armrests | 肘かけを押す | الضغط على ذراعي الكرسي |
 | 목표 | 상지 지지 및 체중부하 훈련 | Practice supporting yourself through the arms. | 腕で体を支える練習をします。 | التدرّب على الاستناد وتحميل الوزن على الذراعين. |
-| 방법 | 의자 팔걸이를 손으로 누르며 엉덩이를 살짝 들어 올리듯 힘을 줍니다. | Press down on the chair armrests, as if you were going to lift the hips a little. | 椅子の肘かけを手で押し、お尻を少し持ち上げるように力を入れます。 | اضغط بيديك على ذراعي الكرسي كأنك ترفع أردافك قليلًا. |
+| 방법 | 팔걸이가 있는 의자에 앉아 양손을 팔걸이에 올립니다. 엉덩이를 살짝 들어 올리듯 팔걸이를 눌렀다가 천천히 힘을 뺍니다. | Sit in a chair with armrests and put both hands on them. Press down as if you were going to lift the hips a little, then slowly relax. | 肘かけのある椅子に座り、両手を肘かけに置きます。お尻を少し持ち上げるように肘かけを押し、ゆっくり力を抜きます。 | اجلس على كرسي له ذراعان وضع يديك عليهما. اضغط إلى أسفل كأنك ترفع أردافك قليلًا، ثم أرخِ ببطء. |
 | 주의 | 손목이나 어깨 통증이 있으면 강도를 줄이세요. | If the wrist or shoulder hurts, press more gently. | 手首や肩が痛ければ、力を弱めてください。 | إذا شعرت بألم في الرسغ أو الكتف فخفّف الشدة. |
 
 ### 38. 앉았다 일어서기
@@ -653,7 +655,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 앉았다 일어서기 | Sit to stand | 立ち座り | القيام من الجلوس |
 | 목표 | 하지 근력 및 기능적 이동 향상 | Strengthen the legs and make everyday transfers easier. | 脚を鍛え、日常の移動をしやすくします。 | تقوية الساقين وتسهيل التنقّل اليومي. |
-| 방법 | 의자에 앉은 상태에서 발을 바닥에 두고 몸을 앞으로 기울인 뒤 천천히 일어섭니다. | Sit in a chair with your feet on the floor. Lean the body forward, then stand up slowly. | 椅子に座り、足を床につけます。体を前へ傾けてから、ゆっくり立ちます。 | اجلس على كرسي وقدماك على الأرض، ومِل بجسمك إلى الأمام ثم قف ببطء. |
+| 방법 | 의자에 앉아 발을 바닥에 둡니다. 몸을 앞으로 기울인 뒤 천천히 일어섰다가, 천천히 다시 앉습니다. | Sit in a chair with your feet on the floor. Lean the body forward and stand up slowly, then sit back down slowly. | 椅子に座り、足を床につけます。体を前へ傾けてゆっくり立ち、ゆっくり座り直します。 | اجلس على كرسي وقدماك على الأرض. مِل بجسمك إلى الأمام وقف ببطء، ثم اجلس ببطء. |
 | 주의 | 무릎 통증이나 어지러움이 있으면 중단하세요. | Stop if the knee hurts or you feel dizzy. | 膝の痛みやめまいがあれば中止してください。 | توقّف إذا شعرت بألم في الركبة أو دوخة. |
 
 ### 39. 일어서서 자세 유지 ⚠
@@ -679,7 +681,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 서서 좌우 체중이동 | Shift weight side to side while standing | 立って左右に体重を移す | نقل الوزن يمينًا ويسارًا أثناء الوقوف |
 | 목표 | 보행 전 체중이동 훈련 | Practice shifting weight before walking. | 歩く前に、体重を移す練習をします。 | التدرّب على نقل الوزن قبل المشي. |
-| 방법 | 양발을 어깨너비로 벌리고 서서 체중을 좌우로 천천히 이동합니다. | Stand with the feet about shoulder-width apart. Slowly shift your weight to the left, then to the right. | 両足を肩幅くらいに開いて立ち、体重を左右へゆっくり移します。 | قف وقدماك متباعدتان بعرض الكتفين، وانقل وزنك ببطء إلى اليمين واليسار. |
+| 방법 | 양발을 어깨너비로 벌리고 섭니다. 체중을 한쪽으로 천천히 옮겼다가 가운데로 돌아오고, 반대쪽도 합니다. | Stand with the feet about shoulder-width apart. Slowly shift your weight to one side, come back to the middle, then do the other side. | 両足を肩幅くらいに開いて立ちます。体重をゆっくり片側へ移し、真ん中に戻って、反対側も行います。 | قف وقدماك متباعدتان بعرض الكتفين. انقل وزنك ببطء إلى جانب ثم عد إلى الوسط، وكرّر ذلك إلى الجانب الآخر. |
 | 주의 | 몸이 과하게 기울지 않게 주의하세요. | Do not let the body lean too far. | 体が大きく傾かないように注意してください。 | انتبه ألا يميل جسمك كثيرًا. |
 
 ### 41. 한발 올리고 체중이동
@@ -692,7 +694,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 한발 올리고 체중이동 | Step up and shift weight | 片足を台に乗せて体重を移す | رفع قدم واحدة ونقل الوزن |
 | 목표 | 계단 준비 및 하지 체중부하 조절 | Prepare for stairs and practice controlling weight on the leg. | 階段の準備として、脚への体重のかけ方を練習します。 | الاستعداد لصعود الدرج والتحكم في تحميل الوزن على الساق. |
-| 방법 | 한쪽 발을 낮은 발판 위에 올리고 앞뒤 또는 좌우로 천천히 체중을 이동합니다. | Place one foot on a low step. Slowly shift your weight forward and back, or side to side. | 片方の足を低い台の上に置き、前後または左右へゆっくり体重を移します。 | ضع قدمًا واحدة على درجة منخفضة، وانقل وزنك ببطء إلى الأمام والخلف أو إلى اليمين واليسار. |
+| 방법 | 한쪽 발을 낮은 발판 위에 올리고 섭니다. 앞뒤 또는 좌우로 천천히 체중을 옮겼다가 돌아옵니다. | Stand with one foot on a low step. Slowly shift your weight forward and back, or side to side, then return to the start. | 片方の足を低い台の上に置いて立ちます。前後または左右へゆっくり体重を移し、元に戻ります。 | قف وضع قدمًا واحدة على درجة منخفضة. انقل وزنك ببطء إلى الأمام والخلف أو إلى اليمين واليسار، ثم عد إلى وضعك. |
 | 주의 | 무릎이 안쪽으로 무너지지 않도록 하고 균형이 불안하면 손잡이를 잡으세요. | Do not let the knee collapse inward. Hold a rail if your balance feels unsteady. | 膝が内側へ崩れないようにし、バランスが不安定なら手すりを持ってください。 | لا تدع ركبتك تميل إلى الداخل، وإذا كان توازنك غير ثابت فأمسك بالدرابزين. |
 
 ### 42. 발 모으고 서기 ⚠
@@ -705,7 +707,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 발 모으고 서기 | Stand with the feet together | 足をそろえて立つ | الوقوف مع ضمّ القدمين |
 | 목표 | 정적 균형 향상 | Improve steady balance. | じっと立つバランスを高めます。 | تحسين التوازن الثابت. |
-| 방법 | 양발을 모으고 선 자세를 유지합니다. | Bring the feet together and hold the standing position. | 両足をそろえて立った姿勢を保ちます。 | قف مع ضمّ قدميك واثبت على هذا الوضع. |
+| 방법 | 양발을 모으고 섭니다. 이 자세를 적힌 시간만큼 유지합니다. | Stand with the feet together. Hold this position for the time written here. | 両足をそろえて立ちます。書かれた時間だけこの姿勢を保ちます。 | قف مع ضمّ قدميك. اثبت على هذا الوضع طوال المدة المكتوبة. |
 | 주의 | 눈을 감고 시행하지 마세요. | Do not do this with your eyes closed. | 目を閉じて行わないでください。 | لا تغمض عينيك أثناء التمرين. |
 
 ### 43. 일자 서기
@@ -718,7 +720,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 일자 서기 | Tandem stance | 足を前後一直線にして立つ | الوقوف وقدم أمام الأخرى |
 | 목표 | 좁은 지지면 균형 향상 | Improve balance on a narrow base. | せまい面で立つバランスを高めます。 | تحسين التوازن على قاعدة ضيقة. |
-| 방법 | 한 발을 다른 발 앞에 일자로 두고 선 자세를 유지합니다. | Place one foot directly in front of the other, heel toward toe, and hold the standing position. | 片方の足をもう片方の足の前に、一直線に置いて立ち、その姿勢を保ちます。 | ضع قدمًا أمام الأخرى على خط مستقيم، واثبت واقفًا. |
+| 방법 | 한 발을 다른 발 앞에 일자로 두고 섭니다. 이 자세를 적힌 시간만큼 유지합니다. | Stand with one foot directly in front of the other, heel toward toe. Hold this position for the time written here. | 片方の足をもう片方の足の前に、一直線に置いて立ちます。書かれた時間だけこの姿勢を保ちます。 | قف وضع قدمًا أمام الأخرى على خط مستقيم. اثبت على هذا الوضع طوال المدة المكتوبة. |
 | 주의 | 균형이 불안하면 보호자 감독하에 시행하세요. | If your balance feels unsteady, do this with a caregiver watching. | バランスが不安定なときは、介助者の見守りで行ってください。 | إذا كان توازنك غير ثابت فتمرّن تحت إشراف المرافق. |
 
 ### 44. 의자 잡고 한발 서기
@@ -731,7 +733,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 의자 잡고 한발 서기 | Single-leg stance holding a chair | 椅子を持って片足立ち | الوقوف على قدم واحدة مع الإمساك بكرسي |
 | 목표 | 정적 균형 향상 | Improve steady balance. | じっと立つバランスを高めます。 | تحسين التوازن الثابت. |
-| 방법 | 튼튼한 의자나 난간을 잡고 한쪽 발을 살짝 들어 올린 뒤 가능한 범위에서 유지합니다. | Hold a sturdy chair or a rail. Lift one foot slightly and hold for as long as you safely can. | しっかりした椅子か手すりを持ち、片方の足を少し上げて、できる範囲で保ちます。 | أمسك بكرسي متين أو بالدرابزين، وارفع قدمًا واحدة قليلًا واثبت بقدر ما تستطيع. |
+| 방법 | 튼튼한 의자나 난간을 잡고 섭니다. 한쪽 발을 살짝 들어 올려 적힌 시간만큼 유지한 뒤 내립니다. 힘들면 할 수 있는 만큼만 합니다. | Stand holding a sturdy chair or a rail. Lift one foot slightly, hold for the time written here, then lower it. If that is hard, hold only as long as you safely can. | しっかりした椅子か手すりを持って立ちます。片方の足を少し上げ、書かれた時間だけ保ってから下ろします。つらいときは、できる範囲で行います。 | قف وأمسك بكرسي متين أو بالدرابزين. ارفع قدمًا واحدة قليلًا واثبت طوال المدة المكتوبة ثم أنزلها. إذا كان ذلك صعبًا فاثبت بقدر ما تستطيع فقط. |
 | 주의 | 반드시 안정적인 지지물 가까이에서 시행하세요. | Stay close to a stable support. | 必ず安定した支えのそばで行ってください。 | تمرّن دائمًا بالقرب من شيء ثابت تستند إليه. |
 
 ### 45. 서서 제자리 발 들기
@@ -796,7 +798,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 서서 다리 뒤로 들기 | Lift the leg backward while standing | 立って脚を後ろに上げる | رفع الساق إلى الخلف أثناء الوقوف |
 | 목표 | 고관절 신전근 강화 | Strengthen the muscles that move the leg backward. | 脚を後ろに動かす筋肉を鍛えます。 | تقوية العضلات التي تحرّك الساق إلى الخلف. |
-| 방법 | 의자를 잡고 선 상태에서 무릎을 편 채 한쪽 다리를 뒤로 천천히 들어 올립니다. | Hold a chair. Keep the knee straight and slowly lift one leg backward. | 椅子を持って立ち、膝を伸ばしたまま片方の脚を後ろへゆっくり上げます。 | قف وأمسك بكرسي، وارفع ساقًا واحدة ببطء إلى الخلف مع إبقاء الركبة مفرودة. |
+| 방법 | 의자를 잡고 섭니다. 무릎을 편 채 한쪽 다리를 뒤로 천천히 들어 올렸다가 내립니다. | Stand holding a chair. Keep the knee straight and slowly lift one leg backward, then lower it. | 椅子を持って立ちます。膝を伸ばしたまま片方の脚を後ろへゆっくり上げ、下ろします。 | قف وأمسك بكرسي. ارفع ساقًا واحدة ببطء إلى الخلف مع إبقاء الركبة مفرودة، ثم أنزلها. |
 | 주의 | 허리가 과하게 꺾이지 않도록 주의하세요. | Do not arch the low back. | 腰が過剰に反らないように注意してください。 | انتبه ألا يتقوّس أسفل ظهرك كثيرًا. |
 
 ### 50. 미니 스쿼트
@@ -809,7 +811,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 미니 스쿼트 | Mini squat | ミニスクワット | ثني الركبتين قليلًا (قرفصاء صغيرة) |
 | 목표 | 하지 근력 강화 | Strengthen the legs. | 脚を鍛えます。 | تقوية الساقين. |
-| 방법 | 의자나 난간을 잡고 무릎을 살짝 굽혔다가 천천히 폅니다. | Hold a chair or a rail. Bend the knees a little, then slowly straighten. | 椅子か手すりを持ち、膝を少し曲げ、ゆっくり伸ばします。 | أمسك بكرسي أو بالدرابزين، واثنِ ركبتيك قليلًا ثم افردهما ببطء. |
+| 방법 | 의자나 난간을 잡고 섭니다. 무릎을 살짝 굽혔다가 천천히 폅니다. | Stand holding a chair or a rail. Bend the knees a little, then slowly straighten. | 椅子か手すりを持って立ちます。膝を少し曲げ、ゆっくり伸ばします。 | قف وأمسك بكرسي أو بالدرابزين. اثنِ ركبتيك قليلًا ثم افردهما ببطء. |
 | 주의 | 무릎이 발끝보다 과하게 앞으로 나가지 않도록 주의하세요. | Do not let the knees travel far past the toes. | 膝が足先より大きく前へ出ないように注意してください。 | انتبه ألا تتقدّم ركبتاك كثيرًا أمام أصابع قدميك. |
 
 ### 51. 서서 앞으로 손 뻗기
@@ -965,7 +967,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 낮은 장애물 넘기 | Step over a low obstacle | 低い障害物をまたぐ | تخطّي عائق منخفض |
 | 목표 | 보행 중 발 들기 및 균형 향상 | Practice lifting the foot while walking, and improve balance. | 歩きながら足を上げ、バランスを高めます。 | التدرّب على رفع القدم أثناء المشي وتحسين التوازن. |
-| 방법 | 낮은 장애물을 천천히 넘어갑니다. 발끝이 걸리지 않도록 충분히 들어 올립니다. | Slowly step over a low obstacle. Lift the foot high enough that the toes do not catch. | 低い障害物をゆっくりまたぎます。足先が引っかからないよう、十分に上げます。 | اعبر فوق عائق منخفض ببطء، وارفع قدمك بما يكفي حتى لا تتعثّر أصابعها. |
+| 방법 | 낮은 장애물 앞에 섭니다. 발끝이 걸리지 않도록 발을 충분히 들어 천천히 넘어갑니다. | Stand in front of a low obstacle. Lift the foot high enough that the toes do not catch, and slowly step over it. | 低い障害物の前に立ちます。足先が引っかからないよう足を十分に上げ、ゆっくりまたぎます。 | قف أمام عائق منخفض. ارفع قدمك بما يكفي حتى لا تتعثّر أصابعها، واعبر فوقه ببطء. |
 | 주의 | 보호자 감독하에 낮은 장애물부터 시작하세요. | Start with a low obstacle, with a caregiver watching. | 介助者の見守りで、低い障害物から始めてください。 | ابدأ بعوائق منخفضة وتحت إشراف المرافق. |
 
 ### 63. 콘 사이 걷기
@@ -1108,7 +1110,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 종아리 스트레칭 | Calf stretch | ふくらはぎのストレッチ | إطالة بطة الساق |
 | 목표 | 발목 가동범위 및 보행 준비 | Keep the ankle moving and prepare for walking. | 足首の動きを保ち、歩く準備をします。 | المحافظة على حركة الكاحل والاستعداد للمشي. |
-| 방법 | 벽이나 난간을 짚고 한쪽 다리를 뒤로 뻗습니다. 뒤쪽 무릎을 편 상태에서 발뒤꿈치가 바닥에서 떨어지지 않게 유지하며 종아리가 당기는 느낌을 느낍니다. | Hold a wall or a rail and step one leg back. Keep the back knee straight and the heel on the floor, and feel a stretch in the calf. | 壁か手すりを持ち、片方の脚を後ろへ伸ばします。後ろの膝を伸ばし、かかとが床から離れないようにして、ふくらはぎが伸びる感じを保ちます。 | استند بيديك إلى الحائط أو الدرابزين ومدّ ساقًا واحدة إلى الخلف. أبقِ الركبة الخلفية مفرودة والكعب على الأرض حتى تشعر بشدّ في بطة الساق، واثبت. |
+| 방법 | 벽이나 난간을 짚고 서서 한쪽 다리를 뒤로 뻗습니다. 뒤쪽 무릎을 펴고 발뒤꿈치를 바닥에 붙인 채, 종아리가 당기는 느낌에서 적힌 시간만큼 유지한 뒤 돌아옵니다. | Stand holding a wall or a rail and step one leg back. Keep the back knee straight and the heel on the floor until you feel a stretch in the calf. Hold for the time written here, then come back. | 壁か手すりに手をついて立ち、片方の脚を後ろへ伸ばします。後ろの膝を伸ばし、かかとを床につけたまま、ふくらはぎが伸びる感じのところで書かれた時間だけ保ち、元に戻ります。 | قف واستند بيديك إلى الحائط أو الدرابزين ومدّ ساقًا واحدة إلى الخلف. أبقِ الركبة الخلفية مفرودة والكعب على الأرض حتى تشعر بشدّ في بطة الساق، واثبت طوال المدة المكتوبة ثم عد إلى وضعك. |
 | 주의 | 반동을 주지 말고 천천히 유지하세요. 통증이 있으면 범위를 줄이세요. | Do not bounce. Hold the stretch quietly. If it hurts, ease off. | 反動をつけず、ゆっくり保ってください。痛みがあれば範囲を小さくしてください。 | لا تقم بحركات ارتدادية، واثبت بهدوء. إذا شعرت بألم فقلّل مدى الحركة. |
 
 ### 74. 햄스트링 스트레칭
@@ -1121,7 +1123,7 @@
 | --- | --- | --- | --- | --- |
 | 이름 | 햄스트링 스트레칭 | Hamstring stretch | ハムストリングスのストレッチ | إطالة خلف الفخذ |
 | 목표 | 무릎 뒤쪽 유연성 및 보행 준비 | Loosen the back of the thigh and prepare for walking. | 太ももの後ろをやわらかくし、歩く準備をします。 | تحسين مرونة خلف الركبة والفخذ والاستعداد للمشي. |
-| 방법 | 의자에 앉아 한쪽 다리를 앞으로 펴고 발끝을 가볍게 당깁니다. 허리를 세운 상태에서 몸을 천천히 앞으로 기울여 허벅지 뒤쪽이 당기는 느낌을 유지합니다. | Sit in a chair, straighten one leg, and gently draw the toes up. Sit tall and slowly lean forward until you feel a stretch at the back of the thigh. Hold it. | 椅子に座り、片方の脚を前へ伸ばして足先を軽く上げます。背すじを伸ばしたまま体をゆっくり前へ傾け、太ももの後ろが伸びる感じを保ちます。 | اجلس على كرسي ومدّ ساقًا واحدة إلى الأمام، واسحب أصابع القدم نحوك برفق. أبقِ ظهرك مستقيمًا ومِل بجسمك ببطء إلى الأمام حتى تشعر بشدّ خلف الفخذ، واثبت. |
+| 방법 | 의자에 앉아 한쪽 다리를 앞으로 펴고 발끝을 가볍게 당깁니다. 허리를 세운 채 몸을 천천히 앞으로 기울여, 허벅지 뒤쪽이 당기는 느낌에서 적힌 시간만큼 유지한 뒤 돌아옵니다. | Sit in a chair, straighten one leg, and gently draw the toes up. Keep the back straight and slowly lean forward until you feel a stretch at the back of the thigh. Hold for the time written here, then come back. | 椅子に座り、片方の脚を前へ伸ばして足先を軽く上げます。背すじを伸ばしたまま体をゆっくり前へ傾け、太ももの後ろが伸びる感じのところで書かれた時間だけ保ち、元に戻ります。 | اجلس على كرسي ومدّ ساقًا واحدة إلى الأمام، واسحب أصابع القدم نحوك برفق. أبقِ ظهرك مستقيمًا ومِل بجسمك ببطء إلى الأمام حتى تشعر بشدّ خلف الفخذ، واثبت طوال المدة المكتوبة ثم عد إلى وضعك. |
 | 주의 | 허리를 과하게 굽히거나 반동을 주지 마세요. 저림이나 통증이 있으면 중단하세요. | Do not round the back hard or bounce. Stop if you feel tingling or pain. | 腰を深く丸めたり、反動をつけたりしないでください。しびれや痛みがあれば中止してください。 | لا تحنِ ظهرك كثيرًا ولا تقم بحركات ارتدادية. توقّف إذا شعرت بتنميل أو ألم. |
 
 ### 75. 횡격막 호흡 ⚠
