@@ -48,6 +48,9 @@ for(const e of EXERCISES){
   ok(e.side===''||SIDE_I18N[e.side],`${e.id} ${e.title}: 좌/우 기본값 오류 ${e.side}`);
 }
 
+// 초로 유지하는 운동은 방법에 유지한다는 말이 있어야 한다
+for(const id of [23,42,43,44,73,74,81,85,88,90,91]) ok(/유지/.test(EXERCISES.find(e=>e.id===id).description),`${id}: 방법에 유지가 없음`);
+
 // 프리셋·BBS·단위
 presets.forEach(p=>{
   p.ids.forEach(i=>ok(idSet.has(i),`프리셋 ${p.name}: 없는 운동 ${i}`));

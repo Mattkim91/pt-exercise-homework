@@ -795,9 +795,9 @@ var EXERCISE_I18N = {
       "ar": "التقلّب إلى الجانب"
     },
     "description": {
-      "en": "Lie down, bend the knees a little, and slowly roll the body onto one side.",
-      "ja": "仰向けで膝を軽く曲げ、体をゆっくり横向きに回します。",
-      "ar": "استلقِ واثنِ ركبتيك قليلًا، ثم أدر جذعك ببطء إلى الجانب."
+      "en": "Lie on your back and bend the knees a little. Slowly roll onto one side, then roll back.",
+      "ja": "仰向けで膝を軽く曲げます。体をゆっくり回して横向きになり、また仰向けに戻ります。",
+      "ar": "استلقِ على ظهرك واثنِ ركبتيك قليلًا. أدر جسمك ببطء إلى الجانب، ثم عد إلى الاستلقاء على ظهرك."
     },
     "caution": {
       "en": "If you feel dizzy or it hurts, rest, then continue slowly.",
@@ -812,9 +812,9 @@ var EXERCISE_I18N = {
       "ar": "ضغط الركبة إلى أسفل"
     },
     "description": {
-      "en": "Place a towel under the knee. Press the knee down into the towel so the front of the thigh tightens.",
-      "ja": "膝の下にタオルを置き、膝を下へ押して太ももの前に力を入れます。",
-      "ar": "ضع منشفة تحت ركبتك واضغط الركبة إلى أسفل لتشدّ عضلات مقدمة الفخذ."
+      "en": "Lie down with the leg straight and a towel under the knee. Press the knee down into the towel so the front of the thigh tightens, then slowly relax.",
+      "ja": "脚を伸ばして仰向けになり、膝の下にタオルを置きます。膝を下へ押して太ももの前に力を入れ、ゆっくり力を抜きます。",
+      "ar": "استلقِ وساقك مفرودة وضع منشفة تحت ركبتك. اضغط الركبة إلى أسفل لتشدّ عضلات مقدمة الفخذ، ثم أرخِها ببطء."
     },
     "caution": {
       "en": "If the knee hurts a lot, press more gently.",
@@ -846,9 +846,9 @@ var EXERCISE_I18N = {
       "ar": "فرد الركبة فوق وسادة"
     },
     "description": {
-      "en": "Place a pillow or a rolled towel under the knee. Lying down, slowly straighten the knee and lift the foot.",
-      "ja": "膝の下に枕か丸めたタオルを置きます。仰向けで膝をゆっくり伸ばし、足を持ち上げます。",
-      "ar": "استلقِ وضع وسادة أو منشفة تحت ركبتك، ثم افرد الركبة ببطء وارفع قدمك."
+      "en": "Lie down with a pillow or a rolled towel under the knee. Slowly straighten the knee and lift the foot, then slowly lower it.",
+      "ja": "仰向けで、膝の下に枕か丸めたタオルを置きます。膝をゆっくり伸ばして足を持ち上げ、ゆっくり下ろします。",
+      "ar": "استلقِ وضع وسادة أو منشفة ملفوفة تحت ركبتك. افرد الركبة ببطء وارفع قدمك، ثم أنزلها ببطء."
     },
     "caution": {
       "en": "If the knee hurts a lot, use a smaller movement and check that the front of the thigh is working.",
@@ -948,9 +948,9 @@ var EXERCISE_I18N = {
       "ar": "قبض اليد وبسطها"
     },
     "description": {
-      "en": "Slowly make a fist, then open the fingers all the way. Repeat, staying in a range that does not hurt.",
-      "ja": "自分で指をゆっくり握り、全部開く動きを繰り返します。痛くない範囲で行います。",
-      "ar": "اقبض أصابعك بنفسك ببطء ثم ابسطها كلها، وكرّر ذلك ضمن المدى الخالي من الألم."
+      "en": "Rest the arm comfortably. Slowly make a fist, then open the fingers all the way. Repeat in a range that does not hurt.",
+      "ja": "腕を楽に置きます。指をゆっくり握り、全部開きます。痛くない範囲で繰り返します。",
+      "ar": "أرح ذراعك. اقبض أصابعك ببطء ثم ابسطها كلها. كرّر ذلك ضمن المدى الخالي من الألم."
     },
     "caution": {
       "en": "Do not force the fingers fully straight. Stay within the range you can move yourself.",
@@ -982,9 +982,9 @@ var EXERCISE_I18N = {
       "ar": "ثني المرفق وفرده"
     },
     "description": {
-      "en": "Slowly bend the elbow, then straighten it. Repeat in a range that does not hurt.",
-      "ja": "肘をゆっくり曲げ、伸ばします。痛くない範囲で繰り返します。",
-      "ar": "اثنِ مرفقك ببطء ثم افرده، وكرّر ذلك ضمن المدى الخالي من الألم."
+      "en": "Sit tall with the arm relaxed. Slowly bend the elbow, then straighten it. Repeat in a range that does not hurt.",
+      "ja": "背すじを伸ばして座り、腕を楽にします。肘をゆっくり曲げ、伸ばします。痛くない範囲で繰り返します。",
+      "ar": "اجلس بظهر مستقيم وأرخِ ذراعك. اثنِ مرفقك ببطء ثم افرده. كرّر ذلك ضمن المدى الخالي من الألم."
     },
     "caution": {
       "en": "Do not let the shoulder hitch up.",
@@ -1016,9 +1016,9 @@ var EXERCISE_I18N = {
       "ar": "تحميل الوزن على الذراع المصابة"
     },
     "description": {
-      "en": "Rest the affected arm on a table. Slowly put weight through the palm or the forearm and hold.",
-      "ja": "テーブルの上に患側の腕を置き、手のひらまたは前腕でゆっくり体重をかけて保ちます。",
-      "ar": "ضع ذراعك المصابة على الطاولة، وحمّل وزنك ببطء على راحة اليد أو الساعد، ثم اثبت."
+      "en": "Sit beside a table and rest the palm or forearm of your affected arm on it. Slowly lean your weight onto the arm, then come back.",
+      "ja": "テーブルの横に座り、患側の手のひらか前腕をテーブルにのせます。ゆっくり体重をかけ、元に戻ります。",
+      "ar": "اجلس بجانب طاولة وضع عليها كفّ ذراعك المصابة أو ساعدها. انقل وزنك ببطء إلى الذراع، ثم عد إلى وضعك."
     },
     "caution": {
       "en": "If the shoulder or wrist hurts, use less weight and a more comfortable angle.",
@@ -1033,9 +1033,9 @@ var EXERCISE_I18N = {
       "ar": "إمالة الحوض"
     },
     "description": {
-      "en": "Lie with the knees bent. Gently press the low back toward the bed as you tilt the pelvis.",
-      "ja": "膝を立てて仰向けになり、腰を床の方へ軽く押しつけながら骨盤を動かします。",
-      "ar": "استلقِ على ظهرك مع ثني الركبتين ووضع القدمين على السرير، ثم حرّك الحوض بالضغط الخفيف بأسفل ظهرك نحو السرير."
+      "en": "Lie with the knees bent. Gently press the low back toward the bed as you tilt the pelvis, then slowly relax.",
+      "ja": "膝を立てて仰向けになります。腰を床の方へ軽く押しつけながら骨盤を傾け、ゆっくり力を抜きます。",
+      "ar": "استلقِ على ظهرك مع ثني الركبتين ووضع القدمين على السرير. أمِل الحوض بالضغط الخفيف بأسفل ظهرك نحو السرير، ثم أرخِ ببطء."
     },
     "caution": {
       "en": "Use a small range that does not hurt.",
@@ -1067,9 +1067,9 @@ var EXERCISE_I18N = {
       "ar": "الثبات في وضع الجلوس"
     },
     "description": {
-      "en": "Sit with your feet on the floor and your back upright. Hold that position.",
-      "ja": "足を床につけ、背すじを伸ばして座った姿勢を保ちます。",
-      "ar": "ضع قدميك على الأرض، واجلس بظهر مستقيم واثبت على هذا الوضع."
+      "en": "Sit with your feet on the floor and your back upright. Hold this position for the time written here.",
+      "ja": "足を床につけ、背すじを伸ばして座ります。書かれた時間だけこの姿勢を保ちます。",
+      "ar": "ضع قدميك على الأرض واجلس بظهر مستقيم. اثبت على هذا الوضع طوال المدة المكتوبة."
     },
     "caution": {
       "en": "If you feel dizzy, lean back against the chair and rest.",
@@ -1084,9 +1084,9 @@ var EXERCISE_I18N = {
       "ar": "نقل الوزن يمينًا ويسارًا أثناء الجلوس"
     },
     "description": {
-      "en": "Sit in a chair and slowly move your trunk to the left, then to the right.",
-      "ja": "椅子に座り、体を左右へゆっくり移します。",
-      "ar": "اجلس على كرسي وحرّك جذعك ببطء إلى اليمين واليسار."
+      "en": "Sit tall in a chair. Slowly shift your trunk to one side, come back to the middle, then do the other side.",
+      "ja": "椅子に背すじを伸ばして座ります。体をゆっくり片側へ移し、真ん中に戻って、反対側も行います。",
+      "ar": "اجلس على كرسي بظهر مستقيم. حرّك جذعك ببطء إلى جانب ثم عد إلى الوسط، وكرّر ذلك إلى الجانب الآخر."
     },
     "caution": {
       "en": "If your balance feels unsteady, have a caregiver stay beside you.",
@@ -1118,9 +1118,9 @@ var EXERCISE_I18N = {
       "ar": "الإمساك بالأشياء أثناء الجلوس"
     },
     "description": {
-      "en": "While sitting, reach to the side or forward and pick up an object.",
-      "ja": "座ったまま、左右または前にある物へ手を伸ばしてつかみます。",
-      "ar": "اجلس ومدّ يدك لتمسك بشيء موضوع على جانبك أو أمامك."
+      "en": "Sit in a chair. Reach to the side or forward and pick up an object, then put it down and come back.",
+      "ja": "椅子に座ります。左右または前にある物へ手を伸ばしてつかみ、置いて元に戻ります。",
+      "ar": "اجلس على كرسي. مدّ يدك وأمسك بشيء موضوع على جانبك أو أمامك، ثم ضعه وعد إلى وضعك."
     },
     "caution": {
       "en": "If the body leans too far, a caregiver should help.",
@@ -1203,9 +1203,9 @@ var EXERCISE_I18N = {
       "ar": "رفع أصابع القدمين أثناء الجلوس"
     },
     "description": {
-      "en": "Sit in a chair with the heels on the floor. Slowly lift the toes toward you.",
-      "ja": "椅子に座り、かかとは床につけたまま、足先を体の方へゆっくり上げます。",
-      "ar": "اجلس على كرسي وأبقِ كعبيك على الأرض، ثم ارفع أصابع قدميك ببطء نحو جسمك."
+      "en": "Sit in a chair with the heels on the floor. Slowly lift the toes toward you, then lower them.",
+      "ja": "椅子に座り、かかとを床につけます。足先を体の方へゆっくり上げ、下ろします。",
+      "ar": "اجلس على كرسي وأبقِ كعبيك على الأرض. ارفع أصابع قدميك ببطء نحو جسمك ثم أنزلها."
     },
     "caution": {
       "en": "Do not pull hard.",
@@ -1220,9 +1220,9 @@ var EXERCISE_I18N = {
       "ar": "دفع الذراع على الطاولة"
     },
     "description": {
-      "en": "Put a towel on the table, rest the hand on it, and slowly slide the arm forward, then back.",
-      "ja": "テーブルの上にタオルを置き、手をのせて、腕を前へゆっくり滑らせ、戻します。",
-      "ar": "ضع منشفة على الطاولة وضع يدك عليها، ثم ادفع ذراعك ببطء إلى الأمام وأعدها."
+      "en": "Sit at a table and rest your hand on a towel placed on it. Slowly slide the arm forward, then back.",
+      "ja": "テーブルの前に座り、タオルを置いてその上に手をのせます。腕を前へゆっくり滑らせ、戻します。",
+      "ar": "اجلس أمام طاولة وضع عليها منشفة ثم ضع يدك فوقها. ادفع ذراعك ببطء إلى الأمام ثم أعدها."
     },
     "caution": {
       "en": "Stop if the shoulder pain gets worse.",
@@ -1237,9 +1237,9 @@ var EXERCISE_I18N = {
       "ar": "رفع الذراعين مع الإمساك بعصا"
     },
     "description": {
-      "en": "Hold a stick with both hands. Slowly lift the arms forward, then lower them.",
-      "ja": "両手で棒を持ち、腕をゆっくり前に上げ、下ろします。",
-      "ar": "أمسك عصا بكلتا يديك، وارفع ذراعيك ببطء إلى الأمام ثم أنزلهما."
+      "en": "Sit in a chair and hold a stick with both hands. Slowly lift both arms forward and up, then lower them.",
+      "ja": "椅子に座り、両手で棒を持ちます。両腕をゆっくり前から上げ、下ろします。",
+      "ar": "اجلس على كرسي وأمسك عصا بكلتا يديك. ارفع ذراعيك ببطء إلى الأمام ثم أنزلهما."
     },
     "caution": {
       "en": "Use the other arm to help the painful arm. Do not force it.",
@@ -1254,9 +1254,9 @@ var EXERCISE_I18N = {
       "ar": "لمس الإبهام لأطراف الأصابع"
     },
     "description": {
-      "en": "Touch the thumb to the index, middle, ring, and little fingertips in order, then open the hand.",
-      "ja": "親指を人差し指、中指、薬指、小指の順に合わせ、開きます。",
-      "ar": "المس بإبهامك السبابة ثم الوسطى ثم البنصر ثم الخنصر على التوالي، ثم افرد أصابعك."
+      "en": "Rest the arm comfortably with the hand open. Touch the thumb to the index, middle, ring, and little fingertips in order, then open the hand.",
+      "ja": "腕を楽に置き、手を開きます。親指を人差し指、中指、薬指、小指の順に合わせ、また開きます。",
+      "ar": "أرح ذراعك وافتح يدك. المس بإبهامك السبابة ثم الوسطى ثم البنصر ثم الخنصر على التوالي، ثم افرد أصابعك."
     },
     "caution": {
       "en": "If a finger hurts, move slowly and use a smaller range.",
@@ -1271,9 +1271,9 @@ var EXERCISE_I18N = {
       "ar": "عصر المنشفة"
     },
     "description": {
-      "en": "Hold a small towel in the hand. Slowly squeeze it, then relax.",
-      "ja": "小さいタオルを手に握り、ゆっくり力を入れて押し、ゆるめます。",
-      "ar": "أمسك منشفة صغيرة بيدك واضغط عليها ببطء، ثم أرخِ يدك."
+      "en": "Rest the arm on a table and hold a small towel in the hand. Slowly squeeze it, then relax.",
+      "ja": "腕をテーブルに楽に置き、小さいタオルを手に持ちます。ゆっくり力を入れて握り、ゆるめます。",
+      "ar": "أرح ذراعك على طاولة وأمسك منشفة صغيرة بيدك. اضغط عليها ببطء ثم أرخِ يدك."
     },
     "caution": {
       "en": "If the finger joints hurt, squeeze more gently.",
@@ -1288,9 +1288,9 @@ var EXERCISE_I18N = {
       "ar": "تقريب لوحي الكتف"
     },
     "description": {
-      "en": "Let the arms hang comfortably. Slowly draw both shoulder blades together toward the spine, then relax.",
-      "ja": "腕を楽に下ろし、両方の肩甲骨を背中の方へゆっくり寄せ、ゆるめます。",
-      "ar": "أرخِ ذراعيك إلى أسفل، وقرّب لوحي الكتف ببطء خلف ظهرك ثم أرخِهما."
+      "en": "Sit tall and let the arms hang comfortably. Slowly draw both shoulder blades together toward the spine, then relax.",
+      "ja": "背すじを伸ばして座り、腕を楽に下ろします。両方の肩甲骨を背中の方へゆっくり寄せ、ゆるめます。",
+      "ar": "اجلس بظهر مستقيم وأرخِ ذراعيك إلى أسفل. قرّب لوحي الكتف ببطء خلف ظهرك ثم أرخِهما."
     },
     "caution": {
       "en": "Do not shrug. If the neck starts working, use a smaller movement.",
@@ -1305,9 +1305,9 @@ var EXERCISE_I18N = {
       "ar": "الضغط على ذراعي الكرسي"
     },
     "description": {
-      "en": "Press down on the chair armrests, as if you were going to lift the hips a little.",
-      "ja": "椅子の肘かけを手で押し、お尻を少し持ち上げるように力を入れます。",
-      "ar": "اضغط بيديك على ذراعي الكرسي كأنك ترفع أردافك قليلًا."
+      "en": "Sit in a chair with armrests and put both hands on them. Press down as if you were going to lift the hips a little, then slowly relax.",
+      "ja": "肘かけのある椅子に座り、両手を肘かけに置きます。お尻を少し持ち上げるように肘かけを押し、ゆっくり力を抜きます。",
+      "ar": "اجلس على كرسي له ذراعان وضع يديك عليهما. اضغط إلى أسفل كأنك ترفع أردافك قليلًا، ثم أرخِ ببطء."
     },
     "caution": {
       "en": "If the wrist or shoulder hurts, press more gently.",
@@ -1322,9 +1322,9 @@ var EXERCISE_I18N = {
       "ar": "القيام من الجلوس"
     },
     "description": {
-      "en": "Sit in a chair with your feet on the floor. Lean the body forward, then stand up slowly.",
-      "ja": "椅子に座り、足を床につけます。体を前へ傾けてから、ゆっくり立ちます。",
-      "ar": "اجلس على كرسي وقدماك على الأرض، ومِل بجسمك إلى الأمام ثم قف ببطء."
+      "en": "Sit in a chair with your feet on the floor. Lean the body forward and stand up slowly, then sit back down slowly.",
+      "ja": "椅子に座り、足を床につけます。体を前へ傾けてゆっくり立ち、ゆっくり座り直します。",
+      "ar": "اجلس على كرسي وقدماك على الأرض. مِل بجسمك إلى الأمام وقف ببطء، ثم اجلس ببطء."
     },
     "caution": {
       "en": "Stop if the knee hurts or you feel dizzy.",
@@ -1356,9 +1356,9 @@ var EXERCISE_I18N = {
       "ar": "نقل الوزن يمينًا ويسارًا أثناء الوقوف"
     },
     "description": {
-      "en": "Stand with the feet about shoulder-width apart. Slowly shift your weight to the left, then to the right.",
-      "ja": "両足を肩幅くらいに開いて立ち、体重を左右へゆっくり移します。",
-      "ar": "قف وقدماك متباعدتان بعرض الكتفين، وانقل وزنك ببطء إلى اليمين واليسار."
+      "en": "Stand with the feet about shoulder-width apart. Slowly shift your weight to one side, come back to the middle, then do the other side.",
+      "ja": "両足を肩幅くらいに開いて立ちます。体重をゆっくり片側へ移し、真ん中に戻って、反対側も行います。",
+      "ar": "قف وقدماك متباعدتان بعرض الكتفين. انقل وزنك ببطء إلى جانب ثم عد إلى الوسط، وكرّر ذلك إلى الجانب الآخر."
     },
     "caution": {
       "en": "Do not let the body lean too far.",
@@ -1373,9 +1373,9 @@ var EXERCISE_I18N = {
       "ar": "رفع قدم واحدة ونقل الوزن"
     },
     "description": {
-      "en": "Place one foot on a low step. Slowly shift your weight forward and back, or side to side.",
-      "ja": "片方の足を低い台の上に置き、前後または左右へゆっくり体重を移します。",
-      "ar": "ضع قدمًا واحدة على درجة منخفضة، وانقل وزنك ببطء إلى الأمام والخلف أو إلى اليمين واليسار."
+      "en": "Stand with one foot on a low step. Slowly shift your weight forward and back, or side to side, then return to the start.",
+      "ja": "片方の足を低い台の上に置いて立ちます。前後または左右へゆっくり体重を移し、元に戻ります。",
+      "ar": "قف وضع قدمًا واحدة على درجة منخفضة. انقل وزنك ببطء إلى الأمام والخلف أو إلى اليمين واليسار، ثم عد إلى وضعك."
     },
     "caution": {
       "en": "Do not let the knee collapse inward. Hold a rail if your balance feels unsteady.",
@@ -1390,9 +1390,9 @@ var EXERCISE_I18N = {
       "ar": "الوقوف مع ضمّ القدمين"
     },
     "description": {
-      "en": "Bring the feet together and hold the standing position.",
-      "ja": "両足をそろえて立った姿勢を保ちます。",
-      "ar": "قف مع ضمّ قدميك واثبت على هذا الوضع."
+      "en": "Stand with the feet together. Hold this position for the time written here.",
+      "ja": "両足をそろえて立ちます。書かれた時間だけこの姿勢を保ちます。",
+      "ar": "قف مع ضمّ قدميك. اثبت على هذا الوضع طوال المدة المكتوبة."
     },
     "caution": {
       "en": "Do not do this with your eyes closed.",
@@ -1407,9 +1407,9 @@ var EXERCISE_I18N = {
       "ar": "الوقوف وقدم أمام الأخرى"
     },
     "description": {
-      "en": "Place one foot directly in front of the other, heel toward toe, and hold the standing position.",
-      "ja": "片方の足をもう片方の足の前に、一直線に置いて立ち、その姿勢を保ちます。",
-      "ar": "ضع قدمًا أمام الأخرى على خط مستقيم، واثبت واقفًا."
+      "en": "Stand with one foot directly in front of the other, heel toward toe. Hold this position for the time written here.",
+      "ja": "片方の足をもう片方の足の前に、一直線に置いて立ちます。書かれた時間だけこの姿勢を保ちます。",
+      "ar": "قف وضع قدمًا أمام الأخرى على خط مستقيم. اثبت على هذا الوضع طوال المدة المكتوبة."
     },
     "caution": {
       "en": "If your balance feels unsteady, do this with a caregiver watching.",
@@ -1424,9 +1424,9 @@ var EXERCISE_I18N = {
       "ar": "الوقوف على قدم واحدة مع الإمساك بكرسي"
     },
     "description": {
-      "en": "Hold a sturdy chair or a rail. Lift one foot slightly and hold for as long as you safely can.",
-      "ja": "しっかりした椅子か手すりを持ち、片方の足を少し上げて、できる範囲で保ちます。",
-      "ar": "أمسك بكرسي متين أو بالدرابزين، وارفع قدمًا واحدة قليلًا واثبت بقدر ما تستطيع."
+      "en": "Stand holding a sturdy chair or a rail. Lift one foot slightly, hold for the time written here, then lower it. If that is hard, hold only as long as you safely can.",
+      "ja": "しっかりした椅子か手すりを持って立ちます。片方の足を少し上げ、書かれた時間だけ保ってから下ろします。つらいときは、できる範囲で行います。",
+      "ar": "قف وأمسك بكرسي متين أو بالدرابزين. ارفع قدمًا واحدة قليلًا واثبت طوال المدة المكتوبة ثم أنزلها. إذا كان ذلك صعبًا فاثبت بقدر ما تستطيع فقط."
     },
     "caution": {
       "en": "Stay close to a stable support.",
@@ -1509,9 +1509,9 @@ var EXERCISE_I18N = {
       "ar": "رفع الساق إلى الخلف أثناء الوقوف"
     },
     "description": {
-      "en": "Hold a chair. Keep the knee straight and slowly lift one leg backward.",
-      "ja": "椅子を持って立ち、膝を伸ばしたまま片方の脚を後ろへゆっくり上げます。",
-      "ar": "قف وأمسك بكرسي، وارفع ساقًا واحدة ببطء إلى الخلف مع إبقاء الركبة مفرودة."
+      "en": "Stand holding a chair. Keep the knee straight and slowly lift one leg backward, then lower it.",
+      "ja": "椅子を持って立ちます。膝を伸ばしたまま片方の脚を後ろへゆっくり上げ、下ろします。",
+      "ar": "قف وأمسك بكرسي. ارفع ساقًا واحدة ببطء إلى الخلف مع إبقاء الركبة مفرودة، ثم أنزلها."
     },
     "caution": {
       "en": "Do not arch the low back.",
@@ -1526,9 +1526,9 @@ var EXERCISE_I18N = {
       "ar": "ثني الركبتين قليلًا (قرفصاء صغيرة)"
     },
     "description": {
-      "en": "Hold a chair or a rail. Bend the knees a little, then slowly straighten.",
-      "ja": "椅子か手すりを持ち、膝を少し曲げ、ゆっくり伸ばします。",
-      "ar": "أمسك بكرسي أو بالدرابزين، واثنِ ركبتيك قليلًا ثم افردهما ببطء."
+      "en": "Stand holding a chair or a rail. Bend the knees a little, then slowly straighten.",
+      "ja": "椅子か手すりを持って立ちます。膝を少し曲げ、ゆっくり伸ばします。",
+      "ar": "قف وأمسك بكرسي أو بالدرابزين. اثنِ ركبتيك قليلًا ثم افردهما ببطء."
     },
     "caution": {
       "en": "Do not let the knees travel far past the toes.",
@@ -1730,9 +1730,9 @@ var EXERCISE_I18N = {
       "ar": "تخطّي عائق منخفض"
     },
     "description": {
-      "en": "Slowly step over a low obstacle. Lift the foot high enough that the toes do not catch.",
-      "ja": "低い障害物をゆっくりまたぎます。足先が引っかからないよう、十分に上げます。",
-      "ar": "اعبر فوق عائق منخفض ببطء، وارفع قدمك بما يكفي حتى لا تتعثّر أصابعها."
+      "en": "Stand in front of a low obstacle. Lift the foot high enough that the toes do not catch, and slowly step over it.",
+      "ja": "低い障害物の前に立ちます。足先が引っかからないよう足を十分に上げ、ゆっくりまたぎます。",
+      "ar": "قف أمام عائق منخفض. ارفع قدمك بما يكفي حتى لا تتعثّر أصابعها، واعبر فوقه ببطء."
     },
     "caution": {
       "en": "Start with a low obstacle, with a caregiver watching.",
@@ -1917,9 +1917,9 @@ var EXERCISE_I18N = {
       "ar": "إطالة بطة الساق"
     },
     "description": {
-      "en": "Hold a wall or a rail and step one leg back. Keep the back knee straight and the heel on the floor, and feel a stretch in the calf.",
-      "ja": "壁か手すりを持ち、片方の脚を後ろへ伸ばします。後ろの膝を伸ばし、かかとが床から離れないようにして、ふくらはぎが伸びる感じを保ちます。",
-      "ar": "استند بيديك إلى الحائط أو الدرابزين ومدّ ساقًا واحدة إلى الخلف. أبقِ الركبة الخلفية مفرودة والكعب على الأرض حتى تشعر بشدّ في بطة الساق، واثبت."
+      "en": "Stand holding a wall or a rail and step one leg back. Keep the back knee straight and the heel on the floor until you feel a stretch in the calf. Hold for the time written here, then come back.",
+      "ja": "壁か手すりに手をついて立ち、片方の脚を後ろへ伸ばします。後ろの膝を伸ばし、かかとを床につけたまま、ふくらはぎが伸びる感じのところで書かれた時間だけ保ち、元に戻ります。",
+      "ar": "قف واستند بيديك إلى الحائط أو الدرابزين ومدّ ساقًا واحدة إلى الخلف. أبقِ الركبة الخلفية مفرودة والكعب على الأرض حتى تشعر بشدّ في بطة الساق، واثبت طوال المدة المكتوبة ثم عد إلى وضعك."
     },
     "caution": {
       "en": "Do not bounce. Hold the stretch quietly. If it hurts, ease off.",
@@ -1934,9 +1934,9 @@ var EXERCISE_I18N = {
       "ar": "إطالة خلف الفخذ"
     },
     "description": {
-      "en": "Sit in a chair, straighten one leg, and gently draw the toes up. Sit tall and slowly lean forward until you feel a stretch at the back of the thigh. Hold it.",
-      "ja": "椅子に座り、片方の脚を前へ伸ばして足先を軽く上げます。背すじを伸ばしたまま体をゆっくり前へ傾け、太ももの後ろが伸びる感じを保ちます。",
-      "ar": "اجلس على كرسي ومدّ ساقًا واحدة إلى الأمام، واسحب أصابع القدم نحوك برفق. أبقِ ظهرك مستقيمًا ومِل بجسمك ببطء إلى الأمام حتى تشعر بشدّ خلف الفخذ، واثبت."
+      "en": "Sit in a chair, straighten one leg, and gently draw the toes up. Keep the back straight and slowly lean forward until you feel a stretch at the back of the thigh. Hold for the time written here, then come back.",
+      "ja": "椅子に座り、片方の脚を前へ伸ばして足先を軽く上げます。背すじを伸ばしたまま体をゆっくり前へ傾け、太ももの後ろが伸びる感じのところで書かれた時間だけ保ち、元に戻ります。",
+      "ar": "اجلس على كرسي ومدّ ساقًا واحدة إلى الأمام، واسحب أصابع القدم نحوك برفق. أبقِ ظهرك مستقيمًا ومِل بجسمك ببطء إلى الأمام حتى تشعر بشدّ خلف الفخذ، واثبت طوال المدة المكتوبة ثم عد إلى وضعك."
     },
     "caution": {
       "en": "Do not round the back hard or bounce. Stop if you feel tingling or pain.",
