@@ -41,6 +41,13 @@ for(const e of EXERCISES){
 }
 Object.keys(SEARCH_ALIASES).forEach(k=>ok(idSet.has(Number(k)),`검색 별칭 ${k}: 없는 운동`));
 
+// 환자가 읽는 문구에 치료사 말이 섞이지 않았는지 (치료사에게 하는 말은 therapistNote에 적는다)
+for(const e of EXERCISES){
+  const m=(e.title+' '+e.description+' '+e.caution).match(/쿼드|클램쉘|환측|건측|전완|서혜부|내전|외전|외회전|THA|TKA|치환|협착|상위 단계|일반 숙제/);
+  ok(!m,`${e.id} ${e.title}: 환자 문구에 치료사 말이 있음 — ${m&&m[0]}`);
+  ok(e.side===''||SIDE_I18N[e.side],`${e.id} ${e.title}: 좌/우 기본값 오류 ${e.side}`);
+}
+
 // 프리셋·BBS·단위
 presets.forEach(p=>{
   p.ids.forEach(i=>ok(idSet.has(i),`프리셋 ${p.name}: 없는 운동 ${i}`));

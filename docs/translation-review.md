@@ -44,6 +44,13 @@
 - **ar-58.** 58·72번의 야외 걷기, 56번의 실내 걷기는 병원과 집을 모두 포함하는 말로 옮겼습니다.
 - **ar-back.** v2.69에서 아랍어 전체를 구글 번역으로 영어로 되번역해 한국어와 비교했습니다. 뜻이 어긋나거나 모호한 27, 31, 51, 73, 74, 80, 84, 88번을 고쳤습니다. 되번역은 어색한 문체나 환자가 이해하기 쉬운지를 잡지 못하므로 원어민 확인은 그대로 필요합니다.
 
+- **v2.78.** 아래는 새로 쓴 초안이며 Matt 검토 전입니다. 아랍어는 아랍어를 읽는 사람의 확인도 필요합니다: 10·13 이름, 82·88·90 주의, 좌우 각각·번갈아, 문의 안내 두 줄. 20·85·86은 한국어만 쉬운 말로 바꿨고 번역은 그대로입니다. 88의 좌/우 기본값은 양측에서 "좌우 각각"으로 바뀌었습니다.
+
+| 문의 안내 | 한국어 | English | 日本語 | العربية |
+| --- | --- | --- | --- | --- |
+| 이름표 | 문의 | Contact | 連絡先 | للتواصل |
+| 안내 | 운동을 멈추고 쉬어도 증상이 가라앉지 않으면 연락해 주세요. 가슴 통증이나 심한 호흡곤란이 계속되면 바로 119에 신고하세요. | If symptoms do not settle after you stop and rest, please contact us. If chest pain or severe shortness of breath continues, call 119 right away. | 運動をやめて休んでも症状が治まらないときは、ご連絡ください。胸の痛みや強い息苦しさが続くときは、すぐに119番に電話してください。 | إذا لم تهدأ الأعراض بعد التوقّف والراحة فتواصل معنا. إذا استمرّ ألم الصدر أو ضيق التنفس الشديد فاتصل فورًا بالرقم 119. |
+
 ## 고정 출력 문구
 
 | 키 | 한국어 | English | 日本語 | العربية |
@@ -98,6 +105,8 @@
 | 좌측 | Left | 左側 | الجهة اليسرى |
 | 우측 | Right | 右側 | الجهة اليمنى |
 | 양측 | Both sides | 両側 | الجهتان |
+| 좌우 각각 | Each side | 左右それぞれ | كل جهة على حدة |
+| 번갈아 | Alternating sides | 左右交互に | بالتناوب بين الجهتين |
 | 환측 | Affected side | 患側 | الجهة المصابة |
 | 건측 | Unaffected side | 健側 | الجهة السليمة |
 
@@ -120,7 +129,7 @@
 
 ### 상단 안전 문구
 
-맨 위 안전 문구(예전 이름: 낙상 고위험군 주의멘트)를 켰을 때, 담은 운동의 한국어 주의 문장을 보고 하나만 고릅니다.
+맨 위 안전 문구(예전 이름: 낙상 고위험군 주의멘트)를 켰을 때, 담은 운동의 한국어 주의 문장과 운동 종류를 보고 해당하는 문구를 모두 인쇄합니다(v2.78).
 
 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- |
@@ -157,7 +166,7 @@
 
 - imageKey: `ankle-prom`
 - 단계: Lv0 PROM/보호자
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -170,7 +179,7 @@
 
 - imageKey: `lower-limb-prom`
 - 단계: Lv0 PROM/보호자
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -183,7 +192,7 @@
 
 - imageKey: `shoulder-prom`
 - 단계: Lv0 PROM/보호자
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -196,7 +205,7 @@
 
 - imageKey: `wrist-hand-prom`
 - 단계: Lv0 PROM/보호자
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -222,7 +231,7 @@
 
 - imageKey: `heel-slide`
 - 단계: Lv1 침상운동
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -270,15 +279,15 @@
 | 방법 | 누운 자세에서 엉덩이에 힘을 주고 3초간 유지한 뒤 천천히 힘을 뺍니다. | Lie down, squeeze the buttocks, hold for 3 seconds, then slowly relax. | 仰向けでお尻に力を入れ、3秒保ってから、ゆっくり力を抜きます。 | استلقِ وشدّ عضلات الأرداف لمدة 3 ثوانٍ، ثم أرخِها ببطء. |
 | 주의 | 허리나 다리에 통증이 생기면 강도를 줄이세요. | If the low back or the leg starts to hurt, use less effort. | 腰や脚が痛くなったら、力を弱めてください。 | إذا شعرت بألم في الظهر أو الساق فخفّف الشدة. |
 
-### 10. 쇼트아크 쿼드
+### 10. 무릎 받치고 다리 펴기
 
 - imageKey: `short-arc-quad`
 - 단계: Lv1 침상운동
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
-| 이름 | 쇼트아크 쿼드 | Short-arc quad | ショートアーククワッド | رفع القدم مع وسادة تحت الركبة |
+| 이름 | 무릎 받치고 다리 펴기 | Straighten the knee over a pillow | 膝の下に枕を入れて膝を伸ばす | فرد الركبة فوق وسادة |
 | 목표 | 대퇴사두근 강화 및 무릎 펴기 조절 | Strengthen the front of the thigh and control straightening the knee. | 太ももの前を鍛え、膝を伸ばす動きをコントロールします。 | تقوية عضلات مقدمة الفخذ والتحكم في فرد الركبة. |
 | 방법 | 무릎 아래에 베개나 수건을 받치고 누운 자세에서 무릎을 천천히 펴며 발을 들어 올립니다. | Place a pillow or a rolled towel under the knee. Lying down, slowly straighten the knee and lift the foot. | 膝の下に枕か丸めたタオルを置きます。仰向けで膝をゆっくり伸ばし、足を持ち上げます。 | استلقِ وضع وسادة أو منشفة تحت ركبتك، ثم افرد الركبة ببطء وارفع قدمك. |
 | 주의 | 무릎 통증이 심하면 범위를 줄이고 허벅지 앞쪽에 힘이 들어가는지 확인하세요. | If the knee hurts a lot, use a smaller movement and check that the front of the thigh is working. | 膝の痛みが強いときは、動かす範囲を小さくし、太ももの前に力が入っているか確かめてください。 | إذا كان ألم الركبة شديدًا فقلّل مدى الحركة، وتأكّد من شدّ عضلات مقدمة الفخذ. |
@@ -287,7 +296,7 @@
 
 - imageKey: `straight-leg-raise`
 - 단계: Lv1 침상운동
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -300,7 +309,7 @@
 
 - imageKey: `supine-hip-abduction`
 - 단계: Lv1 침상운동
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -309,15 +318,15 @@
 | 방법 | 누운 자세에서 한쪽 다리를 옆으로 천천히 벌렸다가 다시 모읍니다. | Lie on your back. Slowly move one leg out to the side, then bring it back in. | 仰向けで、片方の脚をゆっくり横に開き、また戻します。 | استلقِ وأبعد ساقًا واحدة ببطء إلى الجانب، ثم أعدها إلى مكانها. |
 | 주의 | 골반이 함께 돌아가지 않도록 주의하세요. | Do not let the pelvis roll with the leg. | 骨盤が一緒に回らないように注意してください。 | انتبه ألا يدور الحوض مع الساق. |
 
-### 13. 클램쉘
+### 13. 옆으로 누워 무릎 벌리기
 
 - imageKey: `clam-shell`
 - 단계: Lv1 침상운동
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
-| 이름 | 클램쉘 | Clamshell | クラムシェル | فتح الركبتين مع الاستلقاء على الجانب |
+| 이름 | 옆으로 누워 무릎 벌리기 | Side-lying knee opening (clamshell) | 横向きで膝を開く | فتح الركبتين مع الاستلقاء على الجانب |
 | 목표 | 고관절 외전근 및 중둔근 강화 | Strengthen the side-hip and gluteus medius muscles. | 股関節の外側と中殿筋を鍛えます。 | تقوية عضلات جانب الورك والعضلة الألوية الوسطى. |
 | 방법 | 옆으로 누워 무릎을 구부린 상태에서 발은 붙이고 위쪽 무릎을 천천히 벌렸다가 모읍니다. | Lie on your side with the knees bent and the feet together. Slowly lift the top knee, then lower it. | 横向きで膝を曲げ、足はそろえたままにします。上の膝をゆっくり開き、閉じます。 | استلقِ على جانبك واثنِ ركبتيك. أبقِ قدميك متلاصقتين، وارفع الركبة العليا ببطء ثم أعدها. |
 | 주의 | 골반이 뒤로 넘어가지 않도록 주의하고 통증 없는 범위에서 시행하세요. | Do not let the pelvis roll backward. Stay in a range that does not hurt. | 骨盤が後ろへ倒れないようにし、痛くない範囲で行ってください。 | انتبه ألا يميل الحوض إلى الخلف، وتحرّك ضمن المدى الخالي من الألم. |
@@ -326,7 +335,7 @@
 
 - imageKey: `side-lying-hip-abduction`
 - 단계: Lv1 침상운동
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -400,17 +409,17 @@
 | 방법 | 누운 자세에서 팔을 스스로 천천히 앞으로 들어 올렸다가 내립니다. 통증 없는 범위에서 반복합니다. | Lie down and slowly lift the arm forward on your own, then lower it. Repeat in a range that does not hurt. | 仰向けで、自分で腕をゆっくり前に上げ、下ろします。痛くない範囲で繰り返します。 | استلقِ وارفع ذراعك بنفسك ببطء إلى الأمام ثم أنزلها. كرّر ذلك ضمن المدى الخالي من الألم. |
 | 주의 | 어깨 통증이나 탈구 병력이 있으면 치료사에게 먼저 알려주세요. 통증 없는 범위에서만 시행하세요. | If the shoulder hurts, or it has dislocated before, tell your therapist first. Stay in a range that does not hurt. | 肩の痛みや、肩が外れたことがある人は、先に療法士に伝えてください。痛くない範囲だけで行ってください。 | إذا كان لديك ألم في الكتف أو سبق أن تعرّضت لخلع فأخبر المعالج أولًا. تحرّك فقط ضمن المدى الخالي من الألم. |
 
-### 20. 환측 팔 체중지지 ⚠
+### 20. 아픈 팔로 체중 싣기 ⚠
 
 - imageKey: `affected-arm-weight-bearing`
 - 단계: Lv1 침상운동
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 환측
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
-| 이름 | 환측 팔 체중지지 | Weight bearing through the affected arm | 患側の腕に体重をかける | تحميل الوزن على الذراع المصابة |
+| 이름 | 아픈 팔로 체중 싣기 | Weight bearing through the affected arm | 患側の腕に体重をかける | تحميل الوزن على الذراع المصابة |
 | 목표 | 상지 체중지지 및 어깨 안정성 향상 | Practice taking weight through the arm and steady the shoulder. | 腕に体重をのせ、肩を安定させます。 | التدرّب على تحميل الوزن على الذراع وتحسين ثبات الكتف. |
-| 방법 | 테이블 위에 환측 팔을 올리고 손바닥 또는 전완으로 천천히 체중을 실어 유지합니다. | Rest the affected arm on a table. Slowly put weight through the palm or the forearm and hold. | テーブルの上に患側の腕を置き、手のひらまたは前腕でゆっくり体重をかけて保ちます。 | ضع ذراعك المصابة على الطاولة، وحمّل وزنك ببطء على راحة اليد أو الساعد، ثم اثبت. |
+| 방법 | 테이블 위에 아픈 쪽 팔을 올리고 손바닥이나 아래팔로 천천히 체중을 실어 유지합니다. | Rest the affected arm on a table. Slowly put weight through the palm or the forearm and hold. | テーブルの上に患側の腕を置き、手のひらまたは前腕でゆっくり体重をかけて保ちます。 | ضع ذراعك المصابة على الطاولة، وحمّل وزنك ببطء على راحة اليد أو الساعد، ثم اثبت. |
 | 주의 | 어깨 통증이나 손목 통증이 있으면 각도와 체중을 줄이세요. | If the shoulder or wrist hurts, use less weight and a more comfortable angle. | 肩や手首が痛ければ、角度と体重を減らしてください。 | إذا شعرت بألم في الكتف أو الرسغ فقلّل الزاوية والوزن. |
 
 ### 21. 골반 기울이기
@@ -430,7 +439,7 @@
 
 - imageKey: `supine-reach`
 - 단계: Lv1 침상운동
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -508,7 +517,7 @@
 
 - imageKey: `seated-knee-extension`
 - 단계: Lv2 앉은자세
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -521,7 +530,7 @@
 
 - imageKey: `seated-marching`
 - 단계: Lv2 앉은자세
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 번갈아
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -599,7 +608,7 @@
 
 - imageKey: `towel-squeeze`
 - 단계: Lv2 앉은자세
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -677,7 +686,7 @@
 
 - imageKey: `step-weight-shift`
 - 단계: Lv3 선자세
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -703,7 +712,7 @@
 
 - imageKey: `tandem-standing`
 - 단계: Lv3 선자세
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -716,7 +725,7 @@
 
 - imageKey: `single-leg-stance-chair`
 - 단계: Lv3 선자세
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -729,7 +738,7 @@
 
 - imageKey: `standing-marching`
 - 단계: Lv3 선자세
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 번갈아
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -755,7 +764,7 @@
 
 - imageKey: `standing-knee-flexion`
 - 단계: Lv3 선자세
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -768,7 +777,7 @@
 
 - imageKey: `standing-hip-abduction`
 - 단계: Lv3 선자세
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -781,7 +790,7 @@
 
 - imageKey: `standing-hip-extension`
 - 단계: Lv3 선자세
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -807,7 +816,7 @@
 
 - imageKey: `standing-forward-reach`
 - 단계: Lv3 선자세
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 없음
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -846,7 +855,7 @@
 
 - imageKey: `step-tap`
 - 단계: Lv3 선자세
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -950,7 +959,7 @@
 
 - imageKey: `obstacle-crossing`
 - 단계: Lv4 보행훈련
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 없음
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -1093,7 +1102,7 @@
 
 - imageKey: `standing-calf-stretch`
 - 단계: Lv3 선자세
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -1106,7 +1115,7 @@
 
 - imageKey: `hamstring-stretch`
 - 단계: Lv2 앉은자세
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 좌우 각각
 
 | 항목 | 한국어 | English | 日本語 | العربية |
 | --- | --- | --- | --- | --- |
@@ -1227,7 +1236,7 @@
 | 이름 | 무릎 사이에 수건 넣고 모으기 | Squeeze a towel between the knees | 膝の間のタオルを挟む | ضمّ الركبتين على منشفة |
 | 목표 | 고관절 내전근 활성화 | Wake up the muscles that bring the thighs together. | 股関節を内側に閉じる筋肉を働かせます。 | تنشيط العضلات التي تقرّب الفخذين. |
 | 방법 | 무릎을 세우고 누워 양쪽 무릎 사이에 접은 수건을 넣습니다. 무릎으로 수건을 부드럽게 모아 쥐듯이 힘을 주었다가 풉니다. 골반이 돌아가거나 허리가 뜨지 않게 유지합니다. | Lie with your knees bent and place a folded towel between them. Gently squeeze the towel with your knees, as if you were holding it, then relax. Keep your pelvis from rolling and your lower back from lifting. | 膝を立てて寝て、折ったタオルを両膝の間に入れます。膝でタオルをやさしく挟むように力を入れてから、力を抜きます。骨盤が回ったり、腰が浮かないようにします。 | استلقِ على ظهرك مع ثني الركبتين، وضع منشفة مطوية بين ركبتيك. اضغط المنشفة برفق بركبتيك ثم أرخِ. لا تدع الحوض يدور ولا أسفل الظهر يرتفع. |
-| 주의 | 고관절 치환 환자는 치료사가 허용한 경우에만 시행하세요. 일반 THA 주의의 과도한 내전과 혼동하지 말고, 수건이 무릎 사이를 벌려 준 상태에서 모으기만 합니다. 서혜부나 무릎 안쪽 통증이 있으면 중단하세요. | After a hip replacement, do this only if your therapist says you may. This is not the same as the general hip-replacement warning about bringing the legs too far together: the towel keeps the knees apart, and you only squeeze. Stop if you feel pain in the groin or on the inner knee. | 股関節を置換した人は、療法士が許した場合だけ行ってください。これは人工股関節の一般的な注意にある、脚を寄せすぎる動きとは違います。タオルが膝の間を開けた状態で、挟むだけです。脚の付け根や膝の内側が痛ければ中止してください。 | إذا أجريت جراحة استبدال مفصل الورك فلا تتمرّن إلا إذا سمح المعالج. لا تخلط بين هذا التمرين وبين تقريب الساق المفرط الممنوع بعد الجراحة: اضغط فقط والمنشفة تُبقي ركبتيك متباعدتين. توقّف إذا شعرت بألم في أعلى الفخذ من الداخل (الأُربية) أو في الجهة الداخلية من الركبة. |
+| 주의 | 사타구니나 무릎 안쪽이 아프면 중단하세요. 고관절 수술을 받았다면 치료사가 허용한 경우에만 하세요. | Stop if you feel pain in the groin or on the inner knee. After hip surgery, do this only if your therapist says you may. | 脚の付け根や膝の内側が痛ければ中止してください。股関節の手術を受けた人は、療法士が許した場合だけ行ってください。 | توقّف إذا شعرت بألم في أعلى الفخذ من الداخل أو في الجهة الداخلية من الركبة. إذا أجريت جراحة في الورك فلا تتمرّن إلا إذا سمح المعالج. |
 
 ### 83. 다리 전체 안팎으로 돌리기 ⚠
 
@@ -1249,7 +1258,7 @@
 
 - imageKey: `bird-dog`
 - 단계: Lv1 침상운동
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 번갈아
 - 인쇄 용량: 8회 × 2세트
 - 승인 용량: 좌우 각 8회 × 2세트
 - Matt 검토 전
@@ -1275,13 +1284,13 @@
 | 이름 | 턱 당기기 | Chin tuck | あごを引く | سحب الذقن إلى الداخل |
 | 목표 | 목 자세 조절, 심부 경부 굴곡근 활성화 | Practice neck posture and wake up the deep muscles that draw the chin in. | 首の姿勢を整え、あごを引く深い筋肉を働かせます。 | التحكم في وضعية الرقبة وتنشيط العضلات العميقة في مقدمة الرقبة. |
 | 방법 | 허리를 세우고 앉아 정면을 봅니다. 고개를 숙이지 말고, 턱을 살짝 넣어 머리가 뒤로 수평 이동하듯이 당깁니다. 목 뒤가 가볍게 길어지는 느낌에서 잠시 유지했다가 풉니다. | Sit tall and look straight ahead. Do not drop your head. Gently draw the chin in so the head slides straight back, as if it were moving backward on a level line. Hold briefly when the back of the neck feels lightly longer, then relax. | 背すじを伸ばして座り、正面を見ます。頭を下げず、あごを少し引いて、頭が後ろへ水平に移動するように引きます。首の後ろが軽く長くなる感じで少し保ってから、力を抜きます。 | اجلس بظهر مستقيم وانظر إلى الأمام. من دون أن تخفض رأسك، أدخل ذقنك قليلًا واسحب رأسك إلى الخلف في خط أفقي. اثبت قليلًا عندما تشعر بإطالة خفيفة خلف الرقبة، ثم أرخِ. |
-| 주의 | 고개를 앞으로 숙이거나 아래로 내리지 마세요. 어지럼, 손 저림, 심한 목 통증이 있으면 즉시 중단하고 치료사에게 알리세요. 경추 수술·외상 후에는 치료사가 허용한 경우에만 시행하세요. | Do not bend the head forward or drop it down. Stop right away and tell your therapist if you feel dizzy, your hand tingles, or your neck hurts a lot. After neck surgery or an injury, do this only if your therapist allows it. | 頭を前に傾けたり、下に下げたりしないでください。めまい、手のしびれ、強い首の痛みがあればすぐに中止し、療法士に伝えてください。首の手術やけがの後は、療法士が許した場合だけ行ってください。 | لا تحنِ رأسك إلى الأمام أو إلى أسفل. توقّف فورًا وأخبر المعالج إذا شعرت بدوخة أو تنميل في اليد أو ألم شديد في الرقبة. بعد جراحة أو إصابة في الرقبة لا تتمرّن إلا إذا سمح المعالج. |
+| 주의 | 고개를 앞으로 숙이거나 아래로 내리지 마세요. 어지럼, 손 저림, 심한 목 통증이 있으면 즉시 중단하고 치료사에게 알리세요. 목을 수술했거나 다친 적이 있으면 치료사가 허용한 경우에만 하세요. | Do not bend the head forward or drop it down. Stop right away and tell your therapist if you feel dizzy, your hand tingles, or your neck hurts a lot. After neck surgery or an injury, do this only if your therapist allows it. | 頭を前に傾けたり、下に下げたりしないでください。めまい、手のしびれ、強い首の痛みがあればすぐに中止し、療法士に伝えてください。首の手術やけがの後は、療法士が許した場合だけ行ってください。 | لا تحنِ رأسك إلى الأمام أو إلى أسفل. توقّف فورًا وأخبر المعالج إذا شعرت بدوخة أو تنميل في اليد أو ألم شديد في الرقبة. بعد جراحة أو إصابة في الرقبة لا تتمرّن إلا إذا سمح المعالج. |
 
 ### 86. 앉아서 몸통 돌리기 ⚠
 
 - imageKey: `seated-trunk-rotation`
 - 단계: Lv2 앉은자세
-- 좌/우 기본값: 없음
+- 좌/우 기본값: 번갈아
 - 인쇄 용량: 8회 × 2세트
 - 승인 용량: 좌우 각 8회 × 2세트
 - Matt 검토 전
@@ -1291,7 +1300,7 @@
 | 이름 | 앉아서 몸통 돌리기 | Turn the trunk while sitting | 座って体を回す | تدوير الجذع أثناء الجلوس |
 | 목표 | 흉추 가동 및 몸통 회전 | Help the upper back move, and turn the trunk. | 胸の背骨を動きやすくし、体を回します。 | تحسين حركة أعلى الظهر ودوران الجذع. |
 | 방법 | 허리를 세우고 앉아 양발을 바닥에 둡니다. 팔을 가슴 앞에서 가볍게 교차하거나 어깨에 손을 올립니다. 골반은 정면을 유지한 채 몸통만 한쪽으로 천천히 돌렸다가 돌아옵니다. 반대쪽도 반복합니다. | Sit tall with both feet on the floor. Lightly cross your arms in front of your chest, or rest your hands on your shoulders. Keep your pelvis facing forward and slowly turn only your trunk to one side, then come back. Repeat to the other side. | 背すじを伸ばして座り、両足を床に置きます。腕を胸の前で軽く組むか、肩に手を置きます。骨盤は正面を向けたまま、体だけを片方へゆっくり回して戻します。反対側も繰り返します。 | اجلس بظهر مستقيم وقدماك على الأرض. اطوِ ذراعيك برفق أمام صدرك أو ضع يديك على كتفيك. أبقِ الحوض متجهًا إلى الأمام، وأدر جذعك فقط ببطء إلى جهة واحدة ثم عد. كرّر إلى الجهة الأخرى. |
-| 주의 | 허리를 비틀듯 크게 돌리지 마세요. 척추 수술 직후, 급성 요통, 어지럼이 있으면 중단하세요. 고관절 치환 환자는 치료사가 알려준 회전·굽힘 범위를 지키세요. | Do not twist the lower back hard. Stop if you just had spine surgery, have sudden low-back pain, or feel dizzy. After a hip replacement, stay within the turning and bending range your therapist gave you. | 腰を大きくねじらないでください。背骨の手術の直後、急な腰痛、めまいがあれば中止してください。股関節を置換した人は、療法士が伝えた回す範囲・曲げる範囲を守ってください。 | لا تلوِ ظهرك بدوران كبير. توقّف إذا كنت قد أجريت جراحة في العمود الفقري حديثًا، أو كان لديك ألم حاد في أسفل الظهر، أو شعرت بدوخة. إذا أجريت جراحة استبدال مفصل الورك فالتزم بمدى الدوران والثني الذي حدّده المعالج. |
+| 주의 | 허리를 비틀듯 크게 돌리지 마세요. 척추 수술 직후이거나, 갑자기 허리가 아프거나, 어지러우면 중단하세요. 인공고관절 수술을 받았다면 치료사가 알려준 회전·굽힘 범위를 지키세요. | Do not twist the lower back hard. Stop if you just had spine surgery, have sudden low-back pain, or feel dizzy. After a hip replacement, stay within the turning and bending range your therapist gave you. | 腰を大きくねじらないでください。背骨の手術の直後、急な腰痛、めまいがあれば中止してください。股関節を置換した人は、療法士が伝えた回す範囲・曲げる範囲を守ってください。 | لا تلوِ ظهرك بدوران كبير. توقّف إذا كنت قد أجريت جراحة في العمود الفقري حديثًا، أو كان لديك ألم حاد في أسفل الظهر، أو شعرت بدوخة. إذا أجريت جراحة استبدال مفصل الورك فالتزم بمدى الدوران والثني الذي حدّده المعالج. |
 
 ### 87. 발끝으로 수건 구기기 ⚠
 
@@ -1313,7 +1322,7 @@
 
 - imageKey: `standing-quad-stretch`
 - 단계: Lv3 선자세
-- 좌/우 기본값: 양측
+- 좌/우 기본값: 좌우 각각
 - 인쇄 용량: 15초 유지 × 3세트
 - 승인 용량: 15–20초 유지 × 3세트 (좌우)
 - Matt 검토 전
@@ -1323,7 +1332,7 @@
 | 이름 | 서서 앞허벅지 스트레칭 | Standing stretch for the front of the thigh | 立って太ももの前を伸ばす | إطالة مقدمة الفخذ أثناء الوقوف |
 | 목표 | 앞허벅지와 고관절 앞쪽 유연성 | Loosen the front of the thigh and the front of the hip. | 太ももの前と股関節の前をやわらかくします。 | تحسين مرونة مقدمة الفخذ ومقدمة الورك. |
 | 방법 | 의자나 난간을 한 손으로 잡고 섭니다. 한쪽 무릎을 뒤로 굽혀 같은 쪽 손으로 발목 또는 바지자락을 가볍게 잡습니다. 무릎이 바닥을 향하고 허리가 앞으로 꺾이지 않게 한 채, 앞허벅지가 당기는 느낌에서 유지합니다. | Stand and hold a chair or a rail with one hand. Bend one knee back and lightly hold the ankle, or the cuff of the pants, with the hand on the same side. Point the knee toward the floor and do not let the lower back bend forward. Hold where you feel a stretch in the front of the thigh. | 椅子か手すりを片手で持って立ちます。片方の膝を後ろへ曲げ、同じ側の手で足首かズボンの裾を軽く持ちます。膝は床の方を向け、腰が前に折れないようにして、太ももの前が伸びる感じで保ちます。 | قف وأمسك بكرسي أو بالدرابزين بيد واحدة. اثنِ ركبة واحدة إلى الخلف، وأمسك برفق كاحلك أو طرف البنطال باليد من الجهة نفسها. اجعل الركبة متجهة إلى الأرض ولا تدع أسفل ظهرك يتقوّس إلى الأمام، واثبت عندما تشعر بشدّ في مقدمة الفخذ. |
-| 주의 | 반동을 주지 마세요. 허리 통증, 무릎 통증, 균형 불안이 있으면 중단하세요. 고관절 전방 접근 치환, 신전·외회전 제한이 있는 환자는 치료사가 허용하기 전에는 하지 마세요. 발목을 잡지 못하면 의자 뒤에 발등을 올리고 작게만 시행하세요. | Do not bounce. Stop if your lower back or knee hurts, or if your balance feels unsteady. If you had a hip replacement from the front, or you are limited in straightening the hip or turning it outward, do not do this until your therapist allows it. If you cannot hold the ankle, rest the top of the foot on a chair behind you and use only a small stretch. | 反動をつけないでください。腰の痛み、膝の痛み、バランスの不安があれば中止してください。股関節の前方からの置換や、股関節を伸ばす・外へ回す動きに制限がある人は、療法士が許すまでは行わないでください。足首をつかめないときは、後ろの椅子に足の甲を乗せて、小さくだけ行ってください。 | لا تقم بحركات ارتدادية. توقّف إذا شعرت بألم في الظهر أو الركبة أو عدم ثبات في التوازن. إذا أجريت استبدال مفصل الورك من الأمام، أو طُلب منك الحدّ من مدّ الورك إلى الخلف أو من تدويره إلى الخارج، فلا تتمرّن قبل أن يسمح المعالج. إذا لم تستطع الإمساك بكاحلك فضع ظهر قدمك على كرسي خلفك وتحرّك ضمن مدى صغير فقط. |
+| 주의 | 반동을 주지 마세요. 허리나 무릎이 아프거나 균형이 불안하면 중단하세요. 고관절 수술을 받았다면 치료사가 허용하기 전에는 하지 마세요. 발목을 잡지 못하면 의자 뒤에 발등을 올리고 작게만 하세요. | Do not bounce. Stop if your back or knee hurts, or if you feel unsteady. After hip surgery, do not do this until your therapist says you may. If you cannot reach your ankle, rest the top of your foot on a chair behind you and keep the movement small. | 反動をつけないでください。腰や膝が痛いとき、ふらつくときは中止してください。股関節の手術を受けた人は、療法士が許すまで行わないでください。足首をつかめないときは、後ろの椅子に足の甲をのせ、小さく行ってください。 | لا تهتزّ أثناء الشدّ. توقّف إذا آلمك ظهرك أو ركبتك أو شعرت بعدم الاتزان. إذا أجريت جراحة في الورك فلا تفعل هذا التمرين حتى يسمح المعالج. إذا لم تستطع الإمساك بكاحلك فضع ظهر قدمك على كرسي خلفك واكتفِ بحركة صغيرة. |
 
 ### 89. 제자리 걷기 ⚠
 
@@ -1355,7 +1364,7 @@
 | 이름 | 엎드려 팔꿈치로 상체 기대기 | Prop up on your elbows while lying face down | うつ伏せで肘につき上体を起こす | الاستناد على المرفقين مع الاستلقاء على البطن |
 | 목표 | 신전 선호 요통에서 상체 신전 자세로 증상 완화 | For a low back that feels better when it is gently arched, ease symptoms by resting propped up. | 軽く反らす方が楽な腰痛で、上体を起こした姿勢にして症状をやわらげます。 | تخفيف أعراض ألم أسفل الظهر الذي يتحسّن عند فرد الظهر إلى الخلف، بالاستناد على المرفقين. |
 | 방법 | 치료사가 이 동작을 처방해 준 경우에만 시행합니다. 바닥에 엎드려 팔꿈치를 어깨 아래에 두고 상체를 가볍게 일으켜 기댑니다. 골반과 다리는 바닥에 둔 채 편안한 호흡을 유지합니다. 통증이 다리로 퍼지지 않는지 확인하며 유지합니다. | Do this only if your therapist prescribed it. Lie face down and place your elbows under your shoulders, then gently raise your upper body and rest on your elbows. Keep your pelvis and legs on the floor, and breathe comfortably. Hold the position while you check that pain is not spreading down the leg. | 療法士がこの動きを処方した場合だけ行います。床にうつ伏せになり、肘を肩の下に置いて上体を軽く起こし、肘に寄りかかります。骨盤と脚は床に置いたまま、楽に呼吸します。痛みが脚へ広がっていないかを確かめながら保ちます。 | لا تتمرّن إلا إذا وصف لك المعالج هذه الحركة. استلقِ على بطنك على الأرض، وضع مرفقيك تحت كتفيك، وارفع الجزء العلوي من جسمك برفق واستند. أبقِ الحوض والساقين على الأرض وتنفّس براحة. اثبت مع التأكد من أن الألم لا ينتشر إلى الساق. |
-| 주의 | 진단 없이 일반 숙제로 쓰지 마세요. 다리 저림이나 통증이 아래쪽으로 퍼지면 즉시 중단하고 다시 편하게 엎드리거나 옆으로 누우세요. 척추 수술 직후, 골절 의심, 심한 협착, 임산부는 시행하지 마세요. 허리를 손바닥으로 끝까지 밀어 올리는 상위 단계로 혼자 진행하지 마세요. | Do not use this as a general home exercise without a diagnosis. If tingling or pain spreads down the leg, stop right away and lie comfortably face down or on your side again. Do not do this right after spine surgery, if a fracture is suspected, if spinal narrowing is severe, or if you are pregnant. Do not move on by yourself to the later step of pushing the back up all the way with your palms. | 診断なしに、一般の宿題として使わないでください。脚のしびれや痛みが下の方へ広がったら、すぐに中止し、楽にうつ伏せか横向きに戻ってください。背骨の手術の直後、骨折の疑い、狭窄が強いとき、妊娠中は行わないでください。手のひらで腰を最後まで押し上げる次の段階へ、一人で進めないでください。 | لا تستخدم هذا التمرين واجبًا منزليًا عامًا من دون تشخيص. إذا انتشر التنميل أو الألم إلى أسفل الساق فتوقّف فورًا، واستلقِ مرتاحًا على بطنك أو على جانبك. لا تتمرّن بعد جراحة العمود الفقري مباشرة، أو عند الاشتباه بكسر، أو في حالة تضيّق شديد في القناة الشوكية، أو أثناء الحمل. لا تنتقل وحدك إلى المرحلة التالية التي تدفع فيها جسمك بالكامل إلى أعلى براحتي اليدين. |
+| 주의 | 다리 저림이나 통증이 아래쪽으로 퍼지면 즉시 중단하고 편하게 엎드리거나 옆으로 누우세요. 팔꿈치로 기대는 자세까지만 하고 손바닥으로 밀어 올리지 마세요. 임신 중이거나 최근 척추 수술을 받았거나 골절이 의심되면 하지 말고 치료사에게 알리세요. | If tingling or pain spreads down your leg, stop right away and lie flat on your stomach or on your side. Only prop up on your elbows; do not push up on your hands. Do not do this if you are pregnant, had recent spine surgery, or may have a fracture. Tell your therapist. | 脚のしびれや痛みが下の方へ広がるときは、すぐに中止し、楽にうつ伏せか横向きになってください。肘で支える姿勢までにし、手のひらで押し上げないでください。妊娠中の人、最近脊椎の手術を受けた人、骨折の疑いがある人は行わず、療法士に伝えてください。 | إذا امتدّ التنميل أو الألم إلى أسفل ساقك فتوقّف فورًا واستلقِ على بطنك أو على جانبك براحة. اكتفِ بالاستناد على المرفقين ولا تدفع جسمك بكفّيك. لا تفعل هذا التمرين إذا كنتِ حاملًا، أو أجريت جراحة حديثة في العمود الفقري، أو كان هناك اشتباه بكسر، وأخبر المعالج. |
 
 ### 91. 테이블탑 자세 유지 ⚠
 

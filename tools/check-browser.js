@@ -84,7 +84,7 @@ let chrome=null;
       const line=row?row.querySelector(".text-xs.text-slate-400").textContent.trim():"";
       const mins=exerciseMinutes(selectedFromLibrary(e))+"분";
       if(!e.isTimeBased&&!line.startsWith(want+" · "+mins)) return true;
-      if(HOLD_UNIT_IDS.has(e.id)&&exerciseMinutes(selectedFromLibrary(e))!==Math.max(1,Math.ceil(e.reps*e.sets/60))) return true;
+      if(HOLD_UNIT_IDS.has(e.id)&&exerciseMinutes(selectedFromLibrary(e))!==Math.max(1,Math.ceil(e.reps*e.sets*(e.side==="좌우 각각"?2:1)/60))) return true;
       return !line.startsWith(want)||line.endsWith("·")||doseText(selectedFromLibrary(e))!==want;
     }).map(e=>e.id);`);
   ok(!dose.length,'운동 목록의 용량 표시가 다름: '+dose);
@@ -250,7 +250,7 @@ let chrome=null;
     const s=state.selected.map(x=>[x.id,x.reps,x.durationMin,x.side,x.dailyFreq||0,x.unit].join(":")).join();
     state.tab=1;render();const shown=document.querySelector("main").textContent.includes("균형 <i>세트");
     return {keys:JSON.stringify(p.items),s,shown,bad:normalizeMyPresets([{name:"x",items:[{id:9999}]},{name:"",items:[{id:5}]},{id:"');x//",name:"y",items:[{id:5}]}]).map(x=>/^my-[0-9a-z-]+$/.test(x.id)).join()};`);
-  ok(/^44:20:\d+:[^:좌]*:0:sec,56:\d+:12:[^:]*:0:reps$/.test(mine.s),'나만의 프리셋 담기가 다름: '+JSON.stringify(mine));
+  ok(/^44:20:\d+:좌우 각각:0:sec,56:\d+:12:[^:]*:0:reps$/.test(mine.s),'나만의 프리셋 담기가 다름: '+JSON.stringify(mine));
   ok(mine.shown&&mine.bad==='true'&&!/side|dailyFreq/.test(mine.keys),'나만의 프리셋 저장이 다름: '+JSON.stringify(mine));
   ok(await ev(`
     const keep=state.savedPatients.length;
@@ -451,6 +451,50 @@ let chrome=null;
     const pages=(raw.match(/\/Type\s*\/Page\b/g)||[]).length;
     ok(pages===1,`${l} 운동 2개 인쇄가 1쪽이 아님 (${pages}쪽)`);
   }
+
+  // ── 안전 문구·좌우·문의·기본값·치료사 메모 (v2.78)
+  const v78=await ev(`
+    localStorage.clear();state.savedPatients=[];state.therapistName="";state.contact="";newPatient();
+    const out={};const pick=n=>{const p=presets.find(x=>x.name===n);return (p.core||p.ids).map(i=>selectedFromLibrary(exerciseById(i)));};
+    const box=()=>{const d=document.createElement("div");d.innerHTML=leafletHTML();return d;};
+    out.chest=["심장질환","호흡질환","Cancer","호흡운동"].every(n=>{state.selected=pick(n);return box().textContent.includes("흉통·호흡곤란");});
+    state.selected=pick("심장질환");out.both=box().textContent.includes("낙상 위험")&&box().querySelectorAll(".leaflet-safety p").length===3;
+    out.safetyLang=["en","ja","ar"].every(l=>{state.outputLang=l;return !/[가-힣]/.test(box().querySelector(".leaflet-safety").textContent);});state.outputLang="ko";
+    state.selected=exercises.filter(e=>e.therapistNote).map(selectedFromLibrary);
+    out.noteHidden=state.selected.length===3&&LAYOUTS.every(m=>{state.layoutMode=m;const t=box().textContent;return state.selected.every(x=>!t.includes(x.therapistNote));});state.layoutMode=LAYOUTS[0];
+    state.tab=2;render();out.noteShown=document.querySelector("main").textContent.includes(state.selected[0].therapistNote);
+    state.selected=[selectedFromLibrary(exerciseById(11)),{...selectedFromLibrary(exerciseById(8)),side:"환측"}];
+    out.side=/좌우 각각 · 10회/.test(box().textContent)&&/아픈 쪽 · 10회/.test(box().textContent)&&!box().textContent.includes("환측");
+    out.noContact=!box().textContent.includes("문의");state.contact="치료실 <b>1234";out.contact=box().textContent.includes("치료실 <b>1234")&&box().textContent.includes("119");
+    state.patient.name="기본값";state.therapistName="담당";state.showChecklist=true;state.layoutMode="큰 글씨형";state.outputLang="en";autoSave();const id=state.patient.id;
+    saveNewPatientDefaults();newPatient();
+    out.defaults=[state.layoutMode,state.showChecklist,state.therapistName,state.contact,state.outputLang].join("/")==="큰 글씨형/true/담당/치료실 <b>1234/ko";
+    clearNewPatientDefaults();newPatient();out.cleared=state.layoutMode==="1단 가로형"&&!state.showChecklist;
+    state.contact="";loadPatient(id);out.contactSaved=state.contact==="치료실 <b>1234";
+    localStorage.setItem(NEW_PATIENT_DEFAULTS_KEY,'{"settings":{"layoutMode":"없음","showImage":"x","checklistWeeks":99},"contact":5}');newPatient();
+    out.badDefaults=state.layoutMode==="1단 가로형"&&state.showImage===true&&state.checklistWeeks===2&&state.contact==="";localStorage.removeItem(NEW_PATIENT_DEFAULTS_KEY);
+    state.tab=1;state.query="";state.level=state.category=state.bodyFilter=state.purposeFilter=state.tagFilter="전체";state.activePreset=null;render();
+    const bulk=()=>/보이는 .*담기/.test(document.querySelector("#exercise-results").textContent);
+    out.noBulk=!bulk();state.level="Lv4 보행";renderMain();out.bulk=bulk();
+    const asked=[];const c0=window.confirm;window.confirm=m=>{asked.push(m);return false;};state.selected=[selectedFromLibrary(exerciseById(56))];removeAllFiltered();out.asksRemove=asked.length===1&&state.selected.length===1;window.confirm=c0;
+    state.level="전체";deletePatient(id);newPatient();return out;`);
+  ok(Object.values(v78).every(v=>v===true),'v2.78 동작이 다름: '+JSON.stringify(v78));
+
+  // ── 미리보기의 쪽수가 실제 인쇄와 같은지
+  await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+  const pageBad=[];let pageCases=0,pageFar=0;
+  for(const l of ['ko','en','ja','ar']) for(const m of [0,1,2,3]) for(const p of [['고령 허약',false],['THA',true]]){
+    const guess=await ev(`state.contact="1234";state.outputLang="${l}";state.layoutMode=LAYOUTS[${m}];state.showChecklist=state.showPainLog=${p[1]};state.showFallWarning=true;
+      state.selected=presets.find(x=>x.name==="${p[0]}").ids.map(i=>selectedFromLibrary(exerciseById(i)));state.preview=true;render();
+      await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+      return [leafletPageStarts().length+1,document.querySelectorAll(".page-mark").length+1].join();`);
+    const pdf=await send('Page.printToPDF',{preferCSSPageSize:true,printBackground:true});
+    const real=(Buffer.from(pdf.result.data,'base64').toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
+    pageCases++;if(guess!==real+','+real) {pageBad.push([l,m,p[0],'예상 '+guess,'실제 '+real].join(' '));if(guess.split(',').some(g=>Math.abs(g-real)>1)) pageFar++;}
+  }
+  await send('Emulation.clearDeviceMetricsOverride');await ev('state.preview=false;state.contact="";newPatient();');
+  // 화면에는 "약 N쪽"으로 적는다. 32가지 중 2가지까지 한 쪽 차이를 허용한다
+  ok(!pageFar&&pageBad.length<=2,'미리보기 쪽수가 실제 인쇄와 다름: '+pageBad.join(' | '));
 
   // ── 네트워크와 오류
   const outside=[...new Set(requests.filter(u=>!/^(data|file|blob|about|chrome):/.test(u)))];

@@ -29,6 +29,8 @@ var PRINT_STRINGS = {
     "video": "영상",
     "qrAlt": "운동 영상 QR",
     "qrHelp": "📱 QR코드를 촬영하면 운동 영상을 확인할 수 있습니다.",
+    "contactLabel": "문의",
+    "contactHelp": "운동을 멈추고 쉬어도 증상이 가라앉지 않으면 연락해 주세요. 가슴 통증이나 심한 호흡곤란이 계속되면 바로 119에 신고하세요.",
     "pdfName": "환자",
     "missing": "목록에 없는 운동"
   },
@@ -56,6 +58,8 @@ var PRINT_STRINGS = {
     "video": "Video",
     "qrAlt": "Exercise video QR code",
     "qrHelp": "📱 Point your camera at the QR code to watch the exercise video.",
+    "contactLabel": "Contact",
+    "contactHelp": "If symptoms do not settle after you stop and rest, please contact us. If chest pain or severe shortness of breath continues, call 119 right away.",
     "pdfName": "Patient",
     "missing": "Exercise not in the list"
   },
@@ -83,6 +87,8 @@ var PRINT_STRINGS = {
     "video": "動画",
     "qrAlt": "運動動画のQRコード",
     "qrHelp": "📱 QRコードを読み取ると、運動の動画を見られます。",
+    "contactLabel": "連絡先",
+    "contactHelp": "運動をやめて休んでも症状が治まらないときは、ご連絡ください。胸の痛みや強い息苦しさが続くときは、すぐに119番に電話してください。",
     "pdfName": "患者",
     "missing": "一覧にない運動"
   },
@@ -110,6 +116,8 @@ var PRINT_STRINGS = {
     "video": "فيديو",
     "qrAlt": "رمز QR لفيديو التمرين",
     "qrHelp": "📱 وجّه الكاميرا نحو رمز QR لمشاهدة فيديو التمرين.",
+    "contactLabel": "للتواصل",
+    "contactHelp": "إذا لم تهدأ الأعراض بعد التوقّف والراحة فتواصل معنا. إذا استمرّ ألم الصدر أو ضيق التنفس الشديد فاتصل فورًا بالرقم 119.",
     "pdfName": "مريض",
     "missing": "تمرين غير موجود في القائمة"
   }
@@ -167,6 +175,16 @@ var LEVEL_I18N = {
   }
 };
 var SIDE_I18N = {
+  "좌우 각각": {
+    "en": "Each side",
+    "ja": "左右それぞれ",
+    "ar": "كل جهة على حدة"
+  },
+  "번갈아": {
+    "en": "Alternating sides",
+    "ja": "左右交互に",
+    "ar": "بالتناوب بين الجهتين"
+  },
   "좌측": {
     "en": "Left",
     "ja": "左側",
@@ -823,9 +841,9 @@ var EXERCISE_I18N = {
   },
   "10": {
     "title": {
-      "en": "Short-arc quad",
-      "ja": "ショートアーククワッド",
-      "ar": "رفع القدم مع وسادة تحت الركبة"
+      "en": "Straighten the knee over a pillow",
+      "ja": "膝の下に枕を入れて膝を伸ばす",
+      "ar": "فرد الركبة فوق وسادة"
     },
     "description": {
       "en": "Place a pillow or a rolled towel under the knee. Lying down, slowly straighten the knee and lift the foot.",
@@ -874,8 +892,8 @@ var EXERCISE_I18N = {
   },
   "13": {
     "title": {
-      "en": "Clamshell",
-      "ja": "クラムシェル",
+      "en": "Side-lying knee opening (clamshell)",
+      "ja": "横向きで膝を開く",
       "ar": "فتح الركبتين مع الاستلقاء على الجانب"
     },
     "description": {
@@ -2057,9 +2075,9 @@ var EXERCISE_I18N = {
       "ar": "استلقِ على ظهرك مع ثني الركبتين، وضع منشفة مطوية بين ركبتيك. اضغط المنشفة برفق بركبتيك ثم أرخِ. لا تدع الحوض يدور ولا أسفل الظهر يرتفع."
     },
     "caution": {
-      "en": "After a hip replacement, do this only if your therapist says you may. This is not the same as the general hip-replacement warning about bringing the legs too far together: the towel keeps the knees apart, and you only squeeze. Stop if you feel pain in the groin or on the inner knee.",
-      "ja": "股関節を置換した人は、療法士が許した場合だけ行ってください。これは人工股関節の一般的な注意にある、脚を寄せすぎる動きとは違います。タオルが膝の間を開けた状態で、挟むだけです。脚の付け根や膝の内側が痛ければ中止してください。",
-      "ar": "إذا أجريت جراحة استبدال مفصل الورك فلا تتمرّن إلا إذا سمح المعالج. لا تخلط بين هذا التمرين وبين تقريب الساق المفرط الممنوع بعد الجراحة: اضغط فقط والمنشفة تُبقي ركبتيك متباعدتين. توقّف إذا شعرت بألم في أعلى الفخذ من الداخل (الأُربية) أو في الجهة الداخلية من الركبة."
+      "en": "Stop if you feel pain in the groin or on the inner knee. After hip surgery, do this only if your therapist says you may.",
+      "ja": "脚の付け根や膝の内側が痛ければ中止してください。股関節の手術を受けた人は、療法士が許した場合だけ行ってください。",
+      "ar": "توقّف إذا شعرت بألم في أعلى الفخذ من الداخل أو في الجهة الداخلية من الركبة. إذا أجريت جراحة في الورك فلا تتمرّن إلا إذا سمح المعالج."
     }
   },
   "83": {
@@ -2159,9 +2177,9 @@ var EXERCISE_I18N = {
       "ar": "قف وأمسك بكرسي أو بالدرابزين بيد واحدة. اثنِ ركبة واحدة إلى الخلف، وأمسك برفق كاحلك أو طرف البنطال باليد من الجهة نفسها. اجعل الركبة متجهة إلى الأرض ولا تدع أسفل ظهرك يتقوّس إلى الأمام، واثبت عندما تشعر بشدّ في مقدمة الفخذ."
     },
     "caution": {
-      "en": "Do not bounce. Stop if your lower back or knee hurts, or if your balance feels unsteady. If you had a hip replacement from the front, or you are limited in straightening the hip or turning it outward, do not do this until your therapist allows it. If you cannot hold the ankle, rest the top of the foot on a chair behind you and use only a small stretch.",
-      "ja": "反動をつけないでください。腰の痛み、膝の痛み、バランスの不安があれば中止してください。股関節の前方からの置換や、股関節を伸ばす・外へ回す動きに制限がある人は、療法士が許すまでは行わないでください。足首をつかめないときは、後ろの椅子に足の甲を乗せて、小さくだけ行ってください。",
-      "ar": "لا تقم بحركات ارتدادية. توقّف إذا شعرت بألم في الظهر أو الركبة أو عدم ثبات في التوازن. إذا أجريت استبدال مفصل الورك من الأمام، أو طُلب منك الحدّ من مدّ الورك إلى الخلف أو من تدويره إلى الخارج، فلا تتمرّن قبل أن يسمح المعالج. إذا لم تستطع الإمساك بكاحلك فضع ظهر قدمك على كرسي خلفك وتحرّك ضمن مدى صغير فقط."
+      "en": "Do not bounce. Stop if your back or knee hurts, or if you feel unsteady. After hip surgery, do not do this until your therapist says you may. If you cannot reach your ankle, rest the top of your foot on a chair behind you and keep the movement small.",
+      "ja": "反動をつけないでください。腰や膝が痛いとき、ふらつくときは中止してください。股関節の手術を受けた人は、療法士が許すまで行わないでください。足首をつかめないときは、後ろの椅子に足の甲をのせ、小さく行ってください。",
+      "ar": "لا تهتزّ أثناء الشدّ. توقّف إذا آلمك ظهرك أو ركبتك أو شعرت بعدم الاتزان. إذا أجريت جراحة في الورك فلا تفعل هذا التمرين حتى يسمح المعالج. إذا لم تستطع الإمساك بكاحلك فضع ظهر قدمك على كرسي خلفك واكتفِ بحركة صغيرة."
     }
   },
   "89": {
@@ -2193,9 +2211,9 @@ var EXERCISE_I18N = {
       "ar": "لا تتمرّن إلا إذا وصف لك المعالج هذه الحركة. استلقِ على بطنك على الأرض، وضع مرفقيك تحت كتفيك، وارفع الجزء العلوي من جسمك برفق واستند. أبقِ الحوض والساقين على الأرض وتنفّس براحة. اثبت مع التأكد من أن الألم لا ينتشر إلى الساق."
     },
     "caution": {
-      "en": "Do not use this as a general home exercise without a diagnosis. If tingling or pain spreads down the leg, stop right away and lie comfortably face down or on your side again. Do not do this right after spine surgery, if a fracture is suspected, if spinal narrowing is severe, or if you are pregnant. Do not move on by yourself to the later step of pushing the back up all the way with your palms.",
-      "ja": "診断なしに、一般の宿題として使わないでください。脚のしびれや痛みが下の方へ広がったら、すぐに中止し、楽にうつ伏せか横向きに戻ってください。背骨の手術の直後、骨折の疑い、狭窄が強いとき、妊娠中は行わないでください。手のひらで腰を最後まで押し上げる次の段階へ、一人で進めないでください。",
-      "ar": "لا تستخدم هذا التمرين واجبًا منزليًا عامًا من دون تشخيص. إذا انتشر التنميل أو الألم إلى أسفل الساق فتوقّف فورًا، واستلقِ مرتاحًا على بطنك أو على جانبك. لا تتمرّن بعد جراحة العمود الفقري مباشرة، أو عند الاشتباه بكسر، أو في حالة تضيّق شديد في القناة الشوكية، أو أثناء الحمل. لا تنتقل وحدك إلى المرحلة التالية التي تدفع فيها جسمك بالكامل إلى أعلى براحتي اليدين."
+      "en": "If tingling or pain spreads down your leg, stop right away and lie flat on your stomach or on your side. Only prop up on your elbows; do not push up on your hands. Do not do this if you are pregnant, had recent spine surgery, or may have a fracture. Tell your therapist.",
+      "ja": "脚のしびれや痛みが下の方へ広がるときは、すぐに中止し、楽にうつ伏せか横向きになってください。肘で支える姿勢までにし、手のひらで押し上げないでください。妊娠中の人、最近脊椎の手術を受けた人、骨折の疑いがある人は行わず、療法士に伝えてください。",
+      "ar": "إذا امتدّ التنميل أو الألم إلى أسفل ساقك فتوقّف فورًا واستلقِ على بطنك أو على جانبك براحة. اكتفِ بالاستناد على المرفقين ولا تدفع جسمك بكفّيك. لا تفعل هذا التمرين إذا كنتِ حاملًا، أو أجريت جراحة حديثة في العمود الفقري، أو كان هناك اشتباه بكسر، وأخبر المعالج."
     }
   },
   "91": {
